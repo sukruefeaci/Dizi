@@ -3,6 +3,7 @@ const fs = require('fs'), path = require('path'), { spawn, spawnSync } = require
 const { chromium } = require('playwright');
 const { ciz } = require('../karakterler/karakter');
 const { telefon, EKRAN } = require('../mekanlar/telefon');
+const { ekran: ekranCiz } = require('../mekanlar/ekran');
 const O = require('./ortak');
 const sunucu = require('./sunucu');
 const { FPS, W, H, yum } = O;
@@ -141,6 +142,171 @@ for (const [ad, f] of Object.entries(ODAK)) {
   };
 }
 
+
+// ---------- GENEL YÖNETMEN (2. bölüm ve sonrası) ----------
+// senaryo.json: sahneler{ad:{gunduz,ton,taraf,sinir,genis,oyuncular{ad:{p,bak,durum,motorda,gizli}},nesne{}}}, ekranlar{}, akış öğelerinde
+// sahne, plan ("yakin:A>B", "orta:A", "omuz:A>B", "iki:A,B", "genis", "cokyakin:A", "telefon:A", "takip:A", "takip_arka:A", "ekran:ID", "ozel"),
+// kam{p,h,fov,p2,h2,fov2,salla,el}, oyuncu{ad:{p,p2,yuru,durum,arka,gizli,motorda,ton}}, durum{ad:{..}} (yalnız o replik), nesne{sedan,motor,ates,far}
+const SEN = Z.sen;
+(function durumHazirla() {
+  if (!SEN.sahneler) return;
+  let sahneAd = null; const st = {};
+  for (const seg of Z.segler) {
+    if (seg.plan === 'kart') continue;
+    if (seg.sahne && seg.sahne !== sahneAd) {
+      sahneAd = seg.sahne; const sh = SEN.sahneler[sahneAd];
+      for (const k of Object.keys(st)) delete st[k];
+      for (const [ad, o] of Object.entries(sh.oyuncular || {})) st[ad] = JSON.parse(JSON.stringify(o));
+    }
+    seg.sahne = sahneAd;
+    seg.oy = {};
+    for (const [ad, o] of Object.entries(seg.oyuncu || {})) {
+      st[ad] = st[ad] || {};
+      for (const k of ['p', 'bak', 'gizli', 'motorda', 'ton', 'olcek']) if (k in o) st[ad][k] = o[k];
+      if (o.durum) st[ad].durum = { ...(st[ad].durum || {}), ...o.durum };
+    }
+    for (const [ad, o] of Object.entries(st)) {
+      const ov = (seg.oyuncu || {})[ad] || {};
+      seg.oy[ad] = { ...JSON.parse(JSON.stringify(o)), p2: ov.p2, yuru: ov.yuru, arka: ov.arka, hsure: ov.hsure };
+      if (ov.p2) st[ad].p = ov.p2;
+    }
+  }
+})();
+const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul: (a, k) => a.map(x => x * k),
+  yatay: a => { const l = Math.hypot(a[0], a[2]) || 1; return [a[0] / l, 0, a[2] / l]; } };
+function oyuncuKonum(seg, ad, tl, nes) {
+  const o = seg.oy[ad]; if (!o) return null;
+  if (o.motorda && nes.motor) { const m = nes.motor.p; return [m[0], (m[1] || 0) + 0.1, m[2]]; }
+  let p = o.p;
+  if (o.p2) { const u = yum(Math.min(1, tl / (o.hsure || (seg.son - seg.bas)))); p = lerp(o.p, o.p2, u); }
+  if (o.yuru) p = [p[0], p[1] + Math.abs(Math.sin((seg.bas + tl) * 6.3)) * 0.03, p[2]];
+  return p;
+}
+function nesneler(seg, sh, tl) {
+  const out = {};
+  const kaynak = { ...(sh.nesne || {}), ...(seg.nesne || {}) };
+  for (const [ad, o] of Object.entries(kaynak)) {
+    if (!o) continue;
+    const u = yum(Math.min(1, Math.max(0, (tl - (o.gecikme || 0)) / (o.sure || (seg.son - seg.bas)))));
+    const r = { ...o, p: o.p2 ? lerp(o.p, o.p2, o.dogrusal ? Math.min(1, Math.max(0, (tl - (o.gecikme || 0)) / (o.sure || (seg.son - seg.bas)))) : u) : o.p };
+    if (ad === 'ates') r.t = seg.bas + tl;
+    if (o.i2 != null) r.i = o.i + (o.i2 - o.i) * u;
+    out[ad] = r;
+  }
+  return out;
+}
+function genelPlan(seg, tl, tg) {
+  const sh = SEN.sahneler[seg.sahne];
+  const nes = nesneler(seg, sh, tl);
+  const [tip, arg = ''] = (seg.plan || 'genis').split(':');
+  const [A, B] = arg.split(/[>,]/);
+  const pos = ad => oyuncuKonum(seg, ad, tl, nes);
+  const bas = ad => { const p = pos(ad); const o = seg.oy[ad] || {}; return [p[0], p[1] + 1.5 * (o.olcek || 1), p[2]]; };
+  const taraf = sh.taraf || 1;
+  const yonVarsay = sh.yon || [-1, 0, 0];
+  let k, bul = 0, yazi = 1450, odak = [], karart = 0, ust = '';
+  const dolly = (merkez, dir, d, yuk, bak, fov, o = {}) => {
+    const A1 = { p: v3.add(merkez, v3.add(v3.mul(dir, d * 1.07), [0, yuk, 0])), h: bak, fov };
+    const B1 = { p: v3.add(merkez, v3.add(v3.mul(dir, d * 0.96), [0, yuk, 0])), h: bak, fov: fov - 1 };
+    return hareket(seg, tl, A1, B1, { el: 0.008, ...o });
+  };
+  const yanVek = (a, b) => { // kanonik çizgiye dik (180 derece kuralı)
+    const [x, y] = [a, b].sort(); const d = v3.yatay(v3.sub(pos(y), pos(x))); return [-d[2] * taraf, 0, d[0] * taraf];
+  };
+  const dondur = (dir, yan, a) => v3.yatay(v3.add(v3.mul(dir, Math.cos(a)), v3.mul(yan, Math.sin(a))));
+  if (tip === 'ekran') {
+    const spec = SEN.ekranlar[arg];
+    const z = 1 + yum(tl / 2.4) * (spec.zoom ?? 0.12);
+    const cx = spec.cx || 540, cy = spec.cy || 1100;
+    const pp = pos(spec.kim || 'mert') || [0, 0, 0];
+    const kb = sh.ekranKam || { p: [pp[0], pp[1] + 1.5, pp[2]], h: v3.add(pp, v3.add(v3.mul(yonVarsay, 3), [0, -0.8, -2])) };
+    k = hareket(seg, tl, { ...kb, fov: 45 }, { ...kb, fov: 45 }, { el: 0.03 });
+    const ra = Math.sin(tg * 1.1) * 0.8, dx = Math.sin(tg * 1.4) * 6, dy = Math.sin(tg * 1.9 + 1) * 5;
+    ust = `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) rotate(${ra.toFixed(2)} 540 1100)"><g transform="translate(${cx},${cy}) scale(${z.toFixed(4)}) translate(${-cx},${-cy})">${ekranCiz(spec, tl)}</g></g>`;
+    return { kamera: k, karakterler: [], bulanik: 16, hepsiBulanik: true, karart: 0.45, ust, yazi: 1870, gunduz: !!sh.gunduz, zaman: zamanAl(seg, sh, tl), ...nesneObj(nes) };
+  }
+  if (tip === 'ozel' || seg.kam) {
+    const c = seg.kam;
+    k = hareket(seg, tl, { p: c.p, h: c.h, fov: c.fov || 40 }, { p: c.p2 || c.p, h: c.h2 || c.h, fov: c.fov2 || c.fov || 40 }, { el: c.el ?? 0.01, salla: c.salla, yatik: c.yatik, sure: c.sure });
+    odak = c.odak || (A ? [A] : []); bul = c.bulanik ?? (odak.length ? 6 : 0); yazi = c.yazi || 1450;
+  } else if (tip === 'genis') {
+    const g = sh.genis;
+    if (g) k = hareket(seg, tl, { p: g.p, h: g.h, fov: g.fov || 46 }, { p: g.p2 || g.p, h: g.h2 || g.h, fov: g.fov2 || g.fov || 46 }, { el: 0.005 });
+    else {
+      const ads = Object.keys(seg.oy).filter(a => !seg.oy[a].gizli); const c = ads.map(pos).reduce((s, p) => v3.add(s, v3.mul(p, 1 / ads.length)), [0, 0, 0]);
+      k = dolly(c, dondur(yonVarsay, [-yonVarsay[2], 0, yonVarsay[0]], 0.5 * taraf), 6.5, 3.2, v3.add(c, [0, 1, 0]), 44, { el: 0.005 });
+    }
+    yazi = 1250;
+  } else if (tip === 'yakin' || tip === 'orta' || tip === 'cokyakin' || tip === 'telefon') {
+    const bakA = (seg.oy[A] || {}).bak, bakP = bakA && bakA !== 'kamera' ? (Array.isArray(bakA) ? bakA : pos(bakA)) : null;
+    const dir0 = B ? v3.yatay(v3.sub(pos(B), pos(A))) : bakP ? v3.yatay(v3.sub(bakP, pos(A))) : yonVarsay;
+    const yan = B ? yanVek(A, B) : [-dir0[2] * taraf, 0, dir0[0] * taraf];
+    const P = { yakin: [1.5, 0.28, 36, 0.02, 8], orta: [2.3, 0.4, 38, -0.3, 5], cokyakin: [0.95, 0.15, 34, 0.02, 10], telefon: [1.7, 0.75, 38, -0.12, 7] }[tip];
+    const dir = dondur(dir0, yan, P[1]);
+    const h = bas(A); const bak = [h[0], h[1] + P[3], h[2]];
+    k = dolly([h[0], h[1], h[2]], dir, P[0], P[3] + (tip === 'telefon' ? 0.12 : 0), bak, P[2]);
+    odak = [A]; bul = P[4]; yazi = tip === 'cokyakin' ? 1580 : 1500; if (tip === 'cokyakin') karart = 0.25;
+    if (tip === 'telefon') ust = telIsik(560, 1150, 380);
+  } else if (tip === 'omuz') {
+    const dir = v3.yatay(v3.sub(pos(B), pos(A)));
+    const yan = yanVek(A, B), hA = bas(A), hB = bas(B);
+    const p1 = v3.add(v3.add(hA, v3.mul(dir, -0.9)), v3.add(v3.mul(yan, 0.45), [0, 0.12, 0]));
+    const p2 = v3.add(v3.add(hA, v3.mul(dir, -0.75)), v3.add(v3.mul(yan, 0.42), [0, 0.1, 0]));
+    k = hareket(seg, tl, { p: p1, h: hB, fov: 36 }, { p: p2, h: hB, fov: 35 }, { el: 0.008 });
+    odak = [B]; bul = 7;
+  } else if (tip === 'iki') {
+    const pa = pos(A), pb = pos(B), m = v3.mul(v3.add(pa, pb), 0.5);
+    const ayr = Math.hypot(pa[0] - pb[0], pa[2] - pb[2]);
+    let yan = yanVek(A, B); const dd = Math.max(4.6, ayr * 2.2 + 3);
+    const [sx0, sx1] = sh.sinir || [-5.8, 6.2];
+    const icinde = y => { const x = m[0] + y[0] * dd; return x >= sx0 && x <= sx1; };
+    if (!icinde(yan) && icinde(v3.mul(yan, -1))) yan = v3.mul(yan, -1);
+    k = dolly([m[0], m[1] + 1.35, m[2]], yan, dd, 0.05, [m[0], m[1] + 1.3, m[2]], 40);
+    odak = [A, B]; bul = 2;
+  } else if (tip === 'takip' || tip === 'takip_arka') {
+    const mo = nes.motor, kaynak = (sh.nesne || {}).motor, sm = seg.nesne && seg.nesne.motor || kaynak;
+    const dir = v3.yatay(v3.sub(sm.p2 || [sm.p[0], 0, sm.p[2] + 1], sm.p));
+    const yan = [-dir[2], 0, dir[0]];
+    const ofs = tip === 'takip' ? v3.add(v3.mul(dir, 2.6), v3.mul(yan, 0.9 * taraf)) : v3.add(v3.mul(dir, -3.0), v3.mul(yan, 0.45 * taraf));
+    const p = v3.add(v3.add(mo.p, ofs), [0, tip === 'takip' ? 1.45 : 1.7, 0]);
+    const bk = tip === 'takip' ? v3.add(mo.p, [0, 1.2, 0]) : v3.add(v3.add(mo.p, v3.mul(dir, 3)), [0, 1.1, 0]);
+    k = hareket(seg, tl, { p, h: bk, fov: 42 }, { p, h: bk, fov: 42 }, { el: 0.02, salla: 0.006 });
+    odak = [A]; bul = tip === 'takip' ? 4 : 2; yazi = 1500;
+  }
+  if (!(tip === 'ozel' || seg.kam) && tip !== 'genis') { const [sx0, sx1] = sh.sinir || [-5.8, 6.2]; k.p[0] = Math.min(sx1, Math.max(sx0, k.p[0])); }
+  // karakterler
+  const liste = [];
+  for (const [ad, o] of Object.entries(seg.oy)) {
+    if (o.gizli) continue;
+    const p = pos(ad); if (!p) continue;
+    const dk = Math.hypot(k.p[0] - p[0], k.p[2] - p[2]);
+    if (dk < 0.55) continue;
+    let arka = o.arka;
+    if (arka == null && o.bak) {
+      const hedef = o.bak === 'kamera' ? null : (Array.isArray(o.bak) ? o.bak : pos(o.bak));
+      if (hedef) { const f = v3.yatay(v3.sub(hedef, p)), c = v3.yatay(v3.sub(k.p, p)); arka = f[0] * c[0] + f[2] * c[2] < -0.25; }
+    }
+    const tekD = (seg.durum || {})[ad] || {};
+    const durum = { ...(o.durum || {}), ...tekD, ...(arka ? { arka: true } : {}), ...(o.yuru ? { adim: tl * 1.0 } : {}) };
+    if (durum.sallama === 'el') durum.sallama = Math.sin(tg * 9);
+    const yakin = odak.includes(ad) && (tip === 'yakin' || tip === 'cokyakin' || tip === 'telefon' || o.motorda || (seg.kam && seg.kam.yakin));
+    liste.push(kr(ad, p, seg, tg, k, { odak: odak.includes(ad), kirp: (yakin || o.motorda) ? UST_KIRP : undefined, ton: o.ton || sh.ton || (sh.gunduz ? '#ffffff' : '#f4f0f6'),
+      olcek: o.olcek, durum, ifade: tekD.ifade, agiz: tekD.agiz, kafaAci: tekD.kafaAci }));
+  }
+  const odakNesne = (seg.odakNesne || sh.odakNesne || []).concat(tip.startsWith('takip') ? ['motor'] : []);
+  return { kamera: k, karakterler: liste, bulanik: seg.bulanik ?? bul, karart: seg.karart ?? karart, ust: ust + (seg.konfeti ? O.konfeti(tg) : ''), yazi, odakNesne, gunduz: !!sh.gunduz, zaman: zamanAl(seg, sh, tl), ...nesneObj(nes) };
+}
+const zamanAl = (seg, sh, tl) => (seg.karanlik != null && tl >= seg.karanlik) ? 'karanlik' : (seg.zaman || sh.zaman || (sh.gunduz ? 'gunduz' : 'gece'));
+function nesneObj(n) {
+  const r = {};
+  if (n.sedan) r.sedan = { p: n.sedan.p, yon: n.sedan.yon ?? 0 };
+  if (n.motor) r.motor = { p: n.motor.p, yon: n.motor.yon || 0, yatik: n.motor.yatik || 0 };
+  if (n.ates) r.ates = { p: n.ates.p, s: n.ates.s || 1, t: n.ates.t };
+  if (n.far) r.far = { p: n.far.p, i: n.far.i ?? 40, hale: n.far.hale || 6 };
+  if (n.bidon) r.bidon = { p: n.bidon.p };
+  return r;
+}
+
 const DEFS = `<defs><radialGradient id="vny" cx="0.5" cy="0.45" r="0.78"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05040f" stop-opacity="0.5"/></radialGradient></defs>`;
 function kareDurumu(i) {
   const tg = i / FPS;
@@ -149,7 +315,9 @@ function kareDurumu(i) {
   if (seg.plan === 'kart') {
     return { sadeceUst: true, ust: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${O.kartSVG(seg, tl).ic}</svg>` };
   }
-  const d = PLAN[seg.plan](seg, tl, tg);
+  const d = SEN.sahneler ? genelPlan(seg, tl, tg) : PLAN[seg.plan](seg, tl, tg);
+  if (d.flas) d.ust = (d.ust || '') + d.flas;
+  if (seg.flas && tl < 0.25) d.ust = (d.ust || '') + `<rect width="${W}" height="${H}" fill="#fff" opacity="${(1 - tl / 0.25).toFixed(3)}"/>`;
   const gir = tl < 0.08 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${(0.5 * (1 - tl / 0.08)).toFixed(3)}"/>` : '';
   d.ust = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${DEFS}${d.ust || ''}<rect width="${W}" height="${H}" fill="url(#vny)"/>${gir}${O.altyazi(seg, tg, d.yazi)}</svg>`;
   return d;
@@ -157,12 +325,13 @@ function kareDurumu(i) {
 
 (async () => {
   const rd = path.join(BOLUM, 'render3d'); fs.mkdirSync(rd, { recursive: true });
-  const srv = await sunucu(8770);
+  const PORT = 8770 + (parseInt(argVal('--port') || '0'));
+  const srv = await sunucu(PORT);
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const yeniSayfa = async () => {
     const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     p.on('pageerror', e => console.log('SAYFA HATASI', e.message));
-    await p.goto('http://127.0.0.1:8770/sahne3d/index.html');
+    await p.goto(`http://127.0.0.1:${PORT}/sahne3d/index.html`);
     await p.waitForFunction('window.hazir === true', null, { timeout: 180000 });
     return p;
   };

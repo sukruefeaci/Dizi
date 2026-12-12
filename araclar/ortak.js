@@ -7,30 +7,31 @@ const sure = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entr
 function zamanCizelgesi(BOLUM) {
   const sen = JSON.parse(fs.readFileSync(path.join(BOLUM, 'senaryo.json'), 'utf8'));
   const kel = JSON.parse(fs.readFileSync(path.join(BOLUM, 'ses', 'replikler.json'), 'utf8'));
-  const SFX_SES = { korna: 0.45, whoosh: 0.55, bildirim: 0.9, kalabalik: 0.45, vurus: 0.9 };
+  const SFX_SES = { korna: 0.45, whoosh: 0.55, bildirim: 0.9, kalabalik: 0.45, vurus: 0.9, fren: 0.7, motor: 0.4, ates: 0.5, tiktak: 0.5, kapi: 0.6, kalp: 0.7, kibrit: 0.7, yangin_tupu: 0.6, cay: 0.5, ...(sen.sfx_ses || {}) };
   const segler = [], sesler = [];
   let t = 0;
   for (const a of sen.akis) {
     if (a.tip === 'replik') {
       const f = path.join(BOLUM, 'ses', a.id + '.mp3');
       const d = sure(f);
-      const on = a.sfx_once ? 1.1 : 0.05;
-      if (a.sfx_once) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx_once}.mp3`), t, v: SFX_SES[a.sfx_once] });
-      if (a.sfx_alt) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx_alt}.mp3`), t, v: SFX_SES[a.sfx_alt] });
+      const on = a.sfx_once ? (a.once_sure ?? 1.1) : 0.05;
+      if (a.sfx_once) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx_once}.mp3`), t, v: SFX_SES[a.sfx_once] ?? 0.6 });
+      if (a.sfx_alt) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx_alt}.mp3`), t, v: SFX_SES[a.sfx_alt] ?? 0.6 });
+      for (const e of a.sfx_ek || []) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${e.ad}.mp3`), t: t + e.t, v: e.v ?? SFX_SES[e.ad] ?? 0.6 });
       sesler.push({ f, t: t + on, v: 1, ses: true });
       const kelimeler = kel[a.id].map(w => ({ w: w.w, s: t + on + w.start, e: t + on + w.end }));
       const bagir = /shouting|screaming|ecstatic/.test(a.metin);
-      const yeni = { ...a, bas: t, son: t + on + d + (a.bosluk ?? 0.25), konusma: [t + on, t + on + d], kelimeler, bagir };
+      const yeni = { ...a, sen: !!sen.sahneler, bas: t, son: t + on + d + (a.bosluk ?? 0.25), konusma: [t + on, t + on + d], kelimeler, bagir };
       const once = segler[segler.length - 1];
       if (once && once.tip === 'sfx' && once.plan === a.plan) { yeni.bas = once.bas; segler[segler.length - 1] = yeni; }
       else segler.push(yeni);
       t = yeni.son;
     } else if (a.tip === 'kart') {
-      sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx}.mp3`), t, v: SFX_SES[a.sfx] });
+      if (a.sfx) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.sfx}.mp3`), t, v: SFX_SES[a.sfx] ?? 0.6 });
       segler.push({ ...a, plan: 'kart', bas: t, son: t + a.sure });
       t += a.sure;
     } else if (a.tip === 'sfx') {
-      sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.ad}.mp3`), t, v: SFX_SES[a.ad] });
+      if (a.ad) sesler.push({ f: path.join(BOLUM, 'ses', `sfx_${a.ad}.mp3`), t, v: a.v ?? SFX_SES[a.ad] ?? 0.6 });
       if (a.plan) segler.push({ ...a, bas: t, son: t + a.sure });
       else segler[segler.length - 1].son += a.sure;
       t += a.sure;
@@ -49,7 +50,9 @@ function agiz(seg, kim, tg) {
     if (tg >= w.s && tg <= w.e) {
       if (w.e - tg < 0.04) return 'az';
       const f = Math.floor((tg - w.s) * 11) % 4;
-      return seg.bagir ? ['bagir', 'acik', 'bagir', 'az'][f] : ['acik', 'az', 'o', 'az'][f];
+      if (seg.bagir) return ['bagir', 'acik', 'bagir', 'az'][f];
+      if (seg.sen && /korkmus|uzgun|saskin|sinirli/.test(seg.ifade || '')) return ['o', 'az', 'o', 'kapali'][f];
+      return ['acik', 'az', 'o', 'az'][f];
     }
   }
   return 'kapali';
@@ -113,7 +116,8 @@ function kartSVG(seg, tl) {
   s += `<g opacity="${a.toFixed(3)}" transform="translate(540,940) scale(${z.toFixed(4)})">
     ${seg.alt ? `<text x="0" y="-120" text-anchor="middle" font-family="Inter" font-weight="800" font-size="64" fill="#ffd23f" letter-spacing="8">${seg.alt}</text>` : ''}
     <text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${son ? 120 : 112}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" letter-spacing="4">${seg.metin}</text>
-    ${son ? `<text x="0" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="48" fill="#e8732a" letter-spacing="6">2. BÖLÜM YAKINDA</text>` : ''}
+    ${son ? `<text x="0" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="48" fill="#e8732a" letter-spacing="6">${seg.alt2 || '2. BÖLÜM YAKINDA'}</text>` : ''}
+    ${(seg.satirlar || []).map((l, i) => `<text x="0" y="${130 + i * 92}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="74" fill="${i === seg.satirlar.length - 1 ? '#ffd23f' : '#fff'}" stroke="${INK}" stroke-width="8" paint-order="stroke">${l}</text>`).join('')}
   </g>`;
   return { ic: s, yazi: null };
 }
