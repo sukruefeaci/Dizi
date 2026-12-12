@@ -1,7 +1,10 @@
 # Yarının Haberi — Dizi Kütüğü
 
 **Tür / ton:** Gizem-gerilim, gündelik dram; dikey (9:16) 2D animasyon. Anlatıcı yok, sadece karakter diyaloğu. Her bölüm ileri sarılmış bir kanca sahnesiyle açılır, cliffhanger ile biter.
-**Görsel stil:** Kalın mürekkep kontur, düz renk, ten rengi yüzler, iri gözler; gece İstanbul sokağı (Kadıköy). Karakterler binalara göre gerçek ölçekte (kapı ≈ 2,1 m, insan ≈ 1,8 m).
+**Görsel stil:** Kalın mürekkep kontur, düz renk, ten rengi yüzler, iri gözler. Mekân **3D** (three.js, `sahne3d/`): gece İstanbul sokağı, derinliğe uzanan cadde, toon gölgeli binalar. Karakterler 2D çizim (`karakterler/karakter.js`), 3D dünyada gerçek boyda (1 birim = 1 mm, insan ≈ 1,8 m), önden ve arkadan görünüşlü.
+**Kamera dili:** Vinç ile açılış, omuz üstü (OTS) diyaloglar, büfenin içinden ters açı, alan derinliği (odak dışı bulanık), yavaş yaklaşmalar, el kamerası titremesi, gerilimde sarsıntı. Telefon ekranları 2D katman ve elde tutuluyormuş gibi sallanıyor.
+**Dünya koordinatları:** Büfe cephesi x=6.5, z≈0; tezgâh x 6.9–7.5; Rıza (8.0, 0.15, 0.25); Mert tezgâhta (5.95, 0.15, -0.55); motosiklet (2.9, 0, -3.4).
+**Render:** `node araclar/bolum3d_render.js bolumN` (ses: `python3 araclar/ses_uret.py bolumN`).
 **Ses:** ElevenLabs `eleven_v4`, duygu etiketleri ([whispers], [shouting], [sighs]…), stability 0.4, style 0.45.
 
 ## Karakterler

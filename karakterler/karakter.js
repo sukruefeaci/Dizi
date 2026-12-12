@@ -123,8 +123,8 @@ function agizCiz(p, agiz, ifade) {
       s = `<path d="M -36,90 Q 4,84 42,88 Q 32,138 2,140 Q -28,138 -36,90 Z" fill="#5c1d1d" stroke="${INK}" stroke-width="${sw(6)}" stroke-linejoin="round"/>
            <path d="M -28,91 Q 4,87 34,89 L 32,99 Q 4,96 -26,100 Z" fill="#fff"/><ellipse cx="4" cy="126" rx="16" ry="8" fill="#c9575a"/>`; break;
     case 'bagir':
-      s = `<path d="M -50,84 Q 4,74 56,82 Q 46,160 2,164 Q -42,160 -50,84 Z" fill="#5c1d1d" stroke="${INK}" stroke-width="${sw(6)}" stroke-linejoin="round"/>
-           <path d="M -42,86 Q 4,78 48,84 L 46,96 Q 4,90 -40,98 Z" fill="#fff"/><ellipse cx="4" cy="146" rx="22" ry="10" fill="#c9575a"/>`; break;
+      s = `<path d="M -30,78 Q 4,66 38,78 Q 52,130 34,168 Q 4,186 -26,168 Q -44,130 -30,78 Z" fill="#5c1d1d" stroke="${INK}" stroke-width="${sw(6)}" stroke-linejoin="round"/>
+           <path d="M -24,82 Q 4,72 32,82 L 30,92 Q 4,84 -22,92 Z" fill="#fff"/><ellipse cx="4" cy="158" rx="18" ry="11" fill="#c9575a"/>`; break;
     case 'gulumseme':
       s = `<path d="M -40,88 Q 2,124 44,86" fill="none" stroke="${INK}" stroke-width="${sw(7)}" stroke-linecap="round"/>`; break;
     case 'uzgun':
@@ -212,14 +212,78 @@ function govde(p, d) {
   return s;
 }
 
-function bacaklar(p) {
+function bacaklar(p, adim = 0) {
   let s = '';
   for (const sd of [-1, 1]) {
+    const aci = 0;
+    const kalk = Math.max(0, Math.sin(adim * Math.PI * 2) * sd) * 46;
+    s += `<g transform="translate(0,${-kalk}) rotate(${aci.toFixed(2)} ${sd * 110} 880)">`;
     s += `<path d="M ${sd * 20},880 L ${sd * 205},880 L ${sd * 190},1490 L ${sd * 40},1490 Z" fill="${p.pantolon}" stroke="${INK}" stroke-width="${sw(7)}" stroke-linejoin="round"/>
           <path d="M ${sd * 150},920 L ${sd * 140},1480" stroke="${p.pantolonG}" stroke-width="18" opacity="0.8"/>
           <path d="M ${sd * 30},1480 L ${sd * 200},1480 Q ${sd * 250},1500 ${sd * 250},1545 L ${sd * 20},1545 Z" fill="${p.ayakkabi}" stroke="${INK}" stroke-width="${sw(7)}" stroke-linejoin="round"/>
           <path d="M ${sd * 20},1545 L ${sd * 250},1545 L ${sd * 250},1566 L ${sd * 20},1566 Z" fill="#e9e6df" stroke="${INK}" stroke-width="${sw(6)}"/>`;
+    s += '</g>';
   }
+  return s;
+}
+
+// ---------- ARKADAN GÖRÜNÜŞ ----------
+function arkaKafa(p) {
+  const yol = 'M -150,-60 C -156,-172 -92,-212 0,-212 C 92,-212 156,-172 150,-60 L 146,40 C 140,122 80,172 0,178 C -80,172 -140,122 -146,40 Z';
+  let s = '';
+  for (const sd of [-1, 1]) s += `<ellipse cx="${sd * 152}" cy="-4" rx="26" ry="42" fill="${p.ten}" stroke="${INK}" stroke-width="${sw(7)}"/>`;
+  s += `<path d="${yol}" fill="${p.ten}" stroke="${INK}" stroke-width="${sw(7)}"/>`;
+  if (p.sac === 'kivircik') {
+    const c = [];
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; c.push([Math.cos(a) * 128, -40 + Math.sin(a) * 150, 54]); }
+    c.push([0, -60, 120], [0, 40, 110]);
+    s += c.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${p.sacRenk}" stroke="${INK}" stroke-width="${sw(13)}"/>`).join('');
+    s += c.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r - 6.5 * L}" fill="${p.sacRenk}"/>`).join('');
+    const k = [[-80, -150], [-10, -170], [60, -140], [-100, -60], [0, -80], [90, -50], [-60, 20], [40, 30], [-20, 90], [70, 100], [-90, 110]];
+    s += k.map(([x, y], i) => `<path d="M ${x - 16},${y + 6} q 8,-18 22,-8 q 10,8 -2,16" fill="none" stroke="${i % 2 ? p.sacAcik : p.sacKoyu}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  } else if (p.sac === 'kel') {
+    s += `<path d="M -146,40 C -136,112 -80,160 0,166 C 80,160 136,112 146,40 C 110,104 60,124 0,124 C -60,124 -110,104 -146,40 Z" fill="${p.sacRenk}" stroke="${INK}" stroke-width="${sw(6)}"/>`;
+  } else {
+    s += `<path d="${yol}" fill="${p.sacRenk}" stroke="${INK}" stroke-width="${sw(7)}"/>`;
+    if (p.sac === 'topuz') s += sacTopuzArka(p);
+  }
+  if (p.kasket) s += kasket(p).replace(/<path d="M -172,-128[^>]*>/, '');
+  return s;
+}
+
+function arkaGovde(p, d) {
+  const yol = 'M -72,212 C -150,222 -238,248 -262,330 L -282,905 L 282,905 L 262,330 C 238,248 150,222 72,212 Z';
+  let s = `<path d="${yol}" fill="${p.ustRenk}" stroke="${INK}" stroke-width="${sw(7)}" stroke-linejoin="round"/>`;
+  s += `<path d="M -120,240 C -170,400 -190,700 -150,900" fill="none" stroke="${p.ustG}" stroke-width="40" opacity="0.6"/>`;
+  if (p.serit) s += `<rect x="-276" y="478" width="552" height="44" fill="#cfd4da" stroke="${INK}" stroke-width="${sw(6)}"/>`;
+  if (p.ust === 'mont') s += `<path d="M -100,200 Q 0,250 100,200 L 96,250 Q 0,290 -96,250 Z" fill="${p.yaka}" stroke="${INK}" stroke-width="${sw(6)}"/>`;
+  if (p.aski) {
+    // sırtta teslimat çantası
+    s += `<rect x="-210" y="250" width="420" height="440" rx="34" fill="${p.aski}" stroke="${INK}" stroke-width="${sw(8)}"/>
+          <rect x="-210" y="250" width="420" height="80" rx="30" fill="#17575b" stroke="${INK}" stroke-width="${sw(6)}"/>
+          <rect x="-140" y="430" width="280" height="90" rx="14" fill="#fff" stroke="${INK}" stroke-width="${sw(6)}"/>
+          <text x="0" y="492" text-anchor="middle" font-family="Inter" font-weight="900" font-size="52" fill="#c45a1c">KAPINDA</text>
+          <rect x="150" y="260" width="50" height="420" fill="#145055" opacity="0.6"/>`;
+  }
+  if (p.ust === 'hirka') s += `<path d="M -200,840 L 200,840" stroke="${p.ustG}" stroke-width="22"/>`;
+  return s;
+}
+
+function arkaCiz(p, d) {
+  let s = '<g>';
+  if (d.bacak) s += bacaklar(p, d.adim || 0);
+  s += `<g transform="translate(0,${-(d.nefes || 0) * 4})">`;
+  const kolA = d.kollar === 'elsalla' || d.kollar === 'havada';
+  if (d.kollar) {
+    // arkadan kollar: yanda ya da sallama (aynalanmış)
+    const dd = { ...d, kollar: d.kollar === 'telefon' ? 'yanda' : d.kollar };
+    const k = kollar(p, dd);
+    if (kolA) s += `<g transform="scale(-1,1)">${k}</g>`;
+    s += boyun(p) + arkaGovde(p, d);
+    if (!kolA) s += k.replace(/<ellipse[^>]*rx="44" ry="42"[^>]*>/g, m => m.replace(p.ten, p.ten));
+  } else s += boyun(p) + arkaGovde(p, d);
+  s += `<g transform="rotate(${d.kafaAci || 0} 0 180)">${arkaKafa(p)}</g>`;
+  s += '</g></g>';
   return s;
 }
 
@@ -282,7 +346,8 @@ function ciz(ad, durum = {}) {
   L = d.lw;
   const nefes = d.nefes || 0;
   let s = '<g>';
-  if (d.bacak) s += bacaklar(p);
+  if (d.arka) { const r = arkaCiz(p, d); L = 1; return r; }
+  if (d.bacak) s += bacaklar(p, d.adim || 0);
   const kollarArkada = d.kollar === 'havada' || d.kollar === 'elsalla';
   s += `<g transform="translate(0,${-nefes * 4}) scale(1,${1 + nefes * 0.004})">`;
   if (kollarArkada && d.kollar) s += kollar(p, d);

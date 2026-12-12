@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas, #ust { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ust svg { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+</head><body>
+<canvas id="a"></canvas><canvas id="b"></canvas><div id="ust"></div>
+<script type="module">
+import * as THREE from 'three';
+import { kurDunya } from './dunya.js';
+
+const W = 1080, H = 1920;
+const rA = new THREE.WebGLRenderer({ canvas: document.getElementById('a'), antialias: true, preserveDrawingBuffer: true });
+const rB = new THREE.WebGLRenderer({ canvas: document.getElementById('b'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+for (const r of [rA, rB]) { r.setPixelRatio(1); r.setSize(W, H, false); r.outputColorSpace = THREE.SRGBColorSpace; }
+rB.setClearColor(0x000000, 0); rA.setClearColor(0x1a1838, 1);
+const sahne = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(40, W / H, 0.05, 500);
+await document.fonts.load('900 40px Inter');
+const nesne = kurDunya(sahne);
+sahne.traverse(o => { if (o.isLight) o.layers.enableAll(); });
+
+// ---- karakter havuzu ----
+const havuz = {};
+const golge = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
+function karakterAl(ad) {
+  if (havuz[ad]) return havuz[ad];
+  const tuval = document.createElement('canvas');
+  const doku = new THREE.CanvasTexture(tuval); doku.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: doku, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }));
+  const grup = new THREE.Group(); grup.add(m);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: golge, transparent: true, depthWrite: false }));
+  g.rotation.x = -Math.PI / 2;
+  const kok = new THREE.Group(); kok.add(grup); kok.add(g);
+  sahne.add(kok);
+  return (havuz[ad] = { kok, grup, m, g, tuval, doku, son: '' });
+}
+async function karakterGuncelle(k) {
+  const h = karakterAl(k.ad);
+  h.kok.visible = true;
+  const [x0, y0, w, hh] = k.kirp || [-440, -340, 880, 1940];
+  const o = (k.olcek || 1) * 0.001;
+  h.kok.position.set(k.x, k.y, k.z);
+  h.m.geometry.dispose(); h.m.geometry = new THREE.PlaneGeometry(w * o, hh * o);
+  h.m.position.set((x0 + w / 2) * o, (1566 - (y0 + hh / 2)) * o, 0);
+  h.grup.rotation.y = Math.atan2(kamera.position.x - k.x, kamera.position.z - k.z);
+  h.g.scale.set(0.9 * (k.olcek || 1), 0.55 * (k.olcek || 1), 1); h.g.position.y = 0.01; h.g.visible = k.golge !== false;
+  h.m.material.color.set(k.ton || 0xffffff);
+  // projeksiyon boyutuna göre çözünürlük
+  const merkez = new THREE.Vector3(k.x, k.y + (1566 - (y0 + hh / 2)) * o, k.z);
+  const mesafe = Math.max(0.2, merkez.distanceTo(kamera.position));
+  const pxPerM = H / (2 * mesafe * Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)));
+  let ch = Math.min(4096, Math.max(128, Math.ceil(hh * o * pxPerM * 1.15 / 32) * 32));
+  let cw = Math.ceil(ch * w / hh);
+  const anahtar = k.svg + ch;
+  if (anahtar !== h.son) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="${x0} ${y0} ${w} ${hh}">${k.svg}</svg>`;
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    if (h.tuval.width !== cw || h.tuval.height !== ch) { h.tuval.width = cw; h.tuval.height = ch; h.doku.dispose(); }
+    const g = h.tuval.getContext('2d'); g.clearRect(0, 0, cw, ch); g.drawImage(img, 0, 0, cw, ch);
+    h.doku.needsUpdate = true; h.son = anahtar;
+  }
+  h.kok.traverse(o2 => o2.layers.set(k.odak ? 1 : 0));
+}
+
+function katmanAyarla(obj, l) { obj.traverse(o => o.layers.set(l)); }
+
+window.kare = async (d) => {
+  const ust = document.getElementById('ust');
+  if (d.sadeceUst) {
+    document.getElementById('a').style.visibility = 'hidden'; document.getElementById('b').style.visibility = 'hidden';
+    ust.innerHTML = d.ust || '';
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return;
+  }
+  document.getElementById('a').style.visibility = 'visible'; document.getElementById('b').style.visibility = 'visible';
+  const k = d.kamera;
+  kamera.fov = k.fov || 40; kamera.position.set(...k.p); kamera.up.set(0, 1, 0); kamera.lookAt(...k.h);
+  if (k.yatik) kamera.rotateZ(THREE.MathUtils.degToRad(k.yatik));
+  kamera.updateProjectionMatrix();
+  // farlar
+  nesne.farlar.visible = !!d.far;
+  if (d.far) { nesne.farlar.position.set(...d.far.p); nesne.farlar.userData.isik.intensity = d.far.i; nesne.farlar.children.forEach(c => { if (c.isSprite) c.scale.setScalar(d.far.hale || 5); }); }
+  // karakterler
+  for (const h of Object.values(havuz)) h.kok.visible = false;
+  for (const kr of d.karakterler || []) await karakterGuncelle(kr);
+  katmanAyarla(nesne.tezgah, (d.odakNesne || []).includes('tezgah') ? 1 : 0);
+  // render
+  const bul = d.bulanik || 0;
+  const cA = document.getElementById('a');
+  cA.style.filter = (bul > 0 ? `blur(${bul}px)` : '') + (d.karart ? ` brightness(${1 - d.karart})` : '');
+  if (bul > 0 && !d.hepsiBulanik) {
+    kamera.layers.set(0); rA.render(sahne, kamera);
+    // B: önce bulanık katmanın derinliği (renk yazmadan), sonra odak katmanı
+    const mats = new Set(); sahne.traverse(o => { if (o.material && o.layers.mask === 1) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => mats.add(m)); });
+    mats.forEach(m => { m.userData.cw = m.colorWrite; m.colorWrite = false; });
+    rB.autoClear = true; rB.render(sahne, kamera);
+    mats.forEach(m => { m.colorWrite = m.userData.cw; });
+    kamera.layers.set(1); rB.autoClear = false; rB.render(sahne, kamera); rB.autoClear = true;
+    kamera.layers.enableAll();
+  } else {
+    kamera.layers.enableAll(); rA.render(sahne, kamera); rB.clear();
+  }
+  ust.innerHTML = d.ust || '';
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.hazir = true;
+</script>
+</body></html>
