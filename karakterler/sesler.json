@@ -1,0 +1,17 @@
+{
+ "model": "eleven_v4",
+ "ayarlar": {
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "MERT": {
+  "id": "dv1FlExW4kIBpj3BBTOM",
+  "ad": "Doruk Terzi"
+ },
+ "RIZA": {
+  "id": "mF7tIc9VLrznhGooGjaT",
+  "ad": "Seyfullah Kartal"
+ }
+}

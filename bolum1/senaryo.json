@@ -1,0 +1,32 @@
+{
+  "bolum": 1,
+  "baslik": "Telefonuma yarının haberleri geldi",
+  "sesler": { "MERT": "dv1FlExW4kIBpj3BBTOM", "RIZA": "mF7tIc9VLrznhGooGjaT" },
+  "akis": [
+    { "tip": "replik", "id": "L01", "kim": "MERT", "plan": "kanca", "ifade": "korkmus", "metin": "[shouting] [panicked] Dokuz kırk yedi! Haberde yazan saat bu!", "sfx_once": "korna", "bosluk": 0.4 },
+    { "tip": "kart", "metin": "BİR GÜN ÖNCE", "alt": "03:12", "sure": 1.8, "sfx": "whoosh" },
+    { "tip": "replik", "id": "L02", "kim": "RIZA", "plan": "genis", "ifade": "notr", "metin": "[warm] [tired] Mert, oğlum... gecenin üçünde hâlâ paket mi taşıyorsun?" },
+    { "tip": "replik", "id": "L03", "kim": "MERT", "plan": "mert_orta", "ifade": "uzgun", "metin": "[sighs] Son paket abi. Adam bahşiş diye beş lira verdi. [frustrated] Beş lira!" },
+    { "tip": "replik", "id": "L04", "kim": "RIZA", "plan": "riza_orta", "ifade": "mutlu", "metin": "[chuckles] Al şu çayı, ısın biraz.", "bosluk": 0.2 },
+    { "tip": "sfx", "ad": "bildirim", "sure": 0.7 },
+    { "tip": "replik", "id": "L05", "kim": "MERT", "plan": "mert_telefon", "ifade": "saskin", "metin": "[confused] Yarın Haber? Ben bunu ne zaman indirdim ya?" },
+    { "tip": "replik", "id": "L06", "kim": "MERT", "plan": "ekran_ikramiye", "ifade": "saskin", "metin": "[slowly] [confused] On üç Aralık... Ama bugün on iki." },
+    { "tip": "replik", "id": "L07", "kim": "MERT", "plan": "ekran_ikramiye", "ifade": "saskin", "metin": "[murmuring] Kadıköy'de büfeye büyük ikramiye çıktı... saat altıyı beş geçe." },
+    { "tip": "replik", "id": "L08", "kim": "MERT", "plan": "mert_orta", "ifade": "notr", "metin": "Abi, sen piyango bileti satıyorsun, değil mi?" },
+    { "tip": "replik", "id": "L09", "kim": "RIZA", "plan": "riza_orta", "ifade": "mutlu", "metin": "[laughs] Kırk yıldır satarım evladım. Bir kere bile çıkmadı.", "bosluk": 0.3 },
+    { "tip": "kart", "metin": "ERTESİ GÜN", "alt": "18:05", "sure": 1.8, "sfx": "whoosh" },
+    { "tip": "replik", "id": "L10", "kim": "RIZA", "plan": "kutlama", "ifade": "mutlu", "metin": "[ecstatic] [shouting] Çıktı! Büyük ikramiye bizim büfeden çıktı!", "sfx_alt": "kalabalik" },
+    { "tip": "replik", "id": "L11", "kim": "MERT", "plan": "mert_yakin", "ifade": "saskin", "metin": "[stunned] [whispers] Doğruymuş... Hepsi doğruymuş." },
+    { "tip": "replik", "id": "L12", "kim": "MERT", "plan": "ekran_kaza", "ifade": "korkmus", "metin": "[nervous] Turuncu montlu kurye... kırmızı motor..." },
+    { "tip": "replik", "id": "L13", "kim": "MERT", "plan": "mert_cok_yakin", "ifade": "korkmus", "metin": "[scared] [whispers] Bu benim.", "bosluk": 0.4 },
+    { "tip": "sfx", "ad": "bildirim", "sure": 0.6, "plan": "ekran_siparis" },
+    { "tip": "replik", "id": "L14", "kim": "MERT", "plan": "ekran_siparis", "ifade": "korkmus", "metin": "[panicking] Yok, yok, yok. Bu siparişi almıyorum." },
+    { "tip": "replik", "id": "L15", "kim": "RIZA", "plan": "riza_orta", "ifade": "uzgun", "metin": "[worried] Ne oldu oğlum? Rengin bembeyaz." },
+    { "tip": "replik", "id": "L16", "kim": "MERT", "plan": "mert_yakin", "ifade": "korkmus", "metin": "[shaky voice] Abi... bu akşam bir kaza olacak. Ben gitmezsem olmaz.", "bosluk": 0.2 },
+    { "tip": "sfx", "ad": "bildirim", "sure": 0.6, "plan": "ekran_guncel" },
+    { "tip": "replik", "id": "L17", "kim": "MERT", "plan": "ekran_guncel", "ifade": "korkmus", "metin": "[horrified] [whispers] Büfe sahibi mi?" },
+    { "tip": "replik", "id": "L18", "kim": "RIZA", "plan": "riza_gidiyor", "ifade": "mutlu", "metin": "[cheerful] Ben bir Moda'ya gidip ikramiyeyi yatırayım. Hemen dönerim!" },
+    { "tip": "replik", "id": "L19", "kim": "MERT", "plan": "mert_bagir", "ifade": "korkmus", "metin": "[screaming] Abi! Dur!", "bosluk": 0.3 },
+    { "tip": "kart", "metin": "DEVAM EDECEK", "alt": "", "sure": 2.5, "sfx": "vurus" }
+  ]
+}

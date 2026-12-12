@@ -145,3 +145,16 @@ function motor(x, y, s = 1) {
 }
 
 module.exports = { sokakArka, motor };
+
+// Görünüm kutusu (vb=[x,y,w,h] dünya koordinatı) ile 1080x1920 tam SVG. Kontur kalınlıkları yakınlaşmaya göre inceltilir.
+function sokakSVG(vb, o = {}) {
+  const k = 1080 / vb[2];
+  const m = (o.kontur || 1.1) / k;
+  let ic = sokakArka().replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${(w * Math.max(m, 0.35)).toFixed(2)}"`);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid slice">`;
+  if (o.blur) s += `<defs><filter id="bl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${o.blur / k}"/></filter></defs><g filter="url(#bl)">${ic}</g>`;
+  else s += ic;
+  if (o.karart) s += `<rect x="-2000" y="-2000" width="6000" height="6000" fill="${o.karartRenk || '#0b0a1c'}" opacity="${o.karart}"/>`;
+  return s + '</svg>';
+}
+module.exports.sokakSVG = sokakSVG;
