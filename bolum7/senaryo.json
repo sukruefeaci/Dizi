@@ -1,0 +1,938 @@
+{
+ "bolum": 7,
+ "baslik": "Son Manşet",
+ "sesler": {
+  "MERT": "dv1FlExW4kIBpj3BBTOM",
+  "RIZA": "mF7tIc9VLrznhGooGjaT",
+  "AYSE": "oPC5I9GKjMReiaM29gjY",
+  "HAKAN": "j82ax9yhzfYwq9lDvRWL"
+ },
+ "muzik": "Epic emotional finale underscore for a short animated drama, urgent ticking strings building to a powerful climax, then resolving into a warm hopeful piano and strings theme, no vocals, steady loop",
+ "sahneler": {
+  "kanca": {
+   "oyuncular": {
+    "riza": {
+     "p": [
+      4.6,
+      0.15,
+      -30.3
+     ]
+    }
+   },
+   "nesne": {
+    "far": {
+     "p": [
+      1.2,
+      0.75,
+      -90
+     ],
+     "i": 8,
+     "hale": 6
+    }
+   }
+  },
+  "bufe": {
+   "taraf": 1,
+   "sinir": [
+    -5.8,
+    8.4
+   ],
+   "oyuncular": {
+    "mert": {
+     "p": [
+      5.6,
+      0.15,
+      -1.2
+     ],
+     "bak": "ayse"
+    },
+    "ayse": {
+     "p": [
+      5.1,
+      0.15,
+      0.2
+     ],
+     "bak": "mert"
+    },
+    "hakan": {
+     "p": [
+      3.4,
+      0,
+      -3.6
+     ],
+     "gizli": true,
+     "bak": "mert"
+    }
+   },
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.6,
+      0,
+      -6.0
+     ],
+     "yon": 0
+    }
+   }
+  },
+  "yol": {
+   "oyuncular": {}
+  },
+  "gecit": {
+   "taraf": -1,
+   "genis": {
+    "p": [
+     -4.6,
+     3.4,
+     -23.5
+    ],
+    "h": [
+     3.2,
+     0.9,
+     -29.0
+    ],
+    "fov": 46,
+    "p2": [
+     -4.2,
+     3.0,
+     -24.5
+    ]
+   },
+   "oyuncular": {
+    "riza": {
+     "p": [
+      4.6,
+      0.15,
+      -30.3
+     ],
+     "bak": "mert"
+    },
+    "mert": {
+     "p": [
+      3.4,
+      0,
+      -25.6
+     ],
+     "bak": "riza"
+    },
+    "ayse": {
+     "p": [
+      4.1,
+      0.15,
+      -24.0
+     ],
+     "bak": "riza"
+    },
+    "hakan": {
+     "p": [
+      3.7,
+      0.15,
+      -23.2
+     ],
+     "bak": "riza"
+    }
+   },
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.4,
+      0,
+      -22.5
+     ],
+     "yon": 3.1416
+    }
+   }
+  },
+  "sonra": {
+   "gunduz": true,
+   "taraf": 1,
+   "sinir": [
+    -5.8,
+    8.4
+   ],
+   "genis": {
+    "p": [
+     -1.6,
+     3.0,
+     9.0
+    ],
+    "h": [
+     6.2,
+     1.4,
+     0.0
+    ],
+    "fov": 44,
+    "p2": [
+     -1.3,
+     2.4,
+     7.4
+    ]
+   },
+   "oyuncular": {
+    "mert": {
+     "p": [
+      5.95,
+      0.15,
+      -0.55
+     ],
+     "bak": "riza"
+    },
+    "riza": {
+     "p": [
+      8.0,
+      0.15,
+      0.25
+     ],
+     "bak": "mert"
+    },
+    "hakan": {
+     "p": [
+      5.2,
+      0.15,
+      -1.9
+     ],
+     "bak": "riza"
+    },
+    "ayse": {
+     "p": [
+      5.3,
+      0.15,
+      1.2
+     ],
+     "bak": "riza"
+    }
+   }
+  }
+ },
+ "ekranlar": {
+  "E1": {
+   "tip": "sayac",
+   "bas": "21:45:30",
+   "hedef": "21:47",
+   "tarih": "16 Aralık 2026, Çarşamba",
+   "alt": "Moda'da kaza · büfe sahibi",
+   "kol": [
+    "#e8732a",
+    "#c45a1c"
+   ]
+  },
+  "E2": {
+   "tip": "sayac",
+   "bas": "21:46:54",
+   "hedef": "21:47",
+   "tarih": "16 Aralık 2026, Çarşamba",
+   "alt": "Altı saniye…",
+   "zoom": 0.2
+  },
+  "E3": {
+   "tip": "silindi",
+   "sure": 4.0,
+   "satirlar": [
+    "Yarın henüz yazılmadı.",
+    "Manşetler boş."
+   ]
+  },
+  "E4": {
+   "tip": "soru",
+   "saat": "11:47",
+   "tarih": "23 Aralık 2026",
+   "satirlar": [
+    "Yarın Haber",
+    "seni seçti.",
+    "",
+    "Yarının haberlerini",
+    "birine göndermek",
+    "ister misin?"
+   ],
+   "bildirim": {
+    "metin": "Yeni bir davet: Yarın Haber",
+    "kalis": 1.4
+   }
+  }
+ },
+ "akis": [
+  {
+   "tip": "replik",
+   "id": "L01",
+   "kim": "RIZA",
+   "sahne": "kanca",
+   "plan": "ozel",
+   "ifade": "uzgun",
+   "metin": "[calm] [softly] Kırk yıl... İyi bir ömürdü.",
+   "sfx_once": "tiktak",
+   "once_sure": 0.8,
+   "kam": {
+    "p": [
+     3.7,
+     1.62,
+     -28.4
+    ],
+    "h": [
+     4.6,
+     1.62,
+     -30.3
+    ],
+    "p2": [
+     3.85,
+     1.62,
+     -28.75
+    ],
+    "fov": 38,
+    "odak": [
+     "riza"
+    ],
+    "yakin": true,
+    "bulanik": 6
+   }
+  },
+  {
+   "tip": "kart",
+   "metin": "SON MANŞET",
+   "alt": "FİNAL",
+   "sure": 2.2,
+   "sfx": "vurus"
+  },
+  {
+   "tip": "kart",
+   "metin": "ON DÖRT DAKİKA ÖNCE",
+   "alt": "21:33",
+   "sure": 1.6,
+   "sfx": "whoosh"
+  },
+  {
+   "tip": "replik",
+   "id": "L02",
+   "kim": "MERT",
+   "sahne": "bufe",
+   "plan": "yakin:mert>ayse",
+   "ifade": "korkmus",
+   "metin": "[panicked] Motor yok, taksi yok... On dört dakika!"
+  },
+  {
+   "tip": "sfx",
+   "ad": "araba",
+   "sure": 2.0,
+   "plan": "ozel",
+   "kam": {
+    "p": [
+     6.3,
+     1.6,
+     1.5
+    ],
+    "h": [
+     3.0,
+     1.0,
+     -5.0
+    ],
+    "fov": 42,
+    "odak": [
+     "mert",
+     "ayse"
+    ],
+    "bulanik": 0
+   },
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.0,
+      0,
+      -24
+     ],
+     "p2": [
+      2.6,
+      0,
+      -6.0
+     ],
+     "yon": 0,
+     "sure": 1.8
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L03",
+   "kim": "HAKAN",
+   "plan": "orta:hakan>mert",
+   "ifade": "sinirli",
+   "metin": "[shouting] Mert! Atla arabaya! Rıza Abi'yi ben de duydum!",
+   "oyuncu": {
+    "hakan": {
+     "gizli": false
+    },
+    "mert": {
+     "bak": "hakan"
+    },
+    "ayse": {
+     "bak": "hakan"
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L04",
+   "kim": "AYSE",
+   "plan": "yakin:ayse>hakan",
+   "ifade": "saskin",
+   "metin": "[surprised] Hakan Abi?!"
+  },
+  {
+   "tip": "replik",
+   "id": "L05",
+   "kim": "HAKAN",
+   "plan": "yakin:hakan>mert",
+   "ifade": "sinirli",
+   "metin": "[determined] Bir kere kaçtım o yoldan. Bir daha kaçmayacağım. Binin!",
+   "sfx_ek": [
+    {
+     "ad": "kapi",
+     "t": 4.2
+    }
+   ]
+  },
+  {
+   "tip": "replik",
+   "id": "L06",
+   "kim": "AYSE",
+   "sahne": "yol",
+   "plan": "ozel",
+   "ifade": "korkmus",
+   "metin": "[tense] Dokuz kırk üç! Daha hızlı, Hakan Abi!",
+   "sfx_ek": [
+    {
+     "ad": "motor",
+     "t": 0
+    }
+   ],
+   "kam": {
+    "p": [
+     -1.0,
+     1.3,
+     -1.5
+    ],
+    "h": [
+     2.0,
+     0.8,
+     -6.0
+    ],
+    "p2": [
+     -1.0,
+     1.3,
+     -9.5
+    ],
+    "h2": [
+     2.0,
+     0.8,
+     -14.0
+    ],
+    "fov": 42,
+    "el": 0.02,
+    "odak": [],
+    "bulanik": 0
+   },
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.0,
+      0,
+      -4
+     ],
+     "p2": [
+      2.0,
+      0,
+      -12
+     ],
+     "yon": 3.1416
+    },
+    "far": {
+     "p": [
+      2.0,
+      0.7,
+      -6.1
+     ],
+     "p2": [
+      2.0,
+      0.7,
+      -14.1
+     ],
+     "i": 30,
+     "hale": 5
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L07",
+   "kim": "HAKAN",
+   "plan": "ozel",
+   "ifade": "sinirli",
+   "metin": "[gritted teeth] Tutunun!",
+   "kam": {
+    "p": [
+     4.5,
+     0.9,
+     -21.0
+    ],
+    "h": [
+     2.0,
+     0.8,
+     -14.0
+    ],
+    "p2": [
+     4.5,
+     0.9,
+     -21.5
+    ],
+    "h2": [
+     2.0,
+     0.8,
+     -19.5
+    ],
+    "fov": 42,
+    "salla": 0.01,
+    "odak": [],
+    "bulanik": 0
+   },
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.0,
+      0,
+      -12
+     ],
+     "p2": [
+      2.0,
+      0,
+      -19
+     ],
+     "yon": 3.1416
+    },
+    "far": {
+     "p": [
+      2.0,
+      0.7,
+      -14.1
+     ],
+     "p2": [
+      2.0,
+      0.7,
+      -21.1
+     ],
+     "i": 35,
+     "hale": 6
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L08",
+   "kim": "MERT",
+   "plan": "ekran:E1",
+   "ifade": "korkmus",
+   "metin": "[whispers] Abi... dayan. Geliyorum.",
+   "nesne": {
+    "sedan": {
+     "p": [
+      2.0,
+      0,
+      -19
+     ],
+     "yon": 3.1416
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L09",
+   "kim": "MERT",
+   "sahne": "gecit",
+   "plan": "genis",
+   "ifade": "korkmus",
+   "metin": "[shouting] Rıza Abi!",
+   "oyuncu": {
+    "mert": {
+     "p": [
+      3.4,
+      0,
+      -25.6
+     ],
+     "p2": [
+      4.1,
+      0.15,
+      -28.7
+     ],
+     "yuru": true
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L10",
+   "kim": "RIZA",
+   "plan": "yakin:riza>mert",
+   "ifade": "uzgun",
+   "metin": "[surprised] [sad] Mert? Sen... Sen burada olmamalıydın, evlat."
+  },
+  {
+   "tip": "replik",
+   "id": "L11",
+   "kim": "MERT",
+   "plan": "yakin:mert>riza",
+   "ifade": "sinirli",
+   "metin": "[breathless] Sen de olmamalıydın! Ne bu, kahramanlık mı?!"
+  },
+  {
+   "tip": "replik",
+   "id": "L12",
+   "kim": "RIZA",
+   "plan": "orta:riza>mert",
+   "ifade": "uzgun",
+   "metin": "[gently] Manşet birine yazılacak oğlum. Bırak, yaşlı adam olsun."
+  },
+  {
+   "tip": "replik",
+   "id": "L13",
+   "kim": "MERT",
+   "plan": "cokyakin:mert",
+   "ifade": "uzgun",
+   "metin": "[crying] Hayır! Bir manşet için kimseyi feda etmeyeceğim. Ne seni... ne kendimi!",
+   "bosluk": 0.1
+  },
+  {
+   "tip": "sfx",
+   "ad": "tiktak",
+   "sure": 0.7,
+   "plan": "ekran:E2"
+  },
+  {
+   "tip": "replik",
+   "id": "L14",
+   "kim": "AYSE",
+   "plan": "ekran:E2",
+   "ifade": "korkmus",
+   "metin": "[shouting] Mert! Saat dokuz kırk yedi!"
+  },
+  {
+   "tip": "replik",
+   "id": "L15",
+   "kim": "MERT",
+   "plan": "ozel",
+   "ifade": "korkmus",
+   "metin": "[shouting] Tut elimi abi! İkimiz birden!",
+   "bosluk": 0,
+   "durum": {
+    "mert": {
+     "kollar": "uzan"
+    },
+    "riza": {
+     "kollar": "uzan"
+    }
+   },
+   "oyuncu": {
+    "mert": {
+     "p": [
+      4.1,
+      0.15,
+      -28.7
+     ],
+     "p2": [
+      5.3,
+      0.15,
+      -28.5
+     ]
+    },
+    "riza": {
+     "p": [
+      4.6,
+      0.15,
+      -30.3
+     ],
+     "p2": [
+      5.7,
+      0.15,
+      -29.5
+     ]
+    }
+   },
+   "kam": {
+    "p": [
+     1.0,
+     1.4,
+     -26.5
+    ],
+    "h": [
+     4.8,
+     1.0,
+     -29.5
+    ],
+    "p2": [
+     1.3,
+     1.4,
+     -26.8
+    ],
+    "fov": 44,
+    "salla": 0.02,
+    "odak": [
+     "mert",
+     "riza"
+    ],
+    "bulanik": 2
+   },
+   "nesne": {
+    "far": {
+     "p": [
+      1.2,
+      0.75,
+      -70
+     ],
+     "p2": [
+      1.2,
+      0.75,
+      -38
+     ],
+     "i": 20,
+     "i2": 80,
+     "hale": 14
+    }
+   }
+  },
+  {
+   "tip": "sfx",
+   "ad": "korna",
+   "sure": 1.8,
+   "plan": "ozel",
+   "flas": true,
+   "kam": {
+    "p": [
+     6.0,
+     0.6,
+     -34.5
+    ],
+    "h": [
+     1.4,
+     0.8,
+     -28
+    ],
+    "fov": 44,
+    "salla": 0.04,
+    "odak": [],
+    "bulanik": 0
+   },
+   "nesne": {
+    "far": {
+     "p": [
+      1.0,
+      0.7,
+      -44
+     ],
+     "p2": [
+      1.0,
+      0.7,
+      6
+     ],
+     "i": 70,
+     "hale": 10,
+     "dogrusal": true,
+     "sure": 0.9
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L16",
+   "kim": "RIZA",
+   "plan": "iki:mert,riza",
+   "ifade": "korkmus",
+   "metin": "[gasping] Yaşıyoruz... İkimiz de...",
+   "oyuncu": {
+    "mert": {
+     "bak": "riza"
+    },
+    "riza": {
+     "bak": "mert"
+    }
+   },
+   "bosluk": 0.3
+  },
+  {
+   "tip": "sfx",
+   "ad": "bildirim",
+   "sure": 0.6,
+   "plan": "ekran:E3"
+  },
+  {
+   "tip": "replik",
+   "id": "L17",
+   "kim": "MERT",
+   "plan": "ekran:E3",
+   "ifade": "saskin",
+   "metin": "[stunned] [whispers] Yarın henüz yazılmadı..."
+  },
+  {
+   "tip": "replik",
+   "id": "L18",
+   "kim": "AYSE",
+   "plan": "yakin:ayse>mert",
+   "ifade": "mutlu",
+   "metin": "[laughing and crying] Uygulama... kendini siliyor!",
+   "oyuncu": {
+    "ayse": {
+     "p": [
+      4.6,
+      0.15,
+      -27.4
+     ],
+     "bak": "mert"
+    },
+    "hakan": {
+     "p": [
+      4.4,
+      0.15,
+      -26.4
+     ],
+     "bak": "mert"
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L19",
+   "kim": "HAKAN",
+   "plan": "yakin:hakan>mert",
+   "ifade": "mutlu",
+   "metin": "[relieved laugh] Demek ki hiçbir manşete gerek yokmuş."
+  },
+  {
+   "tip": "replik",
+   "id": "L20",
+   "kim": "RIZA",
+   "plan": "yakin:riza>mert",
+   "ifade": "mutlu",
+   "metin": "[warm] Manşetleri biz yazamayız evlat. Ama birbirimizi bırakmayız.",
+   "bosluk": 0.4
+  },
+  {
+   "tip": "kart",
+   "metin": "BİR HAFTA SONRA",
+   "alt": "BÜFE 24",
+   "sure": 1.8,
+   "sfx": "whoosh"
+  },
+  {
+   "tip": "replik",
+   "id": "L21",
+   "kim": "HAKAN",
+   "sahne": "sonra",
+   "plan": "genis",
+   "ifade": "mutlu",
+   "metin": "[happy] Kızım ameliyattan çıktı, Rıza Abi. Doktor mucize dedi."
+  },
+  {
+   "tip": "replik",
+   "id": "L22",
+   "kim": "RIZA",
+   "plan": "yakin:riza>hakan",
+   "ifade": "mutlu",
+   "metin": "[laughs] Mucize değil, piyango! Kırk yılda bir çıktı, yerini buldu.",
+   "durum": {
+    "riza": {
+     "kollar": "cay"
+    }
+   },
+   "sfx_ek": [
+    {
+     "ad": "cay",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "tip": "replik",
+   "id": "L23",
+   "kim": "AYSE",
+   "plan": "yakin:ayse>riza",
+   "ifade": "mutlu",
+   "metin": "[cheerful] Haberimi de yazdım: Kadıköy'ün en cömert büfecisi!"
+  },
+  {
+   "tip": "replik",
+   "id": "L24",
+   "kim": "MERT",
+   "plan": "yakin:mert>riza",
+   "ifade": "mutlu",
+   "metin": "[laughs] Ben de yeni motor aldım. Bu sefer kask da var!",
+   "bosluk": 0.3
+  },
+  {
+   "tip": "sfx",
+   "ad": "bildirim",
+   "sure": 0.7,
+   "plan": "ekran:E4"
+  },
+  {
+   "tip": "replik",
+   "id": "L25",
+   "kim": "MERT",
+   "plan": "ekran:E4",
+   "ifade": "saskin",
+   "metin": "[shocked] [whispers] Bu da ne? Uygulama silinmişti..."
+  },
+  {
+   "tip": "replik",
+   "id": "L26",
+   "kim": "MERT",
+   "plan": "ekran:E4",
+   "ifade": "saskin",
+   "metin": "[thoughtful] Yarının haberlerini... birine göndermek ister miyim?"
+  },
+  {
+   "tip": "replik",
+   "id": "L27",
+   "kim": "MERT",
+   "plan": "cokyakin:mert",
+   "ifade": "notr",
+   "metin": "[softly] Sen olsan... yarının haberlerini bilmek ister miydin?",
+   "karart": 0.15,
+   "oyuncu": {
+    "mert": {
+     "bak": "kamera"
+    }
+   }
+  },
+  {
+   "tip": "replik",
+   "id": "L28",
+   "kim": "MERT",
+   "plan": "cokyakin:mert",
+   "ifade": "uzgun",
+   "metin": "[thoughtful] Yoksa bazı manşetler... hiç okunmamalı mı?",
+   "karart": 0.2
+  },
+  {
+   "tip": "replik",
+   "id": "L29",
+   "kim": "MERT",
+   "plan": "cokyakin:mert",
+   "ifade": "mutlu",
+   "metin": "[warm] Cevabını yorumlara yaz. Ben... kararımı verdim.",
+   "karart": 0.25,
+   "bosluk": 0.6
+  },
+  {
+   "tip": "kart",
+   "metin": "SEN OLSAN?",
+   "alt": "FİNAL",
+   "satirlar": [
+    "EVET Mİ, HAYIR MI?",
+    "YORUMLARA YAZ"
+   ],
+   "sure": 4.0,
+   "sfx": "vurus"
+  },
+  {
+   "tip": "kart",
+   "metin": "SON",
+   "alt": "YARIN HABER",
+   "sure": 2.2
+  }
+ ]
+}

@@ -191,6 +191,7 @@ function nesneler(seg, sh, tl) {
     const r = { ...o, p: o.p2 ? lerp(o.p, o.p2, o.dogrusal ? Math.min(1, Math.max(0, (tl - (o.gecikme || 0)) / (o.sure || (seg.son - seg.bas)))) : u) : o.p };
     if (ad === 'ates') r.t = seg.bas + tl;
     if (o.i2 != null) r.i = o.i + (o.i2 - o.i) * u;
+    if (o.s2 != null) r.s = o.s + (o.s2 - o.s) * u;
     out[ad] = r;
   }
   return out;
@@ -273,7 +274,7 @@ function genelPlan(seg, tl, tg) {
     k = hareket(seg, tl, { p, h: bk, fov: 42 }, { p, h: bk, fov: 42 }, { el: 0.02, salla: 0.006 });
     odak = [A]; bul = tip === 'takip' ? 4 : 2; yazi = 1500;
   }
-  if (!(tip === 'ozel' || seg.kam) && tip !== 'genis') { const [sx0, sx1] = sh.sinir || [-5.8, 6.2]; k.p[0] = Math.min(sx1, Math.max(sx0, k.p[0])); }
+  if (!(tip === 'ozel' || seg.kam) && tip !== 'genis') { const [sx0, sx1, sz0 = -1e9, sz1 = 1e9] = sh.sinir || [-5.8, 6.2]; k.p[0] = Math.min(sx1, Math.max(sx0, k.p[0])); k.p[2] = Math.min(sz1, Math.max(sz0, k.p[2])); }
   // karakterler
   const liste = [];
   for (const [ad, o] of Object.entries(seg.oy)) {
@@ -290,7 +291,7 @@ function genelPlan(seg, tl, tg) {
     const durum = { ...(o.durum || {}), ...tekD, ...(arka ? { arka: true } : {}), ...(o.yuru ? { adim: tl * 1.0 } : {}) };
     if (durum.sallama === 'el') durum.sallama = Math.sin(tg * 9);
     const yakin = odak.includes(ad) && (tip === 'yakin' || tip === 'cokyakin' || tip === 'telefon' || o.motorda || (seg.kam && seg.kam.yakin));
-    liste.push(kr(ad, p, seg, tg, k, { odak: odak.includes(ad), kirp: (yakin || o.motorda) ? UST_KIRP : undefined, ton: o.ton || sh.ton || (sh.gunduz ? '#ffffff' : '#f4f0f6'),
+    liste.push(kr(ad, p, seg, tg, k, { odak: odak.includes(ad), kirp: (yakin || o.motorda) ? UST_KIRP : undefined, ton: o.ton || seg.ton || sh.ton || (nes.ates ? '#ffe2c8' : sh.gunduz ? '#ffffff' : '#f4f0f6'),
       olcek: o.olcek, durum, ifade: tekD.ifade, agiz: tekD.agiz, kafaAci: tekD.kafaAci }));
   }
   const odakNesne = (seg.odakNesne || sh.odakNesne || []).concat(tip.startsWith('takip') ? ['motor'] : []);
@@ -301,7 +302,7 @@ function nesneObj(n) {
   const r = {};
   if (n.sedan) r.sedan = { p: n.sedan.p, yon: n.sedan.yon ?? 0 };
   if (n.motor) r.motor = { p: n.motor.p, yon: n.motor.yon || 0, yatik: n.motor.yatik || 0 };
-  if (n.ates) r.ates = { p: n.ates.p, s: n.ates.s || 1, t: n.ates.t };
+  if (n.ates && (n.ates.s ?? 1) > 0.02) r.ates = { p: n.ates.p, s: n.ates.s ?? 1, t: n.ates.t };
   if (n.far) r.far = { p: n.far.p, i: n.far.i ?? 40, hale: n.far.hale || 6 };
   if (n.bidon) r.bidon = { p: n.bidon.p };
   return r;
@@ -327,9 +328,12 @@ function kareDurumu(i) {
   const rd = path.join(BOLUM, 'render3d'); fs.mkdirSync(rd, { recursive: true });
   const PORT = 8770 + (parseInt(argVal('--port') || '0'));
   const srv = await sunucu(PORT);
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const NT = parseInt(argVal('--tarayici') || '1');
+  const tarayicilar = await Promise.all(Array.from({ length: NT }, () => chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })));
+  const browser = { close: () => Promise.all(tarayicilar.map(b => b.close())) };
+  let sayac = 0;
   const yeniSayfa = async () => {
-    const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    const p = await tarayicilar[(sayac++) % NT].newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     p.on('pageerror', e => console.log('SAYFA HATASI', e.message));
     await p.goto(`http://127.0.0.1:${PORT}/sahne3d/index.html`);
     await p.waitForFunction('window.hazir === true', null, { timeout: 180000 });

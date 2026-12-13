@@ -1,0 +1,987 @@
+{
+ "L01": [
+  {
+   "w": "Ayşe,",
+   "start": 0.16,
+   "end": 0.8
+  },
+  {
+   "w": "çekil",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "w": "oradan!",
+   "start": 1.2,
+   "end": 1.76
+  },
+  {
+   "w": "Çekil!",
+   "start": 1.8,
+   "end": 2.56
+  }
+ ],
+ "L02": [
+  {
+   "w": "İniyor...",
+   "start": 0.08,
+   "end": 1.28
+  },
+  {
+   "w": "Elinde",
+   "start": 1.36,
+   "end": 1.76
+  },
+  {
+   "w": "bir",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "w": "bidon",
+   "start": 2.04,
+   "end": 2.32
+  },
+  {
+   "w": "var.",
+   "start": 2.4,
+   "end": 3.04
+  }
+ ],
+ "L03": [
+  {
+   "w": "Sen",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "w": "burada",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "w": "kal.",
+   "start": 0.8,
+   "end": 1.44
+  },
+  {
+   "w": "Ben",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "w": "konuşacağım.",
+   "start": 1.68,
+   "end": 2.64
+  }
+ ],
+ "L04": [
+  {
+   "w": "Deli",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "w": "misin",
+   "start": 0.44,
+   "end": 0.64
+  },
+  {
+   "w": "sen?",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "w": "Adam",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "w": "benzin",
+   "start": 1.84,
+   "end": 2.16
+  },
+  {
+   "w": "taşıyor!",
+   "start": 2.24,
+   "end": 3.12
+  }
+ ],
+ "L05": [
+  {
+   "w": "O",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "w": "yüzden",
+   "start": 0.28,
+   "end": 0.72
+  },
+  {
+   "w": "konuşmam",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "w": "lazım.",
+   "start": 1.32,
+   "end": 2.0
+  },
+  {
+   "w": "Haberde",
+   "start": 2.24,
+   "end": 2.72
+  },
+  {
+   "w": "biz",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "w": "yanıyoruz,",
+   "start": 3.04,
+   "end": 3.68
+  },
+  {
+   "w": "unuttun",
+   "start": 3.76,
+   "end": 4.16
+  },
+  {
+   "w": "mu?",
+   "start": 4.24,
+   "end": 4.64
+  }
+ ],
+ "L06": [
+  {
+   "w": "Affet",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "w": "beni",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "w": "Rıza",
+   "start": 0.84,
+   "end": 1.12
+  },
+  {
+   "w": "Abi...",
+   "start": 1.2,
+   "end": 1.92
+  },
+  {
+   "w": "Başka",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "w": "çarem",
+   "start": 2.4,
+   "end": 2.8
+  },
+  {
+   "w": "yok.",
+   "start": 2.907,
+   "end": 3.36
+  }
+ ],
+ "L07": [
+  {
+   "w": "Hakan",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "w": "Abi.",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "w": "Bırak",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "w": "o",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "w": "bidonu.",
+   "start": 1.44,
+   "end": 2.08
+  }
+ ],
+ "L08": [
+  {
+   "w": "Mert?!",
+   "start": 0.24,
+   "end": 0.92
+  },
+  {
+   "w": "Ne",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "w": "işin",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "w": "var",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "w": "senin",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "w": "burada?!",
+   "start": 2.04,
+   "end": 2.64
+  }
+ ],
+ "L09": [
+  {
+   "w": "Biliyorum",
+   "start": 0.08,
+   "end": 0.48
+  },
+  {
+   "w": "abi.",
+   "start": 0.68,
+   "end": 0.96
+  },
+  {
+   "w": "Moda'yı,",
+   "start": 1.36,
+   "end": 2.0
+  },
+  {
+   "w": "bileti,",
+   "start": 2.24,
+   "end": 3.04
+  },
+  {
+   "w": "kamerayı...",
+   "start": 3.08,
+   "end": 4.16
+  },
+  {
+   "w": "Hepsini",
+   "start": 4.24,
+   "end": 4.56
+  },
+  {
+   "w": "biliyorum.",
+   "start": 4.613,
+   "end": 5.2
+  }
+ ],
+ "L10": [
+  {
+   "w": "Bilmiyorsun!",
+   "start": 0.16,
+   "end": 1.04
+  },
+  {
+   "w": "Hiçbir",
+   "start": 1.44,
+   "end": 1.84
+  },
+  {
+   "w": "şey",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "w": "bilmiyorsun!",
+   "start": 2.16,
+   "end": 3.36
+  }
+ ],
+ "L11": [
+  {
+   "w": "Kızım",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "w": "hasta,",
+   "start": 1.24,
+   "end": 1.64
+  },
+  {
+   "w": "Mert.",
+   "start": 1.68,
+   "end": 2.32
+  },
+  {
+   "w": "Ameliyat",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "w": "olması",
+   "start": 2.8,
+   "end": 3.12
+  },
+  {
+   "w": "lazım.",
+   "start": 3.2,
+   "end": 3.84
+  },
+  {
+   "w": "Bankaya",
+   "start": 3.96,
+   "end": 4.32
+  },
+  {
+   "w": "borcum",
+   "start": 4.44,
+   "end": 4.72
+  },
+  {
+   "w": "boğazımda.",
+   "start": 4.8,
+   "end": 5.76
+  }
+ ],
+ "L12": [
+  {
+   "w": "O",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "w": "gece",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "w": "fren",
+   "start": 1.4,
+   "end": 1.68
+  },
+  {
+   "w": "tutmadı.",
+   "start": 1.72,
+   "end": 2.32
+  },
+  {
+   "w": "Kaçtım.",
+   "start": 2.72,
+   "end": 3.28
+  },
+  {
+   "w": "Sonra",
+   "start": 3.76,
+   "end": 4.0
+  },
+  {
+   "w": "geri",
+   "start": 4.08,
+   "end": 4.28
+  },
+  {
+   "w": "döndüm...",
+   "start": 4.32,
+   "end": 5.2
+  },
+  {
+   "w": "Yolda",
+   "start": 5.24,
+   "end": 5.52
+  },
+  {
+   "w": "bir",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "w": "zarf",
+   "start": 5.76,
+   "end": 6.0
+  },
+  {
+   "w": "buldum.",
+   "start": 6.08,
+   "end": 6.72
+  }
+ ],
+ "L13": [
+  {
+   "w": "Biletin",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "w": "kimin",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "w": "olduğunu",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "w": "biliyordun",
+   "start": 1.333,
+   "end": 1.76
+  },
+  {
+   "w": "ama.",
+   "start": 1.84,
+   "end": 2.4
+  }
+ ],
+ "L14": [
+  {
+   "w": "Biliyordum.",
+   "start": 0.16,
+   "end": 1.2
+  },
+  {
+   "w": "Kızımın",
+   "start": 1.52,
+   "end": 1.92
+  },
+  {
+   "w": "ameliyat",
+   "start": 2.0,
+   "end": 2.4
+  },
+  {
+   "w": "parası,",
+   "start": 2.48,
+   "end": 2.84
+  },
+  {
+   "w": "dedim.",
+   "start": 2.88,
+   "end": 3.4
+  },
+  {
+   "w": "Allah",
+   "start": 3.68,
+   "end": 4.0
+  },
+  {
+   "w": "gönderdi,",
+   "start": 4.08,
+   "end": 4.613
+  },
+  {
+   "w": "dedim.",
+   "start": 4.667,
+   "end": 5.12
+  }
+ ],
+ "L15": [
+  {
+   "w": "Allah",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "w": "göndermedi,",
+   "start": 0.4,
+   "end": 1.067
+  },
+  {
+   "w": "Hakan",
+   "start": 1.093,
+   "end": 1.36
+  },
+  {
+   "w": "Abi.",
+   "start": 1.44,
+   "end": 2.08
+  },
+  {
+   "w": "O,",
+   "start": 2.16,
+   "end": 2.48
+  },
+  {
+   "w": "Rıza",
+   "start": 2.52,
+   "end": 2.8
+  },
+  {
+   "w": "Amca'nın",
+   "start": 2.88,
+   "end": 3.36
+  },
+  {
+   "w": "kırk",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "w": "yıllık",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "w": "emeğiydi.",
+   "start": 4.0,
+   "end": 4.8
+  }
+ ],
+ "L16": [
+  {
+   "w": "Benzin",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "w": "döküldü...",
+   "start": 0.52,
+   "end": 1.36
+  },
+  {
+   "w": "Çakmak",
+   "start": 1.4,
+   "end": 1.68
+  },
+  {
+   "w": "elimden",
+   "start": 1.8,
+   "end": 2.08
+  },
+  {
+   "w": "kaydı!",
+   "start": 2.12,
+   "end": 2.88
+  }
+ ],
+ "L17": [
+  {
+   "w": "Ayşe!",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "w": "Yangın",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "w": "tüpü!",
+   "start": 1.28,
+   "end": 1.84
+  },
+  {
+   "w": "Büfenin",
+   "start": 1.867,
+   "end": 2.24
+  },
+  {
+   "w": "yanında!",
+   "start": 2.32,
+   "end": 3.12
+  }
+ ],
+ "L18": [
+  {
+   "w": "Buldum!",
+   "start": 0.08,
+   "end": 0.8
+  },
+  {
+   "w": "Çekil,",
+   "start": 1.04,
+   "end": 1.52
+  },
+  {
+   "w": "Mert!",
+   "start": 1.6,
+   "end": 2.24
+  }
+ ],
+ "L19": [
+  {
+   "w": "Söndü...",
+   "start": 1.28,
+   "end": 2.24
+  },
+  {
+   "w": "Söndü.",
+   "start": 2.28,
+   "end": 3.12
+  }
+ ],
+ "L20": [
+  {
+   "w": "Ne",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "w": "oluyor",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "w": "burada?",
+   "start": 0.72,
+   "end": 1.28
+  },
+  {
+   "w": "Hakan?",
+   "start": 1.52,
+   "end": 2.12
+  },
+  {
+   "w": "Bu",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "w": "ne",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "w": "hâl?",
+   "start": 2.6,
+   "end": 3.2
+  }
+ ],
+ "L21": [
+  {
+   "w": "Rıza",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "w": "Abi...",
+   "start": 1.12,
+   "end": 1.92
+  },
+  {
+   "w": "Bilet",
+   "start": 2.0,
+   "end": 2.24
+  },
+  {
+   "w": "bende.",
+   "start": 2.32,
+   "end": 2.8
+  },
+  {
+   "w": "Al.",
+   "start": 3.2,
+   "end": 3.6
+  },
+  {
+   "w": "Al,",
+   "start": 4.0,
+   "end": 4.2
+  },
+  {
+   "w": "ne",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "w": "olur",
+   "start": 4.4,
+   "end": 4.56
+  },
+  {
+   "w": "affet",
+   "start": 4.64,
+   "end": 5.04
+  },
+  {
+   "w": "beni.",
+   "start": 5.12,
+   "end": 5.68
+  }
+ ],
+ "L22": [
+  {
+   "w": "Kızının",
+   "start": 0.08,
+   "end": 0.48
+  },
+  {
+   "w": "ameliyatı...",
+   "start": 0.56,
+   "end": 1.68
+  },
+  {
+   "w": "Ne",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "w": "kadar",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "w": "tutuyor,",
+   "start": 2.16,
+   "end": 2.64
+  },
+  {
+   "w": "Hakan?",
+   "start": 2.773,
+   "end": 3.36
+  }
+ ],
+ "L23": [
+  {
+   "w": "Abi...?",
+   "start": 0.24,
+   "end": 1.2
+  }
+ ],
+ "L24": [
+  {
+   "w": "Kırk",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "w": "yıl",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "w": "bekledim",
+   "start": 0.68,
+   "end": 1.04
+  },
+  {
+   "w": "bu",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "w": "bileti.",
+   "start": 1.2,
+   "end": 2.0
+  },
+  {
+   "w": "Bir",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "w": "çocuğun",
+   "start": 2.24,
+   "end": 2.56
+  },
+  {
+   "w": "canından",
+   "start": 2.64,
+   "end": 3.12
+  },
+  {
+   "w": "kıymetli",
+   "start": 3.16,
+   "end": 3.6
+  },
+  {
+   "w": "değil.",
+   "start": 3.68,
+   "end": 4.16
+  }
+ ],
+ "L25": [
+  {
+   "w": "Abi...",
+   "start": 1.36,
+   "end": 2.32
+  },
+  {
+   "w": "Sen",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "w": "var",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "w": "ya...",
+   "start": 2.96,
+   "end": 3.52
+  }
+ ],
+ "L26": [
+  {
+   "w": "On",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "w": "altı",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "w": "Aralık...",
+   "start": 0.64,
+   "end": 1.36
+  },
+  {
+   "w": "Moda'da",
+   "start": 1.6,
+   "end": 2.08
+  },
+  {
+   "w": "kaza...",
+   "start": 2.32,
+   "end": 3.04
+  },
+  {
+   "w": "Kurye",
+   "start": 3.08,
+   "end": 3.44
+  },
+  {
+   "w": "Mert",
+   "start": 3.48,
+   "end": 3.76
+  },
+  {
+   "w": "Y.",
+   "start": 3.88,
+   "end": 4.32
+  }
+ ],
+ "L27": [
+  {
+   "w": "Hayatını",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "w": "kaybetti...",
+   "start": 0.8,
+   "end": 2.0
+  },
+  {
+   "w": "Saat",
+   "start": 2.24,
+   "end": 2.56
+  },
+  {
+   "w": "dokuz",
+   "start": 2.8,
+   "end": 3.04
+  },
+  {
+   "w": "kırk",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "w": "yedi.",
+   "start": 3.36,
+   "end": 3.84
+  }
+ ],
+ "L28": [
+  {
+   "w": "Mert?",
+   "start": 0.16,
+   "end": 0.64
+  },
+  {
+   "w": "İyi",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "w": "misin?",
+   "start": 1.32,
+   "end": 2.0
+  },
+  {
+   "w": "Yüzün",
+   "start": 2.04,
+   "end": 2.32
+  },
+  {
+   "w": "bembeyaz",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "w": "olmuş.",
+   "start": 2.96,
+   "end": 3.68
+  }
+ ],
+ "L29": [
+  {
+   "w": "İyiyim.",
+   "start": 1.467,
+   "end": 2.4
+  },
+  {
+   "w": "Sadece...",
+   "start": 2.48,
+   "end": 3.44
+  },
+  {
+   "w": "biraz",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "w": "yorgunum.",
+   "start": 3.84,
+   "end": 4.72
+  }
+ ],
+ "L30": [
+  {
+   "w": "Rıza",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "w": "Abi'yi",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "w": "kurtardım.",
+   "start": 0.96,
+   "end": 2.0
+  },
+  {
+   "w": "Ama",
+   "start": 2.04,
+   "end": 2.24
+  },
+  {
+   "w": "sıra...",
+   "start": 2.32,
+   "end": 3.12
+  },
+  {
+   "w": "bende.",
+   "start": 3.16,
+   "end": 3.84
+  }
+ ]
+}

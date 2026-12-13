@@ -336,7 +336,7 @@ export function kurDunya(sahne) {
   sahne.add(kutu(0.07, 2.6, 0.07, mat(0x30343c), 5.6, 1.45, -26.5));
   const td = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 1.2), [tdM, tdM, mat(0x1f4f9a), mat(0x1f4f9a), mat(0x1f4f9a), mat(0x1f4f9a)]); td.position.set(5.6, 2.85, -26.5); kenarli(td); sahne.add(td);
   // ---- siyah sedan (hareketli) ----
-  const sedan = araba(sahne, 2.0, -60, 0x16161c, Math.PI); sedan.visible = false; nesne.sedan = sedan;
+  const sedan = araba(sahne, 2.0, -60, 0x0b0b0e, Math.PI); sedan.visible = false; nesne.sedan = sedan;
   const plakaD = tuval(256, 64, (c, W, H) => { c.fillStyle = '#f4f4f0'; c.fillRect(0, 0, W, H); c.fillStyle = '#1f4f9a'; c.fillRect(0, 0, 34, H); c.fillStyle = '#fff'; c.font = '700 16px Inter'; c.fillText('TR', 6, 50); c.strokeStyle = '#111'; c.lineWidth = 4; c.strokeRect(2, 2, W - 4, H - 4); c.fillStyle = '#111'; c.font = '900 40px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('34 HK 2147', 145, 34); });
   for (const sz of [2.13, -2.13]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.13), new THREE.MeshBasicMaterial({ map: plakaD })); pl.position.set(0, 0.45, sz); if (sz < 0) pl.rotation.y = Math.PI; sedan.add(pl); }
   // ezik tampon (sağ ön)
@@ -408,7 +408,7 @@ function zamanKur(sahne) {
     if (o.isDirectionalLight) sahne.userData.gunes = o;
     if (o.isSprite && o.material.blending === THREE.AdditiveBlending) haleler.push(o);
     if (o.isPoints || (o.geometry && o.geometry.type === 'CircleGeometry')) gece.push(o);
-    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.emissiveMap) emis.push([m, m.emissiveIntensity]); });
+    if (o.material && o.position.x < 150 && !(o.parent && o.parent.parent && o.parent.parent.position && o.parent.parent.position.x > 150)) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if ((m.emissiveMap || (m.emissive && m.emissive.getHex() > 0)) && !emis.some(e => e[0] === m)) emis.push([m, m.emissiveIntensity]); });
   });
   const gok = sahne.children.find(o => o.geometry && o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius === 400);
   const geceRenk = gok.geometry.attributes.color.array.slice();

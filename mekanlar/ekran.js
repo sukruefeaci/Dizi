@@ -170,7 +170,19 @@ function siparis(s, t) {
     <rect x="${50 + (SW - 124) / 2}" y="326" width="${(SW - 124) / 2}" height="72" rx="18" fill="#2e9e5b" stroke="${INK}" stroke-width="3"/>${T(50 + 3 * (SW - 124) / 4, 373, 'KABUL ET', 30, '#fff', 900, 'text-anchor="middle"')}</g>`;
 }
 
+function notKagidi(s, t) {
+  const a = yum(t / 0.4);
+  let r = `<g transform="translate(540,1080) rotate(${(-3 + Math.sin(t * 1.3) * 0.6).toFixed(2)}) translate(-540,-1080)" opacity="${a.toFixed(3)}">
+    <rect x="170" y="420" width="740" height="1060" rx="10" fill="#000" opacity="0.3" transform="translate(12,14)"/>
+    <rect x="170" y="420" width="740" height="1060" rx="10" fill="#f6efd9" stroke="${INK}" stroke-width="6"/>`;
+  for (let i = 0; i < 16; i++) r += `<line x1="210" y1="${540 + i * 58}" x2="870" y2="${540 + i * 58}" stroke="#c9d6e8" stroke-width="3"/>`;
+  (s.satirlar || []).forEach((l, i) => { r += `<text x="230" y="${528 + i * 116}" font-family="Inter" font-style="italic" font-weight="700" font-size="54" fill="#2a3a7a">${esc(l)}</text>`; });
+  r += `</g><ellipse cx="200" cy="1500" rx="110" ry="130" fill="#e7b087" stroke="${INK}" stroke-width="8"/><ellipse cx="880" cy="1500" rx="110" ry="130" fill="#cf9469" stroke="${INK}" stroke-width="8"/>`;
+  return r;
+}
+
 function ekran(s, t) {
+  if (s.tip === 'not') return notKagidi(s, t);
   const nabiz = 0.5 + 0.5 * Math.sin(t * 6);
   let s2 = '';
   const kol = s.kol || ['#e8732a', '#c45a1c'], ten = s.ten || ['#e7b087', '#cf9469'];

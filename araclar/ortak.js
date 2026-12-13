@@ -23,7 +23,12 @@ function zamanCizelgesi(BOLUM) {
       const bagir = /shouting|screaming|ecstatic/.test(a.metin);
       const yeni = { ...a, sen: !!sen.sahneler, bas: t, son: t + on + d + (a.bosluk ?? 0.25), konusma: [t + on, t + on + d], kelimeler, bagir };
       const once = segler[segler.length - 1];
-      if (once && once.tip === 'sfx' && once.plan === a.plan) { yeni.bas = once.bas; segler[segler.length - 1] = yeni; }
+      if (once && once.tip === 'sfx' && once.plan === a.plan) {
+        yeni.bas = once.bas;
+        for (const k of ['sahne', 'nesne', 'durum']) if (once[k] && !a[k]) yeni[k] = once[k];
+        if (once.oyuncu) yeni.oyuncu = { ...once.oyuncu, ...(a.oyuncu || {}) };
+        segler[segler.length - 1] = yeni;
+      }
       else segler.push(yeni);
       t = yeni.son;
     } else if (a.tip === 'kart') {
@@ -50,7 +55,7 @@ function agiz(seg, kim, tg) {
     if (tg >= w.s && tg <= w.e) {
       if (w.e - tg < 0.04) return 'az';
       const f = Math.floor((tg - w.s) * 11) % 4;
-      if (seg.bagir) return ['bagir', 'acik', 'bagir', 'az'][f];
+      if (seg.bagir) return (seg.sen && /korkmus/.test(seg.ifade || '') ? ['bagir', 'o', 'bagir', 'az'] : ['bagir', 'acik', 'bagir', 'az'])[f];
       if (seg.sen && /korkmus|uzgun|saskin|sinirli/.test(seg.ifade || '')) return ['o', 'az', 'o', 'kapali'][f];
       return ['acik', 'az', 'o', 'az'][f];
     }
