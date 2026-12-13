@@ -204,7 +204,7 @@ function genelPlan(seg, tl, tg) {
   const [tip, arg = ''] = (seg.plan || 'genis').split(':');
   const [A, B] = arg.split(/[>,]/);
   const pos = ad => oyuncuKonum(seg, ad, tl, nes);
-  const bas = ad => { const p = pos(ad); const o = seg.oy[ad] || {}; return [p[0], p[1] + 1.5 * (o.olcek || 1), p[2]]; };
+  const bas = ad => { const p = pos(ad); const o = seg.oy[ad] || {}; const ot = { ...(o.durum || {}), ...((seg.durum || {})[ad] || {}) }.otur; return [p[0], p[1] + (ot ? 1.08 : 1.5) * (o.olcek || 1), p[2]]; };
   const taraf = sh.taraf || 1;
   const yonVarsay = sh.yon || [-1, 0, 0];
   let k, bul = 0, yazi = 1450, odak = [], karart = 0, ust = '';
@@ -254,8 +254,8 @@ function genelPlan(seg, tl, tg) {
   } else if (tip === 'omuz') {
     const dir = v3.yatay(v3.sub(pos(B), pos(A)));
     const yan = yanVek(A, B), hA = bas(A), hB = bas(B);
-    const p1 = v3.add(v3.add(hA, v3.mul(dir, -0.9)), v3.add(v3.mul(yan, 0.45), [0, 0.12, 0]));
-    const p2 = v3.add(v3.add(hA, v3.mul(dir, -0.75)), v3.add(v3.mul(yan, 0.42), [0, 0.1, 0]));
+    const p1 = v3.add(v3.add(hA, v3.mul(dir, YATAY ? -1.45 : -0.9)), v3.add(v3.mul(yan, YATAY ? 0.62 : 0.45), [0, 0.12, 0]));
+    const p2 = v3.add(v3.add(hA, v3.mul(dir, YATAY ? -1.3 : -0.75)), v3.add(v3.mul(yan, YATAY ? 0.6 : 0.42), [0, 0.1, 0]));
     k = hareket(seg, tl, { p: p1, h: hB, fov: 36 }, { p: p2, h: hB, fov: 35 }, { el: 0.008 });
     odak = [B]; bul = 7;
   } else if (tip === 'iki') {
@@ -286,7 +286,7 @@ function genelPlan(seg, tl, tg) {
     else { const bk = (seg.oy[ozne] || {}).bak; const bp = bk && bk !== 'kamera' ? (Array.isArray(bk) ? bk : pos(bk)) : null; if (bp) { const q = v3.sub(bp, pos(ozne)); yon = Math.sign(q[0] * r[0] + q[2] * r[2]); } }
     if (!yon) yon = (seg.id || '').length % 2 ? 1 : -1;
     const kay = yariX / 3 * (seg.ucte ?? 1);
-    k.h = v3.add(k.h, v3.mul(r, yon * kay)); k.h[1] -= yariY * (tip === 'orta' ? 0.22 : tip === 'omuz' ? 0.12 : 0.3);
+    k.h = v3.add(k.h, v3.mul(r, yon * kay)); k.h[1] -= yariY * (tip === 'orta' ? 0.13 : tip === 'omuz' ? 0.1 : 0.24);
   }
   if (!(tip === 'ozel' || seg.kam) && tip !== 'genis') { const [sx0, sx1, sz0 = -1e9, sz1 = 1e9] = sh.sinir || [-5.8, 6.2]; k.p[0] = Math.min(sx1, Math.max(sx0, k.p[0])); k.p[2] = Math.min(sz1, Math.max(sz0, k.p[2])); }
   // karakterler
@@ -327,6 +327,7 @@ function nesneObj(n) {
   if (n.kafe) r.kafeAcik = true;
   if (n.kepenk) r.kepenk = n.kepenk.k ?? 1;
   if (n.cayTabela) r.cayTabela = true;
+  if (n.tabure) r.tabure = true;
   return r;
 }
 

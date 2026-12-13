@@ -475,6 +475,14 @@ function devirEkleri(sahne, nesne) {
   gs.position.set(6.05, 0.15, -2.15); gs.rotation.y = 0; sahne.add(gs);
   const cayT = tuval(512, 340, (c, W, H) => { c.fillStyle = '#fdf8e8'; c.fillRect(0, 0, W, H); c.strokeStyle = INK; c.lineWidth = 12; c.strokeRect(0, 0, W, H); c.textAlign = 'center'; c.fillStyle = '#c0392b'; c.font = '900 100px Inter'; c.fillText('BEDAVA', W / 2, 130); c.fillStyle = INK; c.font = '900 130px Inter'; c.fillText('ÇAY!', W / 2, 280); });
   const ct = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.66), mat(0xffffff, { map: cayT, side: THREE.DoubleSide })); ct.position.set(6.3, 1.85, 1.6); ct.rotation.y = -Math.PI / 2; ct.rotation.z = 0.05; ct.visible = false; sahne.add(ct); nesne.cayTabela = ct;
+  // büfe önü çay tabureleri (d.tabure ile görünür)
+  const tbr = new THREE.Group(); tbr.name = 'tabure';
+  for (const z of [0.35, 1.35]) {
+    tbr.add(kutu(0.42, 0.06, 0.42, mat(0x8a5a32), 3.95, 0.47, z));
+    for (const [dx, dz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) tbr.add(kutu(0.04, 0.32, 0.04, mat(0x5e3c20), 3.95 + dx, 0.31, z + dz, false));
+  }
+  tbr.add(kutu(0.5, 0.04, 0.5, mat(0xb07a46), 3.95, 0.56, 0.85)); tbr.add(kutu(0.06, 0.4, 0.06, mat(0x5e3c20), 3.95, 0.35, 0.85, false));
+  tbr.visible = false; sahne.add(tbr); nesne.tabure = tbr;
 
   // ---------- Tunç'un arabası ----------
   const lim = araba(sahne, 2.2, -60, 0x08080a, 0); lim.visible = false; nesne.limuzin = lim;

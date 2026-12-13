@@ -100,7 +100,7 @@ window.kare = async (d) => {
   if (d.motor) { nesne.motor.position.set(...d.motor.p); nesne.motor.rotation.set(0, d.motor.yon || 0, d.motor.yatik || 0); } else { nesne.motor.position.set(2.9, 0, -3.4); nesne.motor.rotation.set(0, 0, 0); }
   nesne.limuzin.visible = !!d.limuzin;
   if (d.limuzin) { nesne.limuzin.position.set(...d.limuzin.p); nesne.limuzin.rotation.y = d.limuzin.yon || 0; nesne.limFar.visible = d.limuzin.far !== false; }
-  nesne.kafeAc(!!d.kafeAcik); nesne.bufeKepenk(d.kepenk || 0); nesne.cayTabela.visible = !!d.cayTabela;
+  nesne.kafeAc(!!d.kafeAcik); nesne.bufeKepenk(d.kepenk || 0); nesne.cayTabela.visible = !!d.cayTabela; nesne.tabure.visible = !!d.tabure;
   nesne.ates.visible = !!d.ates;
   if (d.ates) {
     const [ax, ay, az] = d.ates.p, s = d.ates.s || 1, t = d.ates.t || 0;

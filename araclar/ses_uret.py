@@ -99,6 +99,17 @@ def main():
         if not os.path.exists(f):
             open(f, 'wb').write(post('/v1/sound-generation', {'text': txt, 'duration_seconds': sure, 'prompt_influence': 0.5}, raw=True))
             print('sfx', ad)
+    for ad, (txt, ms) in sen.get('muzik_tanim', {}).items():
+        f = os.path.join(sd, f'muzik_{ad}.mp3')
+        if not os.path.exists(f):
+            try:
+                open(f, 'wb').write(post('/v1/music', {'prompt': txt, 'music_length_ms': ms}, raw=True)); print('muzik', ad)
+            except urllib.error.HTTPError as e:
+                print('muzik hata', ad, e.code, e.read()[:300])
+    for ad, (txt, sure) in sen.get('ortam_tanim', {}).items():
+        f = os.path.join(sd, f'ortam_{ad}.mp3')
+        if not os.path.exists(f):
+            open(f, 'wb').write(post('/v1/sound-generation', {'text': txt, 'duration_seconds': sure, 'prompt_influence': 0.4}, raw=True)); print('ortam', ad)
     f = os.path.join(sd, 'muzik.mp3')
     if not os.path.exists(f) and 'muzik' not in sen and os.path.exists('bolum1/ses/muzik.mp3') and bolum.rstrip('/') != 'bolum1':
         shutil.copy('bolum1/ses/muzik.mp3', f)
