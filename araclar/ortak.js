@@ -120,7 +120,7 @@ function kartSVG(seg, tl) {
   let s = `<rect width="${W}" height="${H}" fill="#07060f"/>`;
   s += `<g opacity="${a.toFixed(3)}" transform="translate(540,940) scale(${z.toFixed(4)})">
     ${seg.alt ? `<text x="0" y="-120" text-anchor="middle" font-family="Inter" font-weight="800" font-size="64" fill="#ffd23f" letter-spacing="8">${seg.alt}</text>` : ''}
-    <text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${son ? 120 : 112}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" letter-spacing="4">${seg.metin}</text>
+    <text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${Math.min(son ? 120 : 112, Math.floor(960 / (seg.metin.length * 0.72)))}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" letter-spacing="2">${seg.metin}</text>
     ${son ? `<text x="0" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="48" fill="#e8732a" letter-spacing="6">${seg.alt2 || '2. BÖLÜM YAKINDA'}</text>` : ''}
     ${(seg.satirlar || []).map((l, i) => `<text x="0" y="${130 + i * 92}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="74" fill="${i === seg.satirlar.length - 1 ? '#ffd23f' : '#fff'}" stroke="${INK}" stroke-width="8" paint-order="stroke">${l}</text>`).join('')}
   </g>`;

@@ -411,7 +411,7 @@
    "tip": "replik",
    "id": "L09",
    "kim": "MERT",
-   "plan": "takip:mert",
+   "plan": "takip_arka:mert",
    "ifade": "korkmus",
    "metin": "[shouting] Kırmızıda geçiyorum, affet beni trafik abi!",
    "nesne": {
@@ -794,7 +794,7 @@
    "tip": "replik",
    "id": "L21",
    "kim": "MERT",
-   "plan": "omuz:riza>mert",
+   "plan": "yakin:mert>riza",
    "ifade": "notr",
    "metin": "[thinking] Siyah bir sedandı... Plakada H, K vardı galiba."
   },
