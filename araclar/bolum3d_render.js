@@ -6,7 +6,7 @@ const { telefon, EKRAN } = require('../mekanlar/telefon');
 const { ekran: ekranCiz } = require('../mekanlar/ekran');
 const O = require('./ortak');
 const sunucu = require('./sunucu');
-const { FPS, W, H, yum } = O;
+const { FPS, W, H, yum, YATAY } = O;
 
 const BOLUM = path.resolve(process.argv[2] || 'bolum1');
 const ARG = process.argv.slice(3);
@@ -45,7 +45,8 @@ function kr(ad, pos, seg, tg, kam, o = {}) {
 }
 const UST_KIRP = [-440, -340, 880, 1250];
 const MERT_T = [5.95, 0.15, -0.55], RIZA_I = [8.0, 0.15, 0.25];
-const telIsik = (x, y, r) => `<defs><radialGradient id="ti"><stop offset="0" stop-color="#9fd6ff" stop-opacity="0.35"/><stop offset="1" stop-color="#9fd6ff" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#ti)" style="mix-blend-mode:screen"/>`;
+const telIsik = (x, y, r) => YATAY ? telIsik0(W * 0.5, H * 0.66, r * 0.7) : telIsik0(x, y, r);
+const telIsik0 = (x, y, r) => `<defs><radialGradient id="ti"><stop offset="0" stop-color="#9fd6ff" stop-opacity="0.35"/><stop offset="1" stop-color="#9fd6ff" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#ti)" style="mix-blend-mode:screen"/>`;
 
 // ---------- PLANLAR ----------
 const PLAN = {
@@ -192,6 +193,7 @@ function nesneler(seg, sh, tl) {
     if (ad === 'ates') r.t = seg.bas + tl;
     if (o.i2 != null) r.i = o.i + (o.i2 - o.i) * u;
     if (o.s2 != null) r.s = o.s + (o.s2 - o.s) * u;
+    if (o.k2 != null) r.k = o.k + (o.k2 - o.k) * u;
     out[ad] = r;
   }
   return out;
@@ -224,6 +226,7 @@ function genelPlan(seg, tl, tg) {
     k = hareket(seg, tl, { ...kb, fov: 45 }, { ...kb, fov: 45 }, { el: 0.03 });
     const ra = Math.sin(tg * 1.1) * 0.8, dx = Math.sin(tg * 1.4) * 6, dy = Math.sin(tg * 1.9 + 1) * 5;
     ust = `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) rotate(${ra.toFixed(2)} 540 1100)"><g transform="translate(${cx},${cy}) scale(${z.toFixed(4)}) translate(${-cx},${-cy})">${ekranCiz(spec, tl)}</g></g>`;
+    if (YATAY) { const s = H / 1920 * (spec.yOlcek || 1.02); ust = `<g transform="translate(${(W - 1080 * s) / 2 + (spec.yx || 0)},${(H - 1920 * s) / 2 + (spec.yy || 40)}) scale(${s.toFixed(4)})">${ust}</g>`; }
     return { kamera: k, karakterler: [], bulanik: 16, hepsiBulanik: true, karart: 0.45, ust, yazi: 1870, gunduz: !!sh.gunduz, zaman: zamanAl(seg, sh, tl), ...nesneObj(nes) };
   }
   if (tip === 'ozel' || seg.kam) {
@@ -274,6 +277,17 @@ function genelPlan(seg, tl, tg) {
     k = hareket(seg, tl, { p, h: bk, fov: 42 }, { p, h: bk, fov: 42 }, { el: 0.02, salla: 0.006 });
     odak = [A]; bul = tip === 'takip' ? 4 : 2; yazi = 1500;
   }
+  if (YATAY && !(tip === 'ozel' || seg.kam) && ['yakin', 'orta', 'cokyakin', 'omuz', 'telefon'].includes(tip)) {
+    const ozne = tip === 'omuz' ? B : A, diger = tip === 'omuz' ? A : B;
+    const f = v3.sub(k.h, k.p), d = Math.hypot(...f), r = v3.yatay([-f[2], 0, f[0]]);
+    const yariY = d * Math.tan(k.fov * Math.PI / 360), yariX = yariY * W / H;
+    let yon = 0;
+    if (diger && pos(diger)) yon = Math.sign(v3.sub(pos(diger), pos(ozne))[0] * r[0] + v3.sub(pos(diger), pos(ozne))[2] * r[2]);
+    else { const bk = (seg.oy[ozne] || {}).bak; const bp = bk && bk !== 'kamera' ? (Array.isArray(bk) ? bk : pos(bk)) : null; if (bp) { const q = v3.sub(bp, pos(ozne)); yon = Math.sign(q[0] * r[0] + q[2] * r[2]); } }
+    if (!yon) yon = (seg.id || '').length % 2 ? 1 : -1;
+    const kay = yariX / 3 * (seg.ucte ?? 1);
+    k.h = v3.add(k.h, v3.mul(r, yon * kay)); k.h[1] -= yariY * (tip === 'orta' ? 0.22 : tip === 'omuz' ? 0.12 : 0.3);
+  }
   if (!(tip === 'ozel' || seg.kam) && tip !== 'genis') { const [sx0, sx1, sz0 = -1e9, sz1 = 1e9] = sh.sinir || [-5.8, 6.2]; k.p[0] = Math.min(sx1, Math.max(sx0, k.p[0])); k.p[2] = Math.min(sz1, Math.max(sz0, k.p[2])); }
   // karakterler
   const liste = [];
@@ -290,6 +304,10 @@ function genelPlan(seg, tl, tg) {
     const tekD = (seg.durum || {})[ad] || {};
     const durum = { ...(o.durum || {}), ...tekD, ...(arka ? { arka: true } : {}), ...(o.yuru ? { adim: tl * 1.0 } : {}) };
     if (durum.sallama === 'el') durum.sallama = Math.sin(tg * 9);
+    if (YATAY && !durum.arka && !durum.otur && !o.motorda && (!durum.kollar || durum.kollar === 'yanda') && seg.jest !== false && O.konusuyor(seg, ad, tg)) {
+      const hs = [...(seg.id || 'x')].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 7;
+      if (hs < 4) { durum.kollar = hs === 0 ? 'ikianlat' : 'anlat'; const u = tg - seg.konusma[0], kalan = seg.konusma[1] - tg; durum.sallama = Math.sin(tg * 3.1) * 0.8 * Math.min(1, u / 0.3, kalan / 0.3); }
+    }
     const yakin = odak.includes(ad) && (tip === 'yakin' || tip === 'cokyakin' || tip === 'telefon' || o.motorda || (seg.kam && seg.kam.yakin));
     liste.push(kr(ad, p, seg, tg, k, { odak: odak.includes(ad), kirp: (yakin || o.motorda) ? UST_KIRP : undefined, ton: o.ton || seg.ton || sh.ton || (nes.ates ? '#ffe2c8' : sh.gunduz ? '#ffffff' : '#f4f0f6'),
       olcek: o.olcek, durum, ifade: tekD.ifade, agiz: tekD.agiz, kafaAci: tekD.kafaAci }));
@@ -305,6 +323,10 @@ function nesneObj(n) {
   if (n.ates && (n.ates.s ?? 1) > 0.02) r.ates = { p: n.ates.p, s: n.ates.s ?? 1, t: n.ates.t };
   if (n.far) r.far = { p: n.far.p, i: n.far.i ?? 40, hale: n.far.hale || 6 };
   if (n.bidon) r.bidon = { p: n.bidon.p };
+  if (n.limuzin) r.limuzin = { p: n.limuzin.p, yon: n.limuzin.yon || 0, far: n.limuzin.far };
+  if (n.kafe) r.kafeAcik = true;
+  if (n.kepenk) r.kepenk = n.kepenk.k ?? 1;
+  if (n.cayTabela) r.cayTabela = true;
   return r;
 }
 
@@ -319,8 +341,42 @@ function kareDurumu(i) {
   const d = SEN.sahneler ? genelPlan(seg, tl, tg) : PLAN[seg.plan](seg, tl, tg);
   if (d.flas) d.ust = (d.ust || '') + d.flas;
   if (seg.flas && tl < 0.25) d.ust = (d.ust || '') + `<rect width="${W}" height="${H}" fill="#fff" opacity="${(1 - tl / 0.25).toFixed(3)}"/>`;
-  const gir = tl < 0.08 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${(0.5 * (1 - tl / 0.08)).toFixed(3)}"/>` : '';
-  d.ust = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${DEFS}${d.ust || ''}<rect width="${W}" height="${H}" fill="url(#vny)"/>${gir}${O.altyazi(seg, tg, d.yazi)}</svg>`;
+  let gir = tl < 0.08 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${(0.5 * (1 - tl / 0.08)).toFixed(3)}"/>` : '';
+  if (YATAY) {
+    const si = Z.segler.indexOf(seg);
+    const onceki = Z.segler.slice(0, si).reverse().find(s => s.plan !== 'kart'), sonraki = Z.segler.slice(si + 1).find(s => s.plan !== 'kart');
+    const sure = seg.son - seg.bas;
+    let kar = 0;
+    if (onceki && onceki.sahne !== seg.sahne && seg.gecis !== 'kesme') kar = Math.max(kar, 1 - tl / 0.45);
+    if (Z.segler[si - 1] && Z.segler[si - 1].plan === 'kart') kar = Math.max(kar, 1 - tl / 0.45);
+    if (sonraki && sonraki.sahne !== seg.sahne && sonraki.gecis !== 'kesme') kar = Math.max(kar, 1 - (sure - tl) / 0.35);
+    gir = kar > 0 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${Math.min(1, kar).toFixed(3)}"/>` : '';
+  }
+  let ek = '';
+  const yagmur = seg.yagmur ?? (SEN.sahneler && SEN.sahneler[seg.sahne] || {}).yagmur;
+  if (yagmur) {
+    ek += `<rect width="${W}" height="${H}" fill="#3a4a7a" opacity="0.16"/>`;
+    for (let i = 0; i < 140; i++) { const r1 = (i * 0.618034) % 1, r2 = (i * 0.414214) % 1, hz = 1400 + r2 * 900;
+      const x = (r1 * (W + 300) + tg * 160) % (W + 300) - 150, y = ((r2 * H + tg * hz) % (H + 200)) - 100;
+      ek += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x - 9).toFixed(1)}" y2="${(y + 48 + r1 * 30).toFixed(1)}" stroke="#cfe0ff" stroke-width="${(1.5 + r2 * 1.6).toFixed(1)}" opacity="${(0.25 + r1 * 0.35).toFixed(2)}"/>`; }
+  }
+  if (seg.tanit) {
+    const a = Math.min(yum((tl - 0.3) / 0.35), 1 - yum((tl - 3.9) / 0.35));
+    if (a > 0) { const x = 70 - (1 - a) * 60, y = H - 220;
+      ek += `<g opacity="${a.toFixed(3)}" transform="translate(${x.toFixed(1)},${y})"><rect x="0" y="0" width="12" height="96" fill="${seg.tanit.renk || '#e8732a'}"/>
+        <text x="30" y="46" font-family="Inter" font-weight="900" font-size="48" fill="#fff" stroke="#0b0a10" stroke-width="8" paint-order="stroke" letter-spacing="2">${seg.tanit.ad}</text>
+        <text x="32" y="86" font-family="Inter" font-weight="700" font-size="28" fill="#ffd23f" stroke="#0b0a10" stroke-width="6" paint-order="stroke">${seg.tanit.alt}</text></g>`; }
+  }
+  if (seg.baslik) {
+    const b = seg.baslik, bs = b.bas || 0, a = Math.min(yum((tl - bs) / 0.6), 1 - yum((tl - (b.bit || (seg.son - seg.bas) - 0.6)) / 0.6));
+    if (a > 0) { const z = 0.94 + 0.06 * yum((tl - bs) / 1.2);
+      ek += `<rect width="${W}" height="${H}" fill="#05040c" opacity="${(a * 0.35).toFixed(3)}"/><g opacity="${a.toFixed(3)}" transform="translate(${W / 2},${H / 2 - 20}) scale(${z.toFixed(4)})">
+        <text x="0" y="0" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" fill="#fff" stroke="#1b1410" stroke-width="16" paint-order="stroke" letter-spacing="10">${b.metin}</text>
+        <rect x="-260" y="40" width="520" height="8" rx="4" fill="#e8732a"/>
+        <text x="0" y="110" text-anchor="middle" font-family="Inter" font-weight="800" font-size="46" fill="#ffd23f" stroke="#1b1410" stroke-width="8" paint-order="stroke" letter-spacing="8">${b.alt || ''}</text></g>`; }
+  }
+  if (YATAY && SEN.filigran) ek += `<text x="${W - 36}" y="52" text-anchor="end" font-family="Inter" font-weight="800" font-size="26" fill="#fff" opacity="0.55" stroke="#000" stroke-width="3" paint-order="stroke">${SEN.filigran}</text>`;
+  d.ust = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${DEFS}${d.ust || ''}<rect width="${W}" height="${H}" fill="url(#vny)"/>${ek}${gir}${O.altyazi(seg, tg, d.yazi)}</svg>`;
   return d;
 }
 
@@ -335,7 +391,7 @@ function kareDurumu(i) {
   const yeniSayfa = async () => {
     const p = await tarayicilar[(sayac++) % NT].newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     p.on('pageerror', e => console.log('SAYFA HATASI', e.message));
-    await p.goto(`http://127.0.0.1:${PORT}/sahne3d/index.html`);
+    await p.goto(`http://127.0.0.1:${PORT}/sahne3d/index.html?w=${W}&h=${H}`);
     await p.waitForFunction('window.hazir === true', null, { timeout: 180000 });
     return p;
   };

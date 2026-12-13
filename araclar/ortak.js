@@ -1,6 +1,7 @@
 // Ortak bölüm yardımcıları: zaman çizelgesi, ağız senkronu, altyazı, konfeti, kartlar, ses miksajı.
 const fs = require('fs'), path = require('path'), { spawnSync, execFileSync } = require('child_process');
-const FPS = 30, W = 1080, H = 1920, INK = '#1b1410';
+const YATAY = (() => { try { return !!JSON.parse(fs.readFileSync(path.join(path.resolve(process.argv[2] || '.'), 'senaryo.json'), 'utf8')).yatay; } catch { return false; } })();
+const FPS = 30, W = YATAY ? 1920 : 1080, H = YATAY ? 1080 : 1920, INK = '#1b1410';
 const yum = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 const sure = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
@@ -8,9 +9,15 @@ function zamanCizelgesi(BOLUM) {
   const sen = JSON.parse(fs.readFileSync(path.join(BOLUM, 'senaryo.json'), 'utf8'));
   const kel = JSON.parse(fs.readFileSync(path.join(BOLUM, 'ses', 'replikler.json'), 'utf8'));
   const SFX_SES = { korna: 0.45, whoosh: 0.55, bildirim: 0.9, kalabalik: 0.45, vurus: 0.9, fren: 0.7, motor: 0.4, ates: 0.5, tiktak: 0.5, kapi: 0.6, kalp: 0.7, kibrit: 0.7, yangin_tupu: 0.6, cay: 0.5, ...(sen.sfx_ses || {}) };
-  const segler = [], sesler = [];
+  const segler = [], sesler = [], muzikler = [], ortamlar = [];
   let t = 0;
   for (const a of sen.akis) {
+    if (a.tip === 'muzik' || a.tip === 'ortam') {
+      const L = a.tip === 'muzik' ? muzikler : ortamlar;
+      if (L.length && L[L.length - 1].t1 == null) L[L.length - 1].t1 = t + (a.kayma || 0);
+      if (a.ad) L.push({ f: path.join(BOLUM, 'ses', `${a.tip === 'muzik' ? 'muzik' : 'ortam'}_${a.ad}.mp3`), t0: t + (a.kayma || 0), v: a.v ?? (a.tip === 'muzik' ? 0.3 : 0.22), fin: a.fin ?? 1.2, fout: a.fout ?? 1.5, t1: null });
+      continue;
+    }
     if (a.tip === 'replik') {
       const f = path.join(BOLUM, 'ses', a.id + '.mp3');
       const d = sure(f);
@@ -44,9 +51,9 @@ function zamanCizelgesi(BOLUM) {
   }
   const TOPLAM = t + 0.2;
   const NKARE = Math.ceil(TOPLAM * FPS);
+  for (const L of [muzikler, ortamlar]) if (L.length && L[L.length - 1].t1 == null) L[L.length - 1].t1 = TOPLAM;
 
-
-  return { sen, segler, sesler, TOPLAM, NKARE, BOLUM };
+  return { sen, segler, sesler, muzikler, ortamlar, TOPLAM, NKARE, BOLUM };
 }
 
 function agiz(seg, kim, tg) {
@@ -95,8 +102,34 @@ function gruplar(seg) {
   if (cur.length) g.push(cur);
   return g;
 }
+function filmGruplar(seg) {
+  if (!seg.kelimeler) return [];
+  const g = []; let cur = [];
+  for (const w of seg.kelimeler) {
+    const temiz = w.w.replace(/^[^\p{L}\p{N}"“]+/u, '');
+    if (!temiz) continue;
+    const uz = cur.map(x => x.t).join(' ').length + temiz.length;
+    if (cur.length && uz > 46) { g.push(cur); cur = []; }
+    cur.push({ ...w, t: temiz });
+    if (/[.!?…]$/.test(w.w) && cur.map(x => x.t).join(' ').length > 18) { g.push(cur); cur = []; }
+  }
+  if (cur.length) g.push(cur);
+  return g;
+}
 function altyazi(seg, tg, y) {
   if (y == null) return '';
+  if (YATAY) {
+    const gs = filmGruplar(seg); let aktif = null;
+    for (let i = 0; i < gs.length; i++) {
+      const bas = gs[i][0].s - 0.08, son = i + 1 < gs.length ? gs[i + 1][0].s - 0.08 : gs[i][gs[i].length - 1].e + 0.45;
+      if (tg >= bas && tg < son) { aktif = gs[i]; break; }
+    }
+    if (!aktif) return '';
+    const metin = aktif.map(w => w.t).join(' ').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const a = yum((tg - aktif[0].s + 0.08) / 0.1);
+    return `<g opacity="${a.toFixed(3)}"><text x="${W / 2}" y="${H - 58}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="44"
+      fill="#ffffff" stroke="#0b0a10" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${metin}</text></g>`;
+  }
   const gs = gruplar(seg);
   let aktif = null;
   for (let i = 0; i < gs.length; i++) {
@@ -118,10 +151,10 @@ function kartSVG(seg, tl) {
   const z = 1 + tl * 0.03;
   const son = seg.metin === 'DEVAM EDECEK';
   let s = `<rect width="${W}" height="${H}" fill="#07060f"/>`;
-  s += `<g opacity="${a.toFixed(3)}" transform="translate(540,940) scale(${z.toFixed(4)})">
+  s += `<g opacity="${a.toFixed(3)}" transform="translate(${W / 2},${YATAY ? H / 2 - 10 : 940}) scale(${z.toFixed(4)})">
     ${seg.alt ? `<text x="0" y="-120" text-anchor="middle" font-family="Inter" font-weight="800" font-size="64" fill="#ffd23f" letter-spacing="8">${seg.alt}</text>` : ''}
-    <text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${Math.min(son ? 120 : 112, Math.floor(960 / (seg.metin.length * 0.72)))}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" letter-spacing="2">${seg.metin}</text>
-    ${son ? `<text x="0" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="48" fill="#e8732a" letter-spacing="6">${seg.alt2 || '2. BÖLÜM YAKINDA'}</text>` : ''}
+    <text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${Math.min(son ? 120 : 112, Math.floor((YATAY ? 1500 : 960) / (seg.metin.length * 0.72)))}" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" letter-spacing="2">${seg.metin}</text>
+    ${son || seg.alt2 ? `<text x="0" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="48" fill="#e8732a" letter-spacing="6">${seg.alt2 || '2. BÖLÜM YAKINDA'}</text>` : ''}
     ${(seg.satirlar || []).map((l, i) => `<text x="0" y="${130 + i * 92}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="74" fill="${i === seg.satirlar.length - 1 ? '#ffd23f' : '#fff'}" stroke="${INK}" stroke-width="8" paint-order="stroke">${l}</text>`).join('')}
   </g>`;
   return { ic: s, yazi: null };
@@ -134,9 +167,39 @@ function sesMiks(Z, out) {
   const fx = [];
   sesler.forEach((s, i) => { args.push('-i', s.f); fx.push(i); });
   const nA = sesler.length;
+  const ipucu = Z.muzikler && Z.muzikler.length;
+  let f = '';
+  if (ipucu) {
+    let n = nA;
+    const bus = (L, ad) => {
+      const etk = [];
+      for (const c of L) {
+        args.push('-stream_loop', '-1', '-i', c.f);
+        const d = Math.max(0.5, c.t1 - c.t0), ms = Math.round(c.t0 * 1000);
+        f += `[${n}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:${d.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=${c.fin},afade=t=out:st=${Math.max(0, d - c.fout).toFixed(3)}:d=${c.fout},volume=${c.v},adelay=${ms}|${ms}[${ad}${n}];`;
+        etk.push(`[${ad}${n}]`); n++;
+      }
+      return etk;
+    };
+    const mz = bus(Z.muzikler, 'mz'), oz = bus(Z.ortamlar, 'oz');
+    sesler.forEach((s, i) => {
+      const ms = Math.round(s.t * 1000);
+      f += `[${i}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${s.v},adelay=${ms}|${ms}[a${i}];`;
+    });
+    const vs = sesler.map((s, i) => s.ses ? `[a${i}]` : null).filter(Boolean), ss = sesler.map((s, i) => s.ses ? null : `[a${i}]`).filter(Boolean);
+    f += `${vs.join('')}amix=inputs=${vs.length}:normalize=0,asplit=2[v1][v2];`;
+    f += `${ss.join('')}amix=inputs=${ss.length}:normalize=0[sx];`;
+    f += `${mz.join('')}amix=inputs=${mz.length}:normalize=0,atrim=0:${TOPLAM}[m0];`;
+    f += oz.length ? `${oz.join('')}amix=inputs=${oz.length}:normalize=0,atrim=0:${TOPLAM}[amb];` : `anullsrc=r=44100:cl=stereo,atrim=0:${TOPLAM}[amb];`;
+    f += `[m0][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];`;
+    f += `[v1][sx][amb][md]amix=inputs=4:normalize=0,atrim=0:${TOPLAM},loudnorm=I=-15:TP=-1.5:LRA=11[out]`;
+    args.push('-filter_complex', f, '-map', '[out]', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', out);
+    const r = spawnSync('ffmpeg', args, { stdio: 'inherit' });
+    if (r.status) throw new Error('ses miksajı başarısız');
+    return;
+  }
   args.push('-stream_loop', '-1', '-i', path.join(sesD, 'sfx_ortam.mp3'));
   args.push('-stream_loop', '-1', '-i', path.join(sesD, 'muzik.mp3'));
-  let f = '';
   const vs = [], ss = [];
   sesler.forEach((s, i) => {
     const ms = Math.round(s.t * 1000);
@@ -155,4 +218,4 @@ function sesMiks(Z, out) {
 }
 
 
-module.exports = { FPS, W, H, INK, yum, zamanCizelgesi, agiz, konusuyor, goz, konfeti, altyazi, kartSVG, sesMiks };
+module.exports = { YATAY, FPS, W, H, INK, yum, zamanCizelgesi, agiz, konusuyor, goz, konfeti, altyazi, kartSVG, sesMiks };

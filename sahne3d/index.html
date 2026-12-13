@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
-  html, body { margin: 0; background: #000; width: 1080px; height: 1920px; overflow: hidden; }
-  canvas, #ust { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas, #ust { position: absolute; left: 0; top: 0; }
   #ust svg { display: block; }
 </style>
 <script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
@@ -12,7 +12,10 @@
 import * as THREE from 'three';
 import { kurDunya } from './dunya.js';
 
-const W = 1080, H = 1920;
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1920);
+for (const id of ['a', 'b', 'ust']) { const e = document.getElementById(id); e.style.width = W + 'px'; e.style.height = H + 'px'; }
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const rA = new THREE.WebGLRenderer({ canvas: document.getElementById('a'), antialias: true, preserveDrawingBuffer: true });
 const rB = new THREE.WebGLRenderer({ canvas: document.getElementById('b'), antialias: true, alpha: true, preserveDrawingBuffer: true });
 for (const r of [rA, rB]) { r.setPixelRatio(1); r.setSize(W, H, false); r.outputColorSpace = THREE.SRGBColorSpace; }
@@ -95,6 +98,9 @@ window.kare = async (d) => {
   nesne.sedan.visible = !!d.sedan;
   if (d.sedan) { nesne.sedan.position.set(...d.sedan.p); nesne.sedan.rotation.y = d.sedan.yon ?? Math.PI; }
   if (d.motor) { nesne.motor.position.set(...d.motor.p); nesne.motor.rotation.set(0, d.motor.yon || 0, d.motor.yatik || 0); } else { nesne.motor.position.set(2.9, 0, -3.4); nesne.motor.rotation.set(0, 0, 0); }
+  nesne.limuzin.visible = !!d.limuzin;
+  if (d.limuzin) { nesne.limuzin.position.set(...d.limuzin.p); nesne.limuzin.rotation.y = d.limuzin.yon || 0; nesne.limFar.visible = d.limuzin.far !== false; }
+  nesne.kafeAc(!!d.kafeAcik); nesne.bufeKepenk(d.kepenk || 0); nesne.cayTabela.visible = !!d.cayTabela;
   nesne.ates.visible = !!d.ates;
   if (d.ates) {
     const [ax, ay, az] = d.ates.p, s = d.ates.s || 1, t = d.ates.t || 0;
@@ -105,7 +111,7 @@ window.kare = async (d) => {
   // karakterler
   for (const h of Object.values(havuz)) h.kok.visible = false;
   for (const kr of d.karakterler || []) await karakterGuncelle(kr);
-  for (const ad of ['tezgah', 'motor', 'sedan']) katmanAyarla(nesne[ad], (d.odakNesne || []).includes(ad) ? 1 : 0);
+  for (const ad of ['tezgah', 'motor', 'sedan', 'limuzin']) katmanAyarla(nesne[ad], (d.odakNesne || []).includes(ad) ? 1 : 0);
   // render
   const bul = d.bulanik || 0;
   const cA = document.getElementById('a');

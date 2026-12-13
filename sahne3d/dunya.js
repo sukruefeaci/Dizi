@@ -356,6 +356,8 @@ export function kurDunya(sahne) {
   bidon.visible = false; sahne.add(bidon); nesne.bidon = bidon;
   // ---- Mert'in çatı katı odası (x=200) ----
   nesne.oda = oda(sahne);
+  // ---- DEVİR TESLİM ekleri ----
+  devirEkleri(sahne, nesne);
   // ---- gündüz/gece ----
   nesne.zaman = zamanKur(sahne);
   return nesne;
@@ -400,6 +402,165 @@ function oda(sahne) {
   sahne.add(g); return g;
 }
 
+// ================= DEVİR TESLİM =================
+function tabelaDoku(metin, zemin, yazi, w = 1024, h = 200, font = 120) {
+  return tuval(w, h, (c, W, H) => { c.fillStyle = zemin; c.fillRect(0, 0, W, H); c.strokeStyle = INK; c.lineWidth = 14; c.strokeRect(0, 0, W, H);
+    c.fillStyle = yazi; c.font = `900 ${font}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(metin, W / 2, H / 2 + 6); });
+}
+function devirEkleri(sahne, nesne) {
+  // ---------- FİNCAN kafe (sol cephe, z 2.6..-3.0, +x'e bakar) ----------
+  const kafe = new THREE.Group(); kafe.name = 'kafe';
+  const vitrin = tuval(1024, 600, (c, W, H) => {
+    c.fillStyle = '#2f5a4a'; c.fillRect(0, 0, W, H);
+    const cam = (x, y, w, h) => { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#ffe8b0'); g.addColorStop(1, '#e8a860'); c.fillStyle = g; c.fillRect(x, y, w, h);
+      // içerideki raf ve lambalar
+      c.fillStyle = '#7a4a2a'; c.fillRect(x, y + h * 0.55, w, 10); for (let i = 0; i < 6; i++) { c.fillStyle = ['#f6f2ea', '#c0392b', '#2f5a4a'][i % 3]; c.fillRect(x + 20 + i * (w - 40) / 6, y + h * 0.55 - 34, 22, 34); }
+      for (let i = 0; i < 3; i++) { const lx = x + (i + 0.5) * w / 3; c.strokeStyle = '#3a2a1a'; c.lineWidth = 3; c.beginPath(); c.moveTo(lx, y); c.lineTo(lx, y + 60); c.stroke(); c.fillStyle = '#fff4c8'; c.beginPath(); c.arc(lx, y + 70, 14, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#5a3a24'; c.fillRect(x, y + h - 70, w, 70); c.strokeStyle = INK; c.lineWidth = 8; c.strokeRect(x, y, w, h); };
+    cam(40, 60, 380, 440); cam(604, 60, 380, 440);
+    c.fillStyle = '#1f3a30'; c.fillRect(450, 110, 124, 450); c.strokeStyle = INK; c.lineWidth = 8; c.strokeRect(450, 110, 124, 450);
+    c.fillStyle = '#ffe2a0'; c.fillRect(470, 140, 84, 200); c.strokeRect(470, 140, 84, 200); c.fillStyle = '#d8b44a'; c.beginPath(); c.arc(548, 360, 8, 0, 7); c.fill();
+    c.fillStyle = '#f6ecd8'; c.font = '700 44px Inter'; c.textAlign = 'center'; c.fillText('KAHVE · TATLI', 230, 560); c.fillText('AÇILDI!', 794, 560);
+  });
+  const vM = mat(0xffffff, { map: vitrin, emissive: 0xffffff, emissiveMap: vitrin, emissiveIntensity: 0.55 });
+  const on = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.2), vM); on.position.set(-6.44, 1.75, -0.2); on.rotation.y = Math.PI / 2; kenarli(on); kafe.add(on);
+  const tab = tabelaDoku('FİNCAN', '#f6ecd8', '#2f5a4a', 1024, 200, 130);
+  const tM = new THREE.MeshToonMaterial({ map: tab, gradientMap: GRAD, emissive: 0xffffff, emissiveMap: tab, emissiveIntensity: 0.7 });
+  const tb = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.62, 3.6), [tM, tM, mat(0xf6ecd8), mat(0xf6ecd8), mat(0xf6ecd8), mat(0xf6ecd8)]); tb.position.set(-6.35, 3.72, -0.2); kenarli(tb); kafe.add(tb);
+  const tenteD = tuval(512, 128, (c, W, H) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#f6ecd8' : '#2f6a52'; c.fillRect(i * 32, 0, 32, H); } });
+  const tnm = mat(0xffffff, { map: tenteD, side: THREE.DoubleSide });
+  const tp = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.0), tnm); tp.position.set(-5.98, 3.05, -0.2); tp.rotation.set(0, Math.PI / 2, 0); tp.rotateX(-0.45); kenarli(tp); kafe.add(tp);
+  // dış masalar
+  const masa = (x, z) => { const g = new THREE.Group(); g.add(kutu(0.7, 0.05, 0.7, mat(0xf2ece0), 0, 0.88, 0)); g.add(kutu(0.07, 0.75, 0.07, mat(0x2a2a30), 0, 0.5, 0, false));
+    for (const sz of [-0.55, 0.55]) { g.add(kutu(0.4, 0.05, 0.4, mat(0x2f6a52), 0, 0.6, sz)); g.add(kutu(0.4, 0.45, 0.05, mat(0x2f6a52), 0, 0.85, sz + Math.sign(sz) * 0.2)); g.add(kutu(0.05, 0.45, 0.05, mat(0x2a2a30), 0, 0.37, sz, false)); }
+    g.add(kutu(0.1, 0.1, 0.1, mat(0xf6f2ea), 0.1, 0.96, 0.1)); g.position.set(x, 0.15, z); return g; };
+  const masalar = new THREE.Group(); masalar.add(masa(-5.0, 1.6)); masalar.add(masa(-5.0, -2.0)); kafe.add(masalar);
+  const pano = tuval(256, 360, (c, W, H) => { c.fillStyle = '#2a2a2a'; c.fillRect(0, 0, W, H); c.strokeStyle = '#8a5a34'; c.lineWidth = 16; c.strokeRect(0, 0, W, H); c.fillStyle = '#fff'; c.textAlign = 'center';
+    c.font = '900 46px Inter'; c.fillText('BEDAVA', W / 2, 110); c.fillText('TADIM', W / 2, 165); c.fillStyle = '#ffd23f'; c.font = '700 34px Inter'; c.fillText('ilk kahve', W / 2, 240); c.fillText('bizden ☕', W / 2, 285); });
+  const pm = mat(0xffffff, { map: pano });
+  const pn = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.0, 0.7), [pm, pm, mat(0x8a5a34), mat(0x8a5a34), mat(0x8a5a34), mat(0x8a5a34)]); pn.position.set(-4.25, 0.68, -0.2); pn.rotation.z = 0.12; kenarli(pn); kafe.add(pn);
+  const kIsik = new THREE.PointLight(0xffc880, 4, 9, 1.3); kIsik.position.set(-5.4, 2.4, -0.2); kafe.add(kIsik);
+  // kepenk (kapalıyken)
+  const kepD = tuval(256, 256, (c, W, H) => { c.fillStyle = '#7a7d8a'; c.fillRect(0, 0, W, H); c.strokeStyle = '#5c5f6c'; c.lineWidth = 4; for (let y = 6; y < H; y += 14) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } });
+  kepD.wrapS = kepD.wrapT = THREE.RepeatWrapping; kepD.repeat.set(2, 2);
+  const kafeKep = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.2), mat(0xffffff, { map: kepD })); kafeKep.position.set(-6.42, 1.75, -0.2); kafeKep.rotation.y = Math.PI / 2; kenarli(kafeKep); kafe.add(kafeKep);
+  sahne.add(kafe);
+  nesne.kafeAc = (a) => { kafeKep.visible = !a; masalar.visible = a; pn.visible = a; };
+  nesne.kafeAc(false);
+
+  // ---------- Nadide'nin balkonu (sol, 1. kat, z=-0.4) ----------
+  const bal = new THREE.Group();
+  bal.add(kutu(1.1, 0.16, 2.6, mat(0x6a5f78), -5.95, 6.42, -0.4));
+  const kork = tuval(512, 128, (c) => { c.clearRect(0, 0, 512, 128); c.fillStyle = '#2a2433'; c.fillRect(0, 0, 512, 10); c.fillRect(0, 118, 512, 10); for (let x = 0; x < 512; x += 22) c.fillRect(x, 0, 6, 128); });
+  const km = new THREE.MeshBasicMaterial({ map: kork, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0a8c0 });
+  const kp = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.95), km); kp.position.set(-5.42, 6.98, -0.4); kp.rotation.y = Math.PI / 2; bal.add(kp);
+  for (const sz of [-1.3, 0.5]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.95), km); s.position.set(-5.95, 6.98, -0.4 + sz); bal.add(s); }
+  for (const z of [-1.3, -0.4, 0.5]) { bal.add(kutu(0.22, 0.2, 0.26, mat(0xb4563a), -5.45, 7.55, z)); const ci = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), mat(0xd23a4a)); ci.position.set(-5.45, 7.75, z); kenarli(ci, 25); bal.add(ci);
+    const yp = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), mat(0x3f7a4a)); yp.position.set(-5.45, 7.7, z + 0.12); bal.add(yp); }
+  const balKapi = tuval(256, 400, (c, W, H) => { c.fillStyle = '#ffdca0'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(190,100,140,0.8)'; c.fillRect(0, 0, 90, H); c.fillRect(W - 70, 0, 70, H); c.strokeStyle = INK; c.lineWidth = 10; c.strokeRect(0, 0, W, H); c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke(); });
+  const bk = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.1), mat(0xffffff, { map: balKapi, emissive: 0xffffff, emissiveMap: balKapi, emissiveIntensity: 0.7 })); bk.position.set(-6.47, 7.55, -0.4); bk.rotation.y = Math.PI / 2; bal.add(bk);
+  const bIsik = new THREE.PointLight(0xffd2a0, 2.2, 5, 1.4); bIsik.position.set(-5.6, 8.0, -0.4); bal.add(bIsik);
+  sahne.add(bal);
+
+  // ---------- büfe kepengi, kasa, gazete standı, bedava çay tabelası ----------
+  const bkep = new THREE.Group(); bkep.position.set(6.47, 2.74, 0);
+  const bkm = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.6), mat(0xffffff, { map: kepD, side: THREE.DoubleSide })); bkm.rotation.y = -Math.PI / 2; bkm.position.y = -1.3; kenarli(bkm); bkep.add(bkm);
+  sahne.add(bkep); nesne.bufeKepenk = (k) => { bkep.visible = k > 0.01; bkep.scale.y = Math.max(0.01, k); };
+  nesne.bufeKepenk(0);
+  const kasa = new THREE.Group(); kasa.add(kutu(0.38, 0.22, 0.45, mat(0x3a3e48), 0, 0.11, 0)); const ke = kutu(0.06, 0.18, 0.36, mat(0x7fd0a0, { emissive: 0x3a8a5a, emissiveIntensity: 0.6 }), -0.12, 0.3, 0); ke.rotation.z = 0.4; kasa.add(ke);
+  kasa.add(kutu(0.22, 0.04, 0.3, mat(0xd8d4cc), 0.06, 0.24, 0)); kasa.position.set(7.15, 1.22, -0.9); nesne.tezgah.add(kasa);
+  const pos = kutu(0.12, 0.05, 0.2, mat(0x22232a), 7.1, 1.25, -1.45); nesne.tezgah.add(pos);
+  const gaz = tuval(256, 256, (c, W, H) => { c.fillStyle = '#f2efe6'; c.fillRect(0, 0, W, H); for (let i = 0; i < 3; i++) { c.fillStyle = '#1b1410'; c.font = '900 30px Inter'; c.fillText(['GÜNDEM', 'SPOR', 'MODA HABER'][i], 10, 40 + i * 84); c.fillStyle = '#b3261e'; c.fillRect(10, 52 + i * 84, 150, 8); c.fillStyle = '#8a8a8a'; c.fillRect(10, 66 + i * 84, 230, 6); } });
+  const gs = new THREE.Group(); gs.add(kutu(0.5, 1.1, 0.06, mat(0x2a2d3a), 0, 0.7, 0)); const gm = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.9), mat(0xffffff, { map: gaz })); gm.position.set(-0.04, 0.75, 0); gm.rotation.y = -Math.PI / 2; gm.rotation.z = 0; gs.add(gm);
+  gs.position.set(6.05, 0.15, -2.15); gs.rotation.y = 0; sahne.add(gs);
+  const cayT = tuval(512, 340, (c, W, H) => { c.fillStyle = '#fdf8e8'; c.fillRect(0, 0, W, H); c.strokeStyle = INK; c.lineWidth = 12; c.strokeRect(0, 0, W, H); c.textAlign = 'center'; c.fillStyle = '#c0392b'; c.font = '900 100px Inter'; c.fillText('BEDAVA', W / 2, 130); c.fillStyle = INK; c.font = '900 130px Inter'; c.fillText('ÇAY!', W / 2, 280); });
+  const ct = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.66), mat(0xffffff, { map: cayT, side: THREE.DoubleSide })); ct.position.set(6.3, 1.85, 1.6); ct.rotation.y = -Math.PI / 2; ct.rotation.z = 0.05; ct.visible = false; sahne.add(ct); nesne.cayTabela = ct;
+
+  // ---------- Tunç'un arabası ----------
+  const lim = araba(sahne, 2.2, -60, 0x08080a, 0); lim.visible = false; nesne.limuzin = lim;
+  lim.add(kutu(1.82, 0.04, 4.0, mat(0xc8ccd4), 0, 0.92, 0, false));
+  const lp = tuval(256, 64, (c, W, H) => { c.fillStyle = '#f4f4f0'; c.fillRect(0, 0, W, H); c.fillStyle = '#1f4f9a'; c.fillRect(0, 0, 34, H); c.fillStyle = '#fff'; c.font = '700 16px Inter'; c.fillText('TR', 6, 50); c.strokeStyle = '#111'; c.lineWidth = 4; c.strokeRect(2, 2, W - 4, H - 4); c.fillStyle = '#111'; c.font = '900 40px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('34 TNC 001', 145, 34); });
+  for (const sz of [2.13, -2.13]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.13), new THREE.MeshBasicMaterial({ map: lp })); pl.position.set(0, 0.45, sz); if (sz < 0) pl.rotation.y = Math.PI; lim.add(pl); }
+  const limFar = new THREE.Group();
+  for (const sx of [-0.6, 0.6]) { const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: haleDoku(), color: 0xfff1c4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); h.scale.set(1.6, 1.6, 1); h.position.set(sx, 0.7, 2.2); h.userData.kalici = true; limFar.add(h); }
+  const lfi = new THREE.PointLight(0xfff1c4, 6, 14, 1.2); lfi.position.set(0, 0.8, 3.2); limFar.add(lfi); lim.add(limFar); nesne.limFar = limFar;
+
+  // ---------- plaza toplantı odası (x=400) ----------
+  nesne.plaza = plaza(sahne);
+  // ---------- Rıza'nın evi (x=300) ----------
+  nesne.ev = rizaEvi(sahne);
+}
+
+function plaza(sahne) {
+  const g = new THREE.Group(); const X = 400;
+  const duz = (w, h, m, x, y, z, rx, ry) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(X + x, y, z); q.rotation.set(rx, ry, 0); g.add(q); return q; };
+  const zem = tuval(256, 256, (c, W, H) => { c.fillStyle = '#5a6070'; c.fillRect(0, 0, W, H); c.strokeStyle = '#4c5260'; c.lineWidth = 3; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * 64, 0); c.lineTo(i * 64, H); c.stroke(); c.beginPath(); c.moveTo(0, i * 64); c.lineTo(W, i * 64); c.stroke(); } });
+  zem.wrapS = zem.wrapT = THREE.RepeatWrapping; zem.repeat.set(4, 3);
+  duz(12, 8, mat(0xffffff, { map: zem, side: THREE.DoubleSide }), 0, 0, 0, -Math.PI / 2, 0);
+  duz(12, 8, mat(0xeef0f4, { side: THREE.DoubleSide }), 0, 3.0, 0, Math.PI / 2, 0);
+  // cam cephe + şehir (z=-4)
+  const sehir = tuval(1024, 300, (c, W, H) => { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#8ab8e8'); gr.addColorStop(1, '#dfe8f2'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 30; i++) { const x = i * 36 + rnd() * 10, w = 26 + rnd() * 20, h = 80 + rnd() * 190; c.fillStyle = ['#6a7a98', '#7e8eac', '#5a6a88', '#8a9ab6'][i % 4]; c.fillRect(x, H - h, w, h); c.fillStyle = 'rgba(255,255,255,0.35)'; for (let y = H - h + 8; y < H - 4; y += 12) c.fillRect(x + 4, y, w - 8, 4); } });
+  duz(12, 3, new THREE.MeshBasicMaterial({ map: sehir }), 0, 1.5, -4, 0, 0);
+  for (let i = -6; i <= 6; i += 2) g.add(kutu(0.08, 3, 0.08, mat(0x2a2d36), X + i, 1.5, -3.95, false));
+  g.add(kutu(12, 0.08, 0.1, mat(0x2a2d36), X, 0.6, -3.95, false));
+  const duvar = mat(0xdfe2e8, { side: THREE.DoubleSide });
+  duz(8, 3, duvar, -6, 1.5, 0, 0, Math.PI / 2); duz(8, 3, duvar, 6, 1.5, 0, 0, -Math.PI / 2); duz(12, 3, duvar, 0, 1.5, 4, 0, Math.PI);
+  // masa + sandalyeler
+  g.add(kutu(1.6, 0.08, 5.0, mat(0xf4f4f6), X, 0.76, 0.2)); g.add(kutu(0.3, 0.72, 3.6, mat(0x9aa0aa), X, 0.36, 0.2));
+  for (const sx of [-1.15, 1.15]) for (const z of [-1.6, 0.2, 2.0]) { g.add(kutu(0.55, 0.08, 0.55, mat(0x2a2d36), X + sx, 0.5, z)); g.add(kutu(0.08, 0.7, 0.55, mat(0x2a2d36), X + sx * 1.25, 0.85, z)); }
+  for (const z of [-1.0, 0.8, 2.0]) g.add(kutu(0.3, 0.02, 0.22, mat(0xc8ccd4), X + (z > 0 ? 0.5 : -0.5), 0.81, z));
+  // ekran (masanın ucu, z=-3.6 değil; yan duvar x=-6)
+  const ekr = tuval(640, 360, (c, W, H) => { c.fillStyle = '#10203a'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = '900 52px Inter'; c.fillText('Q3 SİNERJİ', 30, 70); c.fillStyle = '#7ab0ff'; c.font = '700 26px Inter'; c.fillText('Müşteri deneyimi · KPI · Büyüme', 30, 110);
+    c.strokeStyle = '#e8732a'; c.lineWidth = 10; c.beginPath(); c.moveTo(40, 320); c.lineTo(180, 260); c.lineTo(300, 280); c.lineTo(460, 170); c.lineTo(600, 130); c.stroke(); c.fillStyle = '#ffd23f'; c.font = '900 40px Inter'; c.fillText('↗ %300', 440, 120); });
+  const em = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.35), new THREE.MeshBasicMaterial({ map: ekr })); em.position.set(X - 5.95, 1.75, 0.2); em.rotation.y = Math.PI / 2; g.add(em);
+  g.add(kutu(0.05, 1.45, 2.5, mat(0x1a1a1e), X - 5.98, 1.75, 0.2));
+  // bitkiler
+  for (const [x, z] of [[-5.3, -3.3], [5.3, -3.3], [5.3, 3.3]]) { g.add(kutu(0.5, 0.6, 0.5, mat(0xf2f2f2), X + x, 0.3, z)); const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), mat(0x3f7a4a)); b.position.set(X + x, 1.05, z); kenarli(b, 25); g.add(b); }
+  for (const x of [-3, 0, 3]) { const l = new THREE.PointLight(0xf0f4ff, 3.2, 9, 1.2); l.position.set(X + x, 2.8, 0); g.add(l); g.add(kutu(1.6, 0.04, 0.3, mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.8 }), X + x, 2.97, 0, false)); }
+  sahne.add(g); return g;
+}
+
+function rizaEvi(sahne) {
+  const g = new THREE.Group(); const X = 300;
+  const duz = (w, h, m, x, y, z, rx, ry) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(X + x, y, z); q.rotation.set(rx, ry, 0); g.add(q); return q; };
+  const duvarD = tuval(256, 256, (c, W, H) => { c.fillStyle = '#7f9484'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.08)'; for (let y = 0; y < H; y += 32) for (let x = (y / 32 % 2) * 32; x < W; x += 64) { c.beginPath(); c.arc(x + 16, y + 16, 6, 0, 7); c.fill(); } });
+  duvarD.wrapS = duvarD.wrapT = THREE.RepeatWrapping; duvarD.repeat.set(3, 2);
+  const dM = mat(0xffffff, { map: duvarD, side: THREE.DoubleSide });
+  duz(5, 2.7, dM, 0, 1.35, -2.2, 0, 0); duz(5, 2.7, dM, 0, 1.35, 2.2, 0, Math.PI); duz(4.4, 2.7, dM, -2.5, 1.35, 0, 0, Math.PI / 2); duz(4.4, 2.7, dM, 2.5, 1.35, 0, 0, -Math.PI / 2);
+  const parke = tuval(256, 256, (c, W, H) => { c.fillStyle = '#7a5a3c'; c.fillRect(0, 0, W, H); c.strokeStyle = '#5e4429'; c.lineWidth = 4; for (let y = 0; y < H; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } });
+  parke.wrapS = parke.wrapT = THREE.RepeatWrapping; parke.repeat.set(2, 2);
+  duz(5, 4.4, mat(0xffffff, { map: parke, side: THREE.DoubleSide }), 0, 0, 0, -Math.PI / 2, 0);
+  duz(5, 4.4, mat(0xe8e0cc, { side: THREE.DoubleSide }), 0, 2.7, 0, Math.PI / 2, 0);
+  const kilim = tuval(256, 192, (c, W, H) => { c.fillStyle = '#9a2a2a'; c.fillRect(0, 0, W, H); c.strokeStyle = '#e8c35a'; c.lineWidth = 8; c.strokeRect(14, 14, W - 28, H - 28); for (let i = 0; i < 5; i++) { c.fillStyle = ['#e8c35a', '#2a4a7a', '#f2ead8'][i % 3]; c.beginPath(); c.moveTo(40 + i * 44, H / 2); c.lineTo(62 + i * 44, H / 2 - 30); c.lineTo(84 + i * 44, H / 2); c.lineTo(62 + i * 44, H / 2 + 30); c.fill(); } });
+  duz(2.4, 1.6, mat(0xffffff, { map: kilim }), 0.2, 0.01, 0.2, -Math.PI / 2, 0);
+  // pencere: gece sokak + büfe tabelası ışığı
+  const manz = tuval(512, 320, (c, W, H) => { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#141a3a'); gr.addColorStop(1, '#3a2f5c'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) { c.fillStyle = '#2a2440'; c.fillRect(i * 60, 70 + (i % 3) * 20, 56, H); for (let y = 100; y < H; y += 40) if (rnd() < 0.45) { c.fillStyle = '#f4c66a'; c.fillRect(i * 60 + 14, y, 12, 16); } }
+    c.fillStyle = '#ffd36e'; c.font = '900 34px Inter'; c.fillText('FİNCAN', 300, 290); });
+  duz(1.6, 1.2, new THREE.MeshBasicMaterial({ map: manz }), -0.8, 1.55, -2.19, 0, 0);
+  g.add(kutu(1.7, 0.07, 0.1, mat(0xeee6d6), X - 0.8, 2.18, -2.15)); g.add(kutu(1.7, 0.07, 0.1, mat(0xeee6d6), X - 0.8, 0.93, -2.15)); g.add(kutu(0.06, 1.3, 0.1, mat(0xeee6d6), X - 0.8, 1.55, -2.15));
+  const perde = mat(0xc8a050); g.add(kutu(0.35, 1.6, 0.06, perde, X - 1.8, 1.5, -2.1)); g.add(kutu(0.35, 1.6, 0.06, perde, X + 0.2, 1.5, -2.1));
+  // kanepe
+  g.add(kutu(2.2, 0.45, 0.9, mat(0x6a4a7a), X + 0.9, 0.3, -1.55)); g.add(kutu(2.2, 0.6, 0.25, mat(0x5a3a6a), X + 0.9, 0.75, -1.95)); for (const sx of [-1.05, 1.05]) g.add(kutu(0.2, 0.35, 0.9, mat(0x5a3a6a), X + 0.9 + sx, 0.65, -1.55));
+  g.add(kutu(0.6, 0.06, 0.6, mat(0xf2ead8), X + 0.9, 0.56, -1.4)); // dantel örtü
+  // sehpa + defter + anahtar
+  g.add(kutu(0.9, 0.06, 0.55, mat(0x6a4529), X + 0.9, 0.45, -0.5)); for (const dx of [-0.38, 0.38]) g.add(kutu(0.05, 0.42, 0.05, mat(0x4a301c), X + 0.9 + dx, 0.22, -0.5, false));
+  g.add(kutu(0.25, 0.04, 0.32, mat(0x6a3a24), X + 0.75, 0.5, -0.5)); g.add(kutu(0.08, 0.01, 0.12, mat(0xd8b44a), X + 1.1, 0.49, -0.45, false));
+  // eski tv + duvar saati + fotoğraf
+  g.add(kutu(0.6, 0.7, 0.6, mat(0x5a4a3a), X - 2.1, 0.35, 0.8)); g.add(kutu(0.55, 0.45, 0.5, mat(0x2a2a30), X - 2.05, 0.95, 0.8));
+  const tvE = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.32), new THREE.MeshBasicMaterial({ color: 0x3a5a7a })); tvE.position.set(X - 1.79, 0.97, 0.8); tvE.rotation.y = Math.PI / 2; g.add(tvE);
+  const saat = tuval(128, 128, (c) => { c.fillStyle = '#f6f0e0'; c.beginPath(); c.arc(64, 64, 58, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke(); c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 24); c.moveTo(64, 64); c.lineTo(92, 74); c.stroke(); });
+  duz(0.45, 0.45, new THREE.MeshBasicMaterial({ map: saat, transparent: true }), 1.0, 2.1, -2.18, 0, 0);
+  const foto = tuval(200, 160, (c, W, H) => { c.fillStyle = '#e8d8b0'; c.fillRect(0, 0, W, H); c.fillStyle = '#c8402f'; c.fillRect(30, 40, 140, 30); c.fillStyle = '#5a4a5e'; c.fillRect(30, 70, 140, 70); c.fillStyle = '#ffd36e'; c.font = '900 22px Inter'; c.fillText('BÜFE 24', 52, 34); c.fillStyle = '#7a5a3c'; c.fillRect(85, 90, 30, 50); c.strokeStyle = '#6a4a2a'; c.lineWidth = 14; c.strokeRect(0, 0, W, H); });
+  duz(0.6, 0.48, mat(0xffffff, { map: foto }), 2.48, 1.7, -0.6, 0, -Math.PI / 2);
+  // lambader
+  g.add(kutu(0.05, 1.5, 0.05, mat(0x2a2a30), X - 2.0, 0.75, -1.7, false)); const ab = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 0.35, 12), mat(0xf2d8a0, { emissive: 0xe8a040, emissiveIntensity: 0.7 })); ab.position.set(X - 2.0, 1.6, -1.7); kenarli(ab, 40); g.add(ab);
+  const l1 = new THREE.PointLight(0xffc880, 3.4, 7, 1.3); l1.position.set(X - 1.9, 1.7, -1.4); g.add(l1);
+  const l2 = new THREE.PointLight(0x9ab0ff, 0.9, 5, 1.3); l2.position.set(X - 0.8, 1.6, -1.6); g.add(l2);
+  sahne.add(g); return g;
+}
+
 function zamanKur(sahne) {
   const isiklar = [], emis = [], haleler = [], gece = [];
   sahne.traverse(o => {
@@ -415,12 +576,24 @@ function zamanKur(sahne) {
   const gunRenk = new Float32Array(geceRenk.length); const p = gok.geometry.attributes.position;
   const c1 = new THREE.Color(0x6fa8e6), c2 = new THREE.Color(0xf3d9b8);
   for (let i = 0; i < p.count; i++) { const t = THREE.MathUtils.clamp(p.getY(i) / 400, 0, 1); const c = c2.clone().lerp(c1, Math.pow(t, 0.5)); gunRenk.set([c.r, c.g, c.b], i * 3); }
+  const aksamRenk = new Float32Array(geceRenk.length), sabahRenk = new Float32Array(geceRenk.length);
+  const a1 = new THREE.Color(0x3a3a7a), a2 = new THREE.Color(0xf08a5a), s1 = new THREE.Color(0x8ab0e0), s2 = new THREE.Color(0xf6c8a8);
+  for (let i = 0; i < p.count; i++) { const t = THREE.MathUtils.clamp(p.getY(i) / 400, 0, 1); aksamRenk.set(a2.clone().lerp(a1, Math.pow(t, 0.45)).toArray(), i * 3); sabahRenk.set(s2.clone().lerp(s1, Math.pow(t, 0.5)).toArray(), i * 3); }
   let mod = 'gece';
   return (yeni) => {
     if (yeni === mod) return; mod = yeni;
-    const gun = yeni === 'gunduz', kar = yeni === 'karanlik';
-    gok.geometry.attributes.color.array.set(gun ? gunRenk : geceRenk); gok.geometry.attributes.color.needsUpdate = true;
-    sahne.fog.color.set(gun ? 0xcfd8e8 : 0x2a2850);
+    const gun = yeni === 'gunduz', kar = yeni === 'karanlik', ak = yeni === 'aksam', sab = yeni === 'sabah';
+    gok.geometry.attributes.color.array.set(gun ? gunRenk : ak ? aksamRenk : sab ? sabahRenk : geceRenk); gok.geometry.attributes.color.needsUpdate = true;
+    sahne.fog.color.set(gun ? 0xcfd8e8 : ak ? 0x8a5a7a : sab ? 0xd8c8c8 : 0x2a2850);
+    if (ak || sab) {
+      const h = sahne.userData.hemi; h.color.set(ak ? 0xffc8a8 : 0xe8e0f0); h.groundColor.set(ak ? 0x5a3a5a : 0x7a6a6a); h.intensity = ak ? 2.0 : 2.3;
+      const g = sahne.userData.gunes; g.color.set(ak ? 0xffa070 : 0xffe0c0); g.intensity = ak ? 1.4 : 1.6; g.position.set(ak ? -30 : 30, 12, ak ? -20 : 10);
+      for (const [l, i] of isiklar) if (l.position.x < 150) l.intensity = i * (ak ? 0.75 : 0.25);
+      for (const [m, i] of emis) m.emissiveIntensity = i * (ak ? 0.8 : 0.3);
+      for (const s of haleler) if (!s.userData.kalici && s.parent !== sahne.userData.farlar) s.visible = ak;
+      for (const o of gece) o.visible = false;
+      return;
+    }
     const h = sahne.userData.hemi; h.color.set(gun ? 0xdfe8ff : 0x9aa0d0); h.groundColor.set(gun ? 0x8a7a6a : 0x40304a); h.intensity = gun ? 2.6 : 1.6;
     const g = sahne.userData.gunes; g.color.set(gun ? 0xfff0d8 : 0xb8c0ff); g.intensity = gun ? 2.2 : 0.7; g.position.set(gun ? 25 : -20, 40, gun ? 15 : 10);
     for (const [l, i] of isiklar) if (l.position.x < 150) l.intensity = gun ? i * 0.15 : kar ? 0 : i;
