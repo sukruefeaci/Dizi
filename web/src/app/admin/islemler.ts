@@ -214,3 +214,19 @@ export async function reklamSil(f: FormData) {
   yenile();
   redirect("/admin/reklamlar");
 }
+
+// ---------------- İlk kurulum ----------------
+
+/** Veritabanı boşsa hazır dizileri (Yarının Haberi, Devir Teslim) ekler. Bölümler taslak gelir; videoları panelden eklenir. */
+export async function hazirIcerikYukle() {
+  await adminGerekli();
+  const { default: veri } = await import("@/db/tohum-verisi.json");
+  for (const { bolumler, ...yapim } of veri as unknown as (typeof sema.yapimlar.$inferInsert & { bolumler: (typeof sema.bolumler.$inferInsert)[] })[]) {
+    const var_ = await db.select({ id: sema.yapimlar.id }).from(sema.yapimlar).where(eq(sema.yapimlar.slug, yapim.slug));
+    if (var_.length) continue;
+    const [{ id }] = await db.insert(sema.yapimlar).values(yapim).returning({ id: sema.yapimlar.id });
+    for (const b of bolumler) await db.insert(sema.bolumler).values({ ...b, yapimId: id });
+  }
+  yenile();
+  redirect("/admin/yapimlar");
+}

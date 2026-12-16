@@ -31,12 +31,13 @@ Video kaynakları: **Bunny Stream** (panelden yükleme), **YouTube**, **Vimeo**,
 1. Vercel'de yeni proje → bu repo → **Root Directory: `web`**.
 2. Storage → **Neon (Postgres)** ekleyin (`DATABASE_URL` otomatik gelir) ve **Blob** deposu ekleyin (`BLOB_READ_WRITE_TOKEN` otomatik gelir).
 3. Environment Variables: `ADMIN_SIFRE`, `OTURUM_GIZLI` (uzun rastgele metin), `SITE_URL`, Bunny için `BUNNY_KUTUPHANE_ID`, `BUNNY_API_ANAHTARI`, `BUNNY_CDN_HOST`. Liste: `.env.example`.
-4. Tabloları canlı veritabanında oluşturup mevcut bölümleri aktarın (yerel makineden, `.env.local` içinde canlı değerlerle):
+4. Tablolar sunucu açılışında kendiliğinden kurulur. `/admin` panelinde **Hazır içeriği ekle** düğmesi dizileri ve bölüm bilgilerini ekler (bölümler taslak gelir; her birine video ekleyip yayınlayın).
+   İsterseniz bilgisayardan bölüm videolarını toplu olarak Bunny'ye de yükleyebilirsiniz (`.env.local` içinde canlı değerlerle):
    ```bash
-   npx tsx --env-file=.env.local scripts/db-kur.ts
-   npx tsx --env-file=.env.local scripts/tohum.ts
-   npx tsx --env-file=.env.local scripts/bunny-aktar.ts   # bölüm videolarını Bunny'ye yükler
+   npx tsx --env-file=.env.local scripts/tohum.ts          # yerel video adresleriyle bölümleri yazar
+   npx tsx --env-file=.env.local scripts/bunny-aktar.ts    # bu videoları Bunny'ye yükler ve kaynakları çevirir
    ```
+   Tohum verisi değişirse `npx tsx scripts/tohum-disa-aktar.ts` ile `src/db/tohum-verisi.json` yenilenir.
 5. Alan adını Vercel → Domains bölümünden bağlayın.
 
 `scripts/afis-uret.mjs` tohum afişlerini (`public/tohum/`) mevcut kapaklardan yeniden üretir.

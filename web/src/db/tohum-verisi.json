@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "yarinin-haberi",
+    "tur": "dizi",
+    "yon": "dikey",
+    "ad": "Yarının Haberi",
+    "slogan": "Yarının manşetinde sen varsın.",
+    "ozet": "Gece 03:12. Kurye Mert'in telefonuna, kimsenin indirmediği bir uygulamadan ertesi günün manşetleri düşer. İlk haber saati saatine doğru çıkınca Mert listedeki diğer manşetin kendisiyle ilgili olduğunu anlar. Kaderi değiştirmeye çalıştıkça manşetler de değişir… ama her kurtarışın bir bedeli vardır.",
+    "turler": [
+      "Gizem",
+      "Gerilim",
+      "Dram"
+    ],
+    "yil": 2026,
+    "yasSiniri": "13+",
+    "afisUrl": "/tohum/yh-afis.jpg",
+    "kapakUrl": "/tohum/yh-kapak.jpg",
+    "oneCikan": true,
+    "durum": "yayinda",
+    "sira": 1,
+    "bolumler": [
+      {
+        "sezon": 1,
+        "no": 1,
+        "ad": "Telefonuma yarının haberleri geldi",
+        "ozet": "Gece 03:12'de Mert'in telefonuna \"Yarın Haber\" uygulamasından 13 Aralık manşetleri düşer. Biri Rıza Abi'nin büfesine ikramiye çıkacağını söyler ve ertesi akşam 18:05'te gerçekten çıkar. Diğer manşet turuncu montlu bir kuryenin 21:47'de Moda'da ağır yaralanacağını yazar: Mert'in kendisi. Moda Caddesi'ne 21:45 teslimatlı sipariş gelince Mert reddeder, ama manşet güncellenir: kazazede artık 67 yaşındaki büfe sahibidir.",
+        "sureSn": 79,
+        "kapakUrl": "/tohum/yh-b1.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 2,
+        "ad": "21:47",
+        "ozet": "Rıza Abi telefonunu büfede unutmuştur. Mert kırmızı motoruyla Moda'ya yetişir; yolda manşet \"kurye mi, büfeci mi\" diye yeniden yazılır. Yaya geçidinde 21:47'de Mert Rıza Abi'yi kenara çeker. Siyah bir sedan motoru ezip kaçar, sadece bir an durur. Rıza Abi'nin piyango bileti kaybolmuştur.",
+        "sureSn": 131,
+        "kapakUrl": "/tohum/yh-b2.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 3,
+        "ad": "Şüpheli",
+        "ozet": "Sabah muhabir Ayşe büfeye gelir ve Mert'ten şüphelenir. Uygulama Ayşe'nin ekranında görünmez. Mert ile Ayşe, fırıncı Hakan'ın siyah sedanında ezik tamponu ve 34 HK 2147 plakasını görür; Hakan \"kediye çarpmamak için direğe vurdum\" der. Saat 10:15'i geçer ama Mert yakalanmaz, haber değişmiştir.",
+        "sureSn": 151,
+        "kapakUrl": "/tohum/yh-b3.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 4,
+        "ad": "Siyah Sedan",
+        "ozet": "Ayşe kanıt ister. Mert gece yarısı elektrik kesintisini önceden söyler ve elektrikler tam vaktinde kesilince Ayşe ona inanır. Fırında Hakan sorgulanınca \"kamera\" kelimesiyle paniğe kapılır ve ikiliyi kovar. Sedanın arkasında benzin bidonu vardır: büfedeki güvenlik kamerası Hakan'ın arabasını kaydetmiştir.",
+        "sureSn": 135,
+        "kapakUrl": "/tohum/yh-b4.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 5,
+        "ad": "03:00",
+        "ozet": "Hakan bidonla büfeye gelir; Mert onu durdurur. Hakan her şeyi itiraf eder: hasta kızı, borçları, frenler, yolda bulduğu zarf. Çakmak kayar, ateş yükselir ve Ayşe yangın tüpüyle söndürür. Rıza Abi gelir; bileti geri alırken Hakan'ın kızının ameliyatını sorar.",
+        "sureSn": 131,
+        "kapakUrl": "/tohum/yh-b5.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 6,
+        "ad": "M.Y.",
+        "ozet": "Mert'in odasında uygulama bilgisi çıkar: Geliştirici M.Y. Mesajlarda \"Ben senim. Bir yıl sonrasından. Rıza Abi'yi kurtar. Kendini kurtarmaya çalışma. Her kurtarışın bir bedeli var.\" yazar. Mert, Rıza Abi'ye ölüm manşetini itiraf eder. Ertesi akşam büfede Rıza Abi'nin notu bulunur: \"Bu sefer sıra bende.\"",
+        "sureSn": 144,
+        "kapakUrl": "/tohum/yh-b6.jpg",
+        "durum": "taslak"
+      },
+      {
+        "sezon": 1,
+        "no": 7,
+        "ad": "Son Manşet",
+        "ozet": "Hakan kendini affettirmek için Mert ile Ayşe'yi sedanıyla Moda'ya yetiştirir. Mert yaya geçidinde \"Bir manşet için kimseyi feda etmeyeceğim, ne seni ne kendimi\" der; ikisi el ele kaldırıma çekilir ve araç teğet geçer. Uygulama \"Yarın henüz yazılmadı\" diyerek kendini siler. Bir hafta sonra Büfe 24'te herkes mutludur.",
+        "sureSn": 129,
+        "kapakUrl": "/tohum/yh-b7.jpg",
+        "durum": "taslak"
+      }
+    ]
+  },
+  {
+    "slug": "devir-teslim",
+    "tur": "dizi",
+    "yon": "yatay",
+    "ad": "Devir Teslim",
+    "slogan": "Büfe kasa işi değil, insan işi.",
+    "ozet": "Plazadan kovulan Can, dedesi Rıza'nın 40 yıllık büfesini bir aylığına devralır. Kurumsal jargon mahalle diliyle çarpışır; karşı kafenin sahibi Selin rakip, balkondaki Nadide Teyze sokağın kamerası, gayrimenkulcü Bay Tunç ise köşe parselin peşindedir.",
+    "turler": [
+      "Komedi",
+      "Dram"
+    ],
+    "yil": 2026,
+    "yasSiniri": "7+",
+    "afisUrl": "/tohum/dt-afis.jpg",
+    "kapakUrl": "/tohum/dt-kapak.jpg",
+    "oneCikan": false,
+    "durum": "yakinda",
+    "sira": 2,
+    "bolumler": []
+  }
+]

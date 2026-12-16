@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminOzet } from "@/lib/adminVeri";
 import { bunnyHazirMi } from "@/lib/bunny";
+import { hazirIcerikYukle } from "../islemler";
 
 export default async function GenelBakis() {
   const { sayilar, enCok } = await adminOzet();
@@ -8,7 +9,7 @@ export default async function GenelBakis() {
     !bunnyHazirMi() && "Bunny Stream bağlı değil: panelden video yükleme kapalı. YouTube/Vimeo/bağlantı kaynakları çalışır.",
     !process.env.BLOB_READ_WRITE_TOKEN && process.env.NODE_ENV === "production" && "Görsel deposu (Vercel Blob) bağlı değil: afiş yüklenemez.",
     !process.env.ADMIN_SIFRE && "ADMIN_SIFRE tanımlı değil: yerelde varsayılan şifre “admin” kullanılıyor.",
-    !process.env.DATABASE_URL && "DATABASE_URL tanımlı değil: yerel geliştirme veritabanı kullanılıyor.",
+    !process.env.DATABASE_URL && !process.env.POSTGRES_URL && "DATABASE_URL tanımlı değil: yerel geliştirme veritabanı kullanılıyor.",
   ].filter(Boolean) as string[];
 
   return (
@@ -20,6 +21,17 @@ export default async function GenelBakis() {
             <p key={u} className="rounded-xl bg-[#fff8e6] px-4 py-3 text-[14px] text-[#8a5a00]">{u}</p>
           ))}
         </div>
+      )}
+      {sayilar.yapim === 0 && (
+        <form action={hazirIcerikYukle} className="a-kart mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-[17px] font-semibold">Site boş: hazır dizilerinizi ekleyin</p>
+            <p className="mt-0.5 text-[14px] text-[#6e6e73]">
+              Yarının Haberi (7 bölüm: ad, özet, kapak, süre) ve Devir Teslim (yakında) eklenir. Bölümler taslak gelir; her birine videosunu ekleyip yayınlayın.
+            </p>
+          </div>
+          <button className="a-birincil">Hazır içeriği ekle</button>
+        </form>
       )}
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[

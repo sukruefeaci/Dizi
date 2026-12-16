@@ -11,10 +11,14 @@ type Db = PgliteDatabase<typeof sema>;
  * DATABASE_URL varsa Neon (canlı), yoksa .veri/ klasöründe yerel bir Postgres (PGlite).
  * Yerel veritabanını aynı anda tek bir süreç açabilir: komut çalıştırırken geliştirme sunucusunu kapatın.
  */
+export const BAGLANTI = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
+
 function olustur(): Db {
-  if (process.env.DATABASE_URL) {
-    return drizzleNeon(neon(process.env.DATABASE_URL), { schema: sema }) as unknown as Db;
+  if (BAGLANTI) {
+    return drizzleNeon(neon(BAGLANTI), { schema: sema }) as unknown as Db;
   }
+  if (process.env.VERCEL)
+    throw new Error("Veritabanı bağlı değil: Vercel → Storage bölümünden Neon ekleyip projeye bağlayın (DATABASE_URL).");
   const yol = path.join(process.cwd(), ".veri");
   return drizzlePglite(new PGlite(yol), { schema: sema });
 }
