@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.veri/
+.env*
+!.env.example
+public/yuklemeler/
+next-env.d.ts
+*.tsbuildinfo
