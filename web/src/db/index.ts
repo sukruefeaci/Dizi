@@ -24,5 +24,13 @@ function olustur(): Db {
 }
 
 const g = globalThis as unknown as { __pdDb?: Db };
-export const db: Db = g.__pdDb ?? (g.__pdDb = olustur());
+
+/** Bağlantı ilk kullanımda kurulur; derleme sırasında (veritabanı yokken) dosyayı içe aktarmak hata vermez. */
+export const db: Db = new Proxy({} as Db, {
+  get(_, ozellik) {
+    const gercek = g.__pdDb ?? (g.__pdDb = olustur());
+    const deger = Reflect.get(gercek, ozellik, gercek);
+    return typeof deger === "function" ? deger.bind(gercek) : deger;
+  },
+});
 export { sema };
