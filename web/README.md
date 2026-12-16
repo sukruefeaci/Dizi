@@ -8,7 +8,7 @@ Dikey ve yatay animasyon dizileri için izleme sitesi ve yönetim paneli (Next.j
 cd web
 npm install
 npm run db:kur        # tabloları oluşturur (DATABASE_URL yoksa .veri/ klasöründe yerel veritabanı)
-npm run db:tohum      # repodaki bolumN/ bölümlerini siteye aktarır
+npm run db:tohum      # hazır dizileri (src/db/tohum-verisi.json) ekler; bölümler taslak gelir
 npm run dev           # http://localhost:3000  ·  panel: /admin (yerel şifre: admin)
 ```
 
@@ -32,12 +32,10 @@ Video kaynakları: **Bunny Stream** (panelden yükleme), **YouTube**, **Vimeo**,
 2. Storage → **Neon (Postgres)** ekleyin (`DATABASE_URL` otomatik gelir) ve **Blob** deposu ekleyin (`BLOB_READ_WRITE_TOKEN` otomatik gelir).
 3. Environment Variables: `ADMIN_SIFRE`, `OTURUM_GIZLI` (uzun rastgele metin), `SITE_URL`, Bunny için `BUNNY_KUTUPHANE_ID`, `BUNNY_API_ANAHTARI`, `BUNNY_CDN_HOST`. Liste: `.env.example`.
 4. Tablolar sunucu açılışında kendiliğinden kurulur. `/admin` panelinde **Hazır içeriği ekle** düğmesi dizileri ve bölüm bilgilerini ekler (bölümler taslak gelir; her birine video ekleyip yayınlayın).
-   İsterseniz bilgisayardan bölüm videolarını toplu olarak Bunny'ye de yükleyebilirsiniz (`.env.local` içinde canlı değerlerle):
+   Videoları bilgisayardan toplu yüklemek için (üretim reposu `parmakdizi-uretim` bu repoyla yan yana klonluyken, `.env.local` içinde canlı değerlerle):
    ```bash
-   npx tsx --env-file=.env.local scripts/tohum.ts          # yerel video adresleriyle bölümleri yazar
-   npx tsx --env-file=.env.local scripts/bunny-aktar.ts    # bu videoları Bunny'ye yükler ve kaynakları çevirir
+   npx tsx --env-file=.env.local scripts/bunny-aktar.ts yarinin-haberi "../../parmakdizi-uretim/bolum{no}/bolum.mp4"
    ```
-   Tohum verisi değişirse `npx tsx scripts/tohum-disa-aktar.ts` ile `src/db/tohum-verisi.json` yenilenir.
 5. Alan adını Vercel → Domains bölümünden bağlayın.
 
-`scripts/afis-uret.mjs` tohum afişlerini (`public/tohum/`) mevcut kapaklardan yeniden üretir.
+Bölüm üretimi (senaryo, ses, render) ayrı repoda: `sukruefeaci/parmakdizi-uretim`.
