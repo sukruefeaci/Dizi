@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Ikon } from "./Ikon";
 import { bildir } from "./ui/Bildirim";
@@ -30,14 +29,12 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
 
   return (
     <section className="px-[var(--kenar)] mt-20 sm:mt-28">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: "spring", stiffness: 80, damping: 18 }}
+      <div
         data-tema="koyu"
         className="grenli relative mx-auto max-w-[1500px] overflow-hidden rounded-[32px] bg-[#120e18] px-6 py-12 sm:rounded-[40px] sm:px-12 sm:py-16 lg:px-20">
         <div className="pointer-events-none absolute inset-0">
-          <div className="anim-damla absolute -right-[10%] -top-[30%] size-[60%] rounded-full bg-vurgu/30 blur-[120px]" />
-          <div className="anim-damla absolute -left-[10%] -bottom-[30%] size-[55%] rounded-full bg-mor/35 blur-[120px] [animation-delay:-9s]" />
+          <div className="anim-damla absolute -right-[10%] -top-[30%] size-[60%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.30]" />
+          <div className="anim-damla absolute -left-[10%] -bottom-[30%] size-[55%] rounded-full isik [--i:var(--color-mor)] opacity-[.35] [animation-delay:-9s]" />
         </div>
         <div className="relative z-[2] grid items-center gap-12 lg:grid-cols-[1fr_auto]">
           <div className="text-white">
@@ -46,10 +43,8 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
               Parmağının ucunda <span className="bg-gradient-to-r from-vurgu to-[#ffb36b] bg-clip-text text-transparent">dizi keyfi.</span>
             </h2>
             <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-              {OZELLIKLER.map((o, i) => (
-                <motion.div key={o.baslik} className="flex gap-4"
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                  transition={{ delay: 0.15 + i * 0.08, type: "spring", stiffness: 140, damping: 18 }}>
+              {OZELLIKLER.map((o) => (
+                <div key={o.baslik} className="flex gap-4">
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[22px] text-vurgu-acik ring-1 ring-white/10">
                     <Ikon ad={o.ikon} />
                   </span>
@@ -57,7 +52,7 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
                     <p className="text-[17px] font-semibold">{o.baslik}</p>
                     <p className="mt-1 text-[14.5px] leading-relaxed text-white/60">{o.yazi}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -82,18 +77,16 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
                   </div>
                 </div>
               </div>
-              <motion.div className="absolute -left-16 top-16 hidden rounded-2xl bg-white px-4 py-3 text-[13px] font-semibold text-black shadow-xl sm:block"
-                animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
+              <div className="absolute -left-16 top-16 hidden rounded-2xl bg-white px-4 py-3 text-[13px] font-semibold text-black shadow-xl sm:block [animation:yuzer_4s_ease-in-out_infinite]">
                 ⚡ Sıradaki bölüm
-              </motion.div>
-              <motion.div className="absolute -right-12 bottom-24 hidden rounded-2xl bg-vurgu px-4 py-3 text-[13px] font-semibold text-white shadow-xl sm:block"
-                animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}>
+              </div>
+              <div className="absolute -right-12 bottom-24 hidden rounded-2xl bg-vurgu px-4 py-3 text-[13px] font-semibold text-white shadow-xl sm:block [animation:yuzer_5s_ease-in-out_-2s_infinite_reverse]">
                 ❤️ Listene eklendi
-              </motion.div>
+              </div>
             </div>
           )}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

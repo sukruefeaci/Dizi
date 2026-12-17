@@ -3,8 +3,8 @@ import Link from "next/link";
 export default function Bulunamadi() {
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-6 text-center">
-      <div className="anim-damla pointer-events-none absolute left-[15%] top-[20%] size-80 rounded-full bg-vurgu/20 blur-[110px]" />
-      <div className="anim-damla pointer-events-none absolute bottom-[15%] right-[15%] size-80 rounded-full bg-mor/20 blur-[110px] [animation-delay:-8s]" />
+      <div className="anim-damla pointer-events-none absolute left-[15%] top-[20%] size-80 rounded-full isik [--i:var(--color-vurgu)] opacity-[.20]" />
+      <div className="anim-damla pointer-events-none absolute bottom-[15%] right-[15%] size-80 rounded-full isik [--i:var(--color-mor)] opacity-[.20] [animation-delay:-8s]" />
       <div className="relative anim-belir">
         <p className="font-baslik text-[120px] font-extrabold leading-none tracking-[-0.06em] sm:text-[180px]">
           4<span className="inline-block anim-yuzen text-vurgu">0</span>4

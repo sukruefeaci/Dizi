@@ -1,9 +1,8 @@
 "use client";
 import { Children, useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import { Ikon } from "./Ikon";
 
-/** Yatay kayan içerik satırı: ekrana girince kartlar sırayla belirir, masaüstünde ok düğmeleri. */
+/** Yatay kayan içerik satırı: kartlar sunucudan hazır gelir (JS beklemeden görünür), masaüstünde ok düğmeleri. */
 export function Satir({ baslik, children, alt, ikon }: { baslik: string; alt?: string; ikon?: React.ReactNode; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [kenar, setKenar] = useState({ bas: true, son: false });
@@ -19,11 +18,9 @@ export function Satir({ baslik, children, alt, ikon }: { baslik: string; alt?: s
   }, []);
 
   return (
-    <motion.section
-      initial="gizli" whileInView="gorunur" viewport={{ once: true, amount: 0.15 }}
+    <section
       className="group/satir relative mt-12 first:mt-0 sm:mt-16">
-      <motion.div
-        variants={{ gizli: { opacity: 0, y: 20 }, gorunur: { opacity: 1, y: 0 } }}
+      <div
         className="mb-4 flex items-end gap-3 px-[var(--kenar)]">
         <div className="min-w-0 flex-1">
           <h2 className="baslik-orta flex items-center gap-2 text-[23px] sm:text-[28px]">{ikon}{baslik}</h2>
@@ -38,18 +35,12 @@ export function Satir({ baslik, children, alt, ikon }: { baslik: string; alt?: s
             </button>
           ))}
         </div>
-      </motion.div>
+      </div>
       <div ref={ref} className="yatay-kaydir pb-6 pt-2 -mb-4">
         {Children.map(children, (c, i) => (
-          <motion.div className="snap-start shrink-0"
-            variants={{
-              gizli: { opacity: 0, y: 40, scale: 0.94 },
-              gorunur: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 140, damping: 18, delay: Math.min(i, 8) * 0.06 } },
-            }}>
-            {c}
-          </motion.div>
+          <div className="snap-start shrink-0">{c}</div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -14,8 +14,8 @@ function Hane({ deger, ad }: { deger: number | null; ad: string }) {
     <div className="flex flex-col items-center">
       <div className="relative grid h-[64px] w-[62px] place-items-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur sm:h-[84px] sm:w-[80px]">
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span key={y} initial={{ y: -28, opacity: 0, filter: "blur(4px)" }} animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: 28, opacity: 0, filter: "blur(4px)" }} transition={{ type: "spring", stiffness: 320, damping: 26 }}
+          <motion.span key={y} initial={{ y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 28, opacity: 0 }} transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="font-baslik text-[32px] font-bold tabular-nums tracking-[-0.03em] sm:text-[44px]">{y}</motion.span>
         </AnimatePresence>
       </div>
@@ -55,9 +55,9 @@ export function YilbasiKarti({ maraton }: { maraton: Maraton | null }) {
     <section className="yilbasi-blok mx-auto mb-12 max-w-[1500px] px-[var(--kenar)]">
       <div data-tema="koyu" className="grenli relative overflow-hidden rounded-[30px] bg-[#120b16] p-6 text-white sm:rounded-[36px] sm:p-10">
         {/* Arka plan ışıltıları */}
-        <div className="pointer-events-none absolute -left-20 -top-28 size-80 rounded-full bg-[#e4252b]/35 blur-[110px]" />
-        <div className="pointer-events-none absolute -bottom-32 right-10 size-96 rounded-full bg-[#1f9d55]/30 blur-[120px]" />
-        <div className="pointer-events-none absolute right-1/3 top-0 size-60 rounded-full bg-[#ffd23f]/15 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-20 -top-28 size-80 rounded-full isik [--i:#e4252b] opacity-[.35]" />
+        <div className="pointer-events-none absolute -bottom-32 right-10 size-96 rounded-full isik [--i:#1f9d55] opacity-[.30]" />
+        <div className="pointer-events-none absolute right-1/3 top-0 size-60 rounded-full isik [--i:#ffd23f] opacity-[.15]" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>

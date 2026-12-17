@@ -63,7 +63,7 @@ export function AraIcerik({ yapimlar, bolumler, q0, tur0 }: { yapimlar: KartYapi
       <h2 className="baslik-orta mt-10 text-[22px]">{k ? `“${q.trim()}” için ${y.length} yapım` : tur ? `${tur} yapımları` : "Tüm yapımlar"}</h2>
       {y.length ? (
         <motion.div layout className="mt-6 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {y.map((x) => (
               <motion.div key={x.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.2 } }}>
                 <AfisKarti y={x} genis />

@@ -46,7 +46,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
         )}
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div key={sekme + sezon} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }} className="pt-8">
           {sekme === "bolumler" && (
@@ -64,8 +64,8 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                           <div className="absolute inset-0 grid place-items-center"><OynatRozeti buyuk /></div>
                           <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/10" />
-                          <span className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-black/45 font-baslik text-[15px] font-bold text-white backdrop-blur-md ring-1 ring-white/15">{b.no}</span>
-                          {b.sureSn > 0 && <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">{dk(b.sureSn)}</span>}
+                          <span className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-black/60 font-baslik text-[15px] font-bold text-white ring-1 ring-white/15">{b.no}</span>
+                          {b.sureSn > 0 && <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">{dk(b.sureSn)}</span>}
                           <BolumIlerlemesi bolumId={b.id} />
                         </div>
                       </EgikKart>

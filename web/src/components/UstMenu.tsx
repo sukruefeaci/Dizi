@@ -60,7 +60,7 @@ export function UstMenu() {
     <>
       <motion.header
         data-tema={koyuVitrin ? "koyu" : undefined}
-        initial={{ y: -80, opacity: 0 }}
+        initial={false}
         animate={{ y: gizli ? -90 : 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 32 }}
         className="fixed inset-x-0 top-0 z-40 px-3 sm:px-[calc(var(--kenar)-12px)] pt-[calc(env(safe-area-inset-top)+10px)]"
@@ -122,7 +122,7 @@ export function AltSekmeler() {
   const secili = sekmeler.find((s) => aktifMi(yol, s.href))?.href;
   return (
     <motion.nav
-      initial={{ y: 100 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28, delay: 0.2 }}
+      initial={false} animate={{ y: 0 }}
       className="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+10px)]">
       <div className="mx-auto grid max-w-md grid-cols-4 rounded-[28px] cam golge ring-1 ring-cizgi p-1.5">
         {sekmeler.map((s) => {

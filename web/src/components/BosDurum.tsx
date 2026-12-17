@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 /** Boş liste, sonuç yok, henüz bölüm yok gibi durumlar için sevimli bir ekran. */
 export function BosDurum({ emoji, baslik, yazi, dugme }: { emoji: string; baslik: string; yazi?: string; dugme?: { yazi: string; href: string } }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto flex max-w-md flex-col items-center px-6 py-16 text-center">
+    <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="anim-asagidan mx-auto flex max-w-md flex-col items-center px-6 py-16 text-center">
       <motion.div className="relative grid size-28 place-items-center rounded-[34px] bg-yuzey-2 text-[54px] golge"
         animate={{ rotate: [0, -6, 6, -3, 0], y: [0, -6, 0] }} transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 1.5 }}>
         {emoji}

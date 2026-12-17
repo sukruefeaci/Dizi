@@ -15,9 +15,9 @@ export type SahneOgesi = { y: KartYapim; izleHref: string | null; kapaklar: stri
 const SURE = 8000;
 const kap = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } }, exit: { transition: { staggerChildren: 0.03, staggerDirection: -1 } } };
 const parca = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { type: "spring" as const, stiffness: 160, damping: 22 } },
-  exit: { opacity: 0, y: -12, filter: "blur(6px)", transition: { duration: 0.2 } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 160, damping: 22 } },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.2 } },
 };
 
 /** Ana sayfanın büyük, kendiliğinden dönen vitrini. Her iki temada da koyu kalır. */
@@ -87,15 +87,15 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
         </motion.div>
       </AnimatePresence>
       <div className="pointer-events-none absolute inset-0 hidden md:block">
-        <div className="anim-damla absolute -left-[10%] top-[10%] size-[55%] rounded-full bg-vurgu/25 blur-[120px]" />
-        <div className="anim-damla absolute right-[0%] -bottom-[20%] size-[60%] rounded-full bg-mor/30 blur-[130px] [animation-delay:-6s]" />
+        <div className="anim-damla absolute -left-[10%] top-[10%] size-[55%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.25]" />
+        <div className="anim-damla absolute right-[0%] -bottom-[20%] size-[60%] rounded-full isik [--i:var(--color-mor)] opacity-[.30] [animation-delay:-6s]" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0910] via-[#0b0910]/40 to-transparent md:via-[#0b0910]/20" />
       <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#0b0910]/90 via-[#0b0910]/40 to-transparent" />
 
       <div className="relative z-[2] mx-auto grid h-full max-w-[1500px] grid-cols-1 items-end px-5 pb-6 sm:px-10 md:grid-cols-[1.1fr_1fr] md:items-center md:pb-0 lg:px-16">
         {/* Metin */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div key={y.slug} variants={kap} initial="hidden" animate="show" exit="exit" className="max-w-xl pb-10 md:pb-0 text-white">
             <motion.p variants={parca} className={`${y.afisUrl ? "hidden md:flex" : "flex"} items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik`}>
               <span className={`size-2 rounded-full ${yakinda ? "bg-mor-acik" : "bg-vurgu anim-nabiz"}`} />
@@ -128,7 +128,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
 
         {/* Geniş ekranda: elde tutulan telefon + yelpaze gibi açılan bölüm kartları */}
         <div className="relative hidden h-full items-center justify-center md:flex [perspective:1400px]">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={y.slug} className="relative" style={{ x: telX, y: telY, rotateY: telRY, rotateX: telRX }}
               initial={{ opacity: 0, y: 80, rotate: 6 }} animate={{ opacity: 1, y: 0, rotate: 0 }} exit={{ opacity: 0, y: -40, rotate: -4, transition: { duration: 0.3 } }}
               transition={{ type: "spring", stiffness: 90, damping: 18 }}>

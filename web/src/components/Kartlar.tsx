@@ -78,8 +78,8 @@ export function BolumKarti({ b, ilerleme, ustYazi, genis }: { b: KartBolum; iler
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/0" />
           <div className="absolute inset-0 grid place-items-center"><OynatRozeti /></div>
           <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/10" />
-          <span className="absolute left-3 top-3 grid size-8 place-items-center rounded-full bg-black/45 font-baslik text-[14px] font-bold text-white backdrop-blur-md ring-1 ring-white/15">{b.no}</span>
-          {b.sureSn > 0 && <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">{dk(b.sureSn)}</span>}
+          <span className="absolute left-3 top-3 grid size-8 place-items-center rounded-full bg-black/60 font-baslik text-[14px] font-bold text-white ring-1 ring-white/15">{b.no}</span>
+          {b.sureSn > 0 && <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">{dk(b.sureSn)}</span>}
           {ilerleme !== undefined ? (
             <div className="absolute inset-x-3 bottom-3 h-[4px] overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-vurgu" style={{ width: `${Math.max(3, Math.min(100, ilerleme * 100))}%` }} />

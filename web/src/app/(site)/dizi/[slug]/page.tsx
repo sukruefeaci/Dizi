@@ -110,8 +110,8 @@ export default async function YapimSayfasi({ params }: Props) {
         <img src={gorsel(y.afisUrl ?? y.kapakUrl, 828)} alt="" fetchPriority="high" className="absolute inset-x-0 top-0 h-[80svh] w-full object-cover object-top md:hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
         <img src={gorsel(y.kapakUrl ?? y.afisUrl, 256)} alt="" className="absolute -inset-10 hidden size-[calc(100%+80px)] max-w-none object-cover opacity-40 blur-[60px] saturate-150 md:block" />
         <div className="pointer-events-none absolute inset-0 hidden md:block">
-          <div className="anim-damla absolute -right-[5%] -top-[20%] size-[50%] rounded-full bg-vurgu/25 blur-[120px]" />
-          <div className="anim-damla absolute -bottom-[30%] left-[20%] size-[50%] rounded-full bg-mor/30 blur-[120px] [animation-delay:-7s]" />
+          <div className="anim-damla absolute -right-[5%] -top-[20%] size-[50%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.25]" />
+          <div className="anim-damla absolute -bottom-[30%] left-[20%] size-[50%] rounded-full isik [--i:var(--color-mor)] opacity-[.30] [animation-delay:-7s]" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0910] via-[#0b0910]/50 to-transparent md:via-[#0b0910]/30" />
 

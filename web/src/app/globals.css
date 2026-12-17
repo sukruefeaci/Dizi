@@ -181,6 +181,10 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     z-index: 1;
   }
+  /* Dokunmatik cihazlarda kumlu doku kapalı: karışım modu kaydırmayı ağırlaştırıyor */
+  @media (pointer: coarse) {
+    .grenli::before { display: none; }
+  }
   .iskelet {
     @apply relative overflow-hidden bg-yuzey-2;
   }
@@ -247,6 +251,7 @@
   60% { transform: translateY(-50px); opacity: 1; }
   80%, 100% { transform: translateY(-60px); opacity: 0; }
 }
+@keyframes yuzer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes parmak-sallan {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
@@ -271,6 +276,10 @@
 .anim-yuzen { animation: yuzen 6s ease-in-out infinite; }
 .anim-nabiz { animation: nabiz 2s infinite; }
 .anim-damla { animation: damla 18s ease-in-out infinite; }
+.anim-sayfa { animation: sayfa-gel 0.35s var(--ease-apple) both; }
+@keyframes sayfa-gel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Yumuşak ışık lekesi: filter: blur yerine radyal degrade (telefonda GPU'yu yormaz) */
+.isik { background: radial-gradient(closest-side, var(--i), color-mix(in srgb, var(--i) 45%, transparent) 55%, transparent); scale: 1.7; will-change: transform; }
 .anim-yakinlas { animation: yavas-yakinlas 20s ease-out both alternate infinite; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -393,8 +402,12 @@ input[type="range"].cubuk::-moz-range-thumb {
 .yilbasi-ogesi { display: none !important; }
 html[data-yilbasi] .yilbasi-ogesi { display: flex !important; }
 html[data-yilbasi] .yilbasi-gizle { display: none !important; }
-.isik-ampul { animation: isik-yan 1.8s ease-in-out infinite; filter: drop-shadow(0 0 6px currentColor); }
-@keyframes isik-yan { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; filter: none; } }
+.isik-ampul { animation: isik-yan 1.8s ease-in-out infinite; will-change: opacity; }
+@keyframes isik-yan { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.kar > span { position: absolute; top: 0; border-radius: 9999px; background: #fff; will-change: transform; animation: kar-dus linear infinite; }
+html[data-tema="acik"] .kar > span { background: rgb(140 160 195); }
+@keyframes kar-dus { from { transform: translate3d(0, -12px, 0); } to { transform: translate3d(var(--savrul), 102vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .kar { display: none; } }
 .yilbasi-sapka { animation: sapka-salla 3.5s var(--ease-yay) infinite; transform-origin: 30% 90%; }
 @keyframes sapka-salla { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .isik-ampul, .yilbasi-sapka { animation: none; } }

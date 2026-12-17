@@ -28,9 +28,9 @@ export function BildirimAlani() {
       <AnimatePresence>
         {liste.map((b) => (
           <motion.div key={b.id} layout
-            initial={{ opacity: 0, y: 24, scale: 0.9, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 8, scale: 0.95, filter: "blur(4px)" }}
+            initial={{ opacity: 0, y: 24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
             className="flex items-center gap-2.5 rounded-full bg-ters text-ters-metin pl-2 pr-5 h-11 text-[14px] font-semibold golge">
             <span className="grid size-7 place-items-center rounded-full bg-vurgu text-white text-[15px]">
               <Ikon ad={b.ikon ?? "tik"} />

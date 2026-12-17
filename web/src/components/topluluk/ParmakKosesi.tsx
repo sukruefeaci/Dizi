@@ -11,8 +11,8 @@ export async function ParmakKosesi() {
     <section className="px-[var(--kenar)] mt-20 sm:mt-28" aria-labelledby="parmak-kosesi">
       <div data-tema="koyu" className="grenli relative mx-auto max-w-[1500px] overflow-hidden rounded-[32px] bg-[#120e18] px-6 py-10 text-white sm:rounded-[40px] sm:px-12 sm:py-14 lg:px-16">
         <div className="pointer-events-none absolute inset-0">
-          <div className="anim-damla absolute -left-[12%] -top-[30%] size-[55%] rounded-full bg-vurgu/25 blur-[120px]" />
-          <div className="anim-damla absolute -right-[10%] -bottom-[35%] size-[50%] rounded-full bg-mor/30 blur-[120px] [animation-delay:-7s]" />
+          <div className="anim-damla absolute -left-[12%] -top-[30%] size-[55%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.25]" />
+          <div className="anim-damla absolute -right-[10%] -bottom-[35%] size-[50%] rounded-full isik [--i:var(--color-mor)] opacity-[.30] [animation-delay:-7s]" />
         </div>
         <div className="relative z-[2]">
           <div className="flex items-end gap-4 sm:gap-6">
