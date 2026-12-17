@@ -231,3 +231,19 @@ export async function hazirIcerikYukle() {
   yenile();
   redirect("/admin/yapimlar");
 }
+
+// ---------------- Mesajlar ----------------
+
+export async function mesajOkundu(f: FormData) {
+  await adminGerekli();
+  const id = sayi(f, "id");
+  if (id) await db.update(sema.mesajlar).set({ okundu: metin(f, "okundu") === "1" }).where(eq(sema.mesajlar.id, id));
+  revalidatePath("/admin/mesajlar");
+}
+
+export async function mesajSil(f: FormData) {
+  await adminGerekli();
+  const id = sayi(f, "id");
+  if (id) await db.delete(sema.mesajlar).where(eq(sema.mesajlar.id, id));
+  revalidatePath("/admin/mesajlar");
+}

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { izlemeOturumu } from "@/lib/izci";
 import type { OynatmaBolumu, OynatmaReklami, ReklamAyari } from "@/lib/veri";
 import { ilerlemeKaydet, ilerlemeleriOku } from "@/lib/yerel";
 import { Ikon } from "../Ikon";
@@ -63,6 +64,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   const gizleZamanlayici = useRef<ReturnType<typeof setTimeout>>(undefined);
   const sonKayit = useRef(0);
   const sayildi = useRef(false);
+  const izleme = useRef<ReturnType<typeof izlemeOturumu> | null>(null);
 
   const b = bolumler[idx];
   const sonraki = bolumler[idx + 1];
@@ -81,6 +83,16 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     setAktifReklam(reklamSec(reklam.ayar, reklam.liste));
   }, [idx, b.id, b.no, b.sureSn, yapim.slug, yapim.ad, reklam]);
 
+  // İstatistik: her bölüm için ayrı izleme oturumu; bölüm değişince ya da çıkınca kapatılır
+  useEffect(() => {
+    const o = izlemeOturumu(b.id);
+    izleme.current = o;
+    return () => {
+      o.bitir();
+      if (izleme.current === o) izleme.current = null;
+    };
+  }, [b.id]);
+
   const kaydet = useCallback(
     (sn: number, toplam: number, zorla = false) => {
       const simdi = Date.now();
@@ -96,6 +108,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
       setT(sn);
       if (toplam) setD(toplam);
       kaydet(sn, toplam);
+      izleme.current?.ilerle(sn, toplam);
       if (!sayildi.current && sn > 10) {
         sayildi.current = true;
         fetch("/api/izlenme", { method: "POST", body: JSON.stringify({ id: b.id }), keepalive: true }).catch(() => {});

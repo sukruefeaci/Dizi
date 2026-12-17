@@ -16,13 +16,16 @@ export function SayfaBasligi({ baslik, alt, ust }: { baslik: string; alt?: strin
   );
 }
 
-export function Izgara({ baslik, alt, ust, yapimlar, bos }: {
+export function Izgara({ baslik, alt, ust, ara, yapimlar, bos }: {
   baslik: string; alt?: string; ust?: string; yapimlar: KartYapim[];
+  /** Başlık ile ızgara arasına konacak içerik (ör. tür çipleri) */
+  ara?: React.ReactNode;
   bos?: { emoji: string; baslik: string; yazi?: string; dugme?: { yazi: string; href: string } } | null;
 }) {
   return (
     <div className="mx-auto max-w-[1500px] px-[var(--kenar)] pt-28 pb-10 sm:pt-32">
       <SayfaBasligi baslik={baslik} alt={alt} ust={ust} />
+      {ara && <div className="mt-8">{ara}</div>}
       {yapimlar.length ? (
         <motion.div layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           <AnimatePresence mode="popLayout">

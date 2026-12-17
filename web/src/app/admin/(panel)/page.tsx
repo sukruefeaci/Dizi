@@ -33,6 +33,12 @@ export default async function GenelBakis() {
           <button className="a-birincil">Hazır içeriği ekle</button>
         </form>
       )}
+      {sayilar.yeniMesaj > 0 && (
+        <Link href="/admin/mesajlar" className="a-kart mt-6 flex items-center justify-between gap-4 transition hover:opacity-90">
+          <p className="text-[16px] font-semibold">💌 {sayilar.yeniMesaj} okunmamış mesaj var</p>
+          <span className="a-birincil">Oku</span>
+        </Link>
+      )}
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
           ["Yapım", sayilar.yapim],

@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 const ogeler = [
   { href: "/admin", ad: "Genel bakış" },
   { href: "/admin/yapimlar", ad: "Diziler ve filmler" },
+  { href: "/admin/istatistik", ad: "İstatistik" },
   { href: "/admin/reklamlar", ad: "Reklamlar" },
+  { href: "/admin/mesajlar", ad: "Mesajlar" },
 ];
 
 export function AdminMenu() {

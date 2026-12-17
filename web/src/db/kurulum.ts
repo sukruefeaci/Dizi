@@ -8,7 +8,13 @@ export const KURULUM_SQL: string[] = [
   "CREATE TABLE IF NOT EXISTS bolumler (\n  id serial PRIMARY KEY,\n  yapim_id integer NOT NULL REFERENCES yapimlar(id) ON DELETE CASCADE,\n  sezon integer NOT NULL DEFAULT 1,\n  no integer NOT NULL,\n  ad text NOT NULL,\n  ozet text NOT NULL DEFAULT '',\n  sure_sn integer NOT NULL DEFAULT 0,\n  kapak_url text,\n  kaynak_tur text NOT NULL DEFAULT 'link',\n  kaynak text NOT NULL DEFAULT '',\n  durum text NOT NULL DEFAULT 'taslak',\n  yayin_tarihi timestamptz,\n  izlenme integer NOT NULL DEFAULT 0,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)",
   "CREATE INDEX IF NOT EXISTS bolumler_yapim ON bolumler (yapim_id, sezon, no)",
   "CREATE TABLE IF NOT EXISTS reklamlar (\n  id serial PRIMARY KEY,\n  ad text NOT NULL,\n  kaynak_tur text NOT NULL DEFAULT 'link',\n  kaynak text NOT NULL DEFAULT '',\n  hedef_url text,\n  atla_sn integer DEFAULT 5,\n  agirlik integer NOT NULL DEFAULT 1,\n  aktif boolean NOT NULL DEFAULT true,\n  gosterim integer NOT NULL DEFAULT 0,\n  tiklama integer NOT NULL DEFAULT 0,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)",
-  "CREATE TABLE IF NOT EXISTS ayarlar (\n  anahtar text PRIMARY KEY,\n  deger jsonb NOT NULL\n)"
+  "CREATE TABLE IF NOT EXISTS ayarlar (\n  anahtar text PRIMARY KEY,\n  deger jsonb NOT NULL\n)",
+  "CREATE TABLE IF NOT EXISTS mesajlar (\n  id serial PRIMARY KEY,\n  ad text NOT NULL,\n  eposta text NOT NULL,\n  konu text NOT NULL DEFAULT 'genel',\n  mesaj text NOT NULL,\n  okundu boolean NOT NULL DEFAULT false,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)",
+  "CREATE TABLE IF NOT EXISTS ziyaretler (\n  id serial PRIMARY KEY,\n  zaman timestamptz NOT NULL DEFAULT now(),\n  ziyaretci text NOT NULL,\n  oturum text NOT NULL,\n  yol text NOT NULL,\n  kaynak text NOT NULL DEFAULT 'Doğrudan',\n  kaynak_adres text,\n  utm_kaynak text,\n  utm_kampanya text,\n  ulke text,\n  sehir text,\n  cihaz text NOT NULL DEFAULT 'Bilinmiyor',\n  tarayici text NOT NULL DEFAULT 'Diğer',\n  isletim text NOT NULL DEFAULT 'Diğer',\n  sure_sn integer NOT NULL DEFAULT 0\n)",
+  "CREATE INDEX IF NOT EXISTS ziyaretler_zaman ON ziyaretler (zaman)",
+  "CREATE TABLE IF NOT EXISTS izlemeler (\n  id text PRIMARY KEY,\n  zaman timestamptz NOT NULL DEFAULT now(),\n  bolum_id integer NOT NULL,\n  ziyaretci text NOT NULL,\n  izlenen_sn integer NOT NULL DEFAULT 0,\n  en_ileri_yuzde integer NOT NULL DEFAULT 0,\n  tamamlandi boolean NOT NULL DEFAULT false\n)",
+  "CREATE INDEX IF NOT EXISTS izlemeler_zaman ON izlemeler (zaman)",
+  "CREATE INDEX IF NOT EXISTS izlemeler_bolum ON izlemeler (bolum_id)"
 ];
 
 export async function tablolariKur(db: typeof Db) {

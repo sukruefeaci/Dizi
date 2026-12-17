@@ -67,6 +67,55 @@ export const ayarlar = pgTable("ayarlar", {
   deger: jsonb("deger").notNull(),
 });
 
+/** İletişim formundan gelen mesajlar. */
+export const mesajlar = pgTable("mesajlar", {
+  id: serial("id").primaryKey(),
+  ad: text("ad").notNull(),
+  eposta: text("eposta").notNull(),
+  konu: text("konu").notNull().default("genel"),
+  mesaj: text("mesaj").notNull(),
+  okundu: boolean("okundu").notNull().default(false),
+  olusturma: timestamp("olusturma", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Sayfa görüntülemeleri (çerezsiz: ziyaretçi kimliği IP+tarayıcıdan günlük değişen bir özettir). */
+export const ziyaretler = pgTable(
+  "ziyaretler",
+  {
+    id: serial("id").primaryKey(),
+    zaman: timestamp("zaman", { withTimezone: true }).notNull().defaultNow(),
+    ziyaretci: text("ziyaretci").notNull(),
+    oturum: text("oturum").notNull(),
+    yol: text("yol").notNull(),
+    kaynak: text("kaynak").notNull().default("Doğrudan"),
+    kaynakAdres: text("kaynak_adres"),
+    utmKaynak: text("utm_kaynak"),
+    utmKampanya: text("utm_kampanya"),
+    ulke: text("ulke"),
+    sehir: text("sehir"),
+    cihaz: text("cihaz").notNull().default("Bilinmiyor"),
+    tarayici: text("tarayici").notNull().default("Diğer"),
+    isletim: text("isletim").notNull().default("Diğer"),
+    sureSn: integer("sure_sn").notNull().default(0),
+  },
+  (t) => [index("ziyaretler_zaman").on(t.zaman)],
+);
+
+/** Bölüm izleme oturumları: ne kadar izlendi, videonun yüzde kaçına gelindi. */
+export const izlemeler = pgTable(
+  "izlemeler",
+  {
+    id: text("id").primaryKey(),
+    zaman: timestamp("zaman", { withTimezone: true }).notNull().defaultNow(),
+    bolumId: integer("bolum_id").notNull(),
+    ziyaretci: text("ziyaretci").notNull(),
+    izlenenSn: integer("izlenen_sn").notNull().default(0),
+    enIleriYuzde: integer("en_ileri_yuzde").notNull().default(0),
+    tamamlandi: boolean("tamamlandi").notNull().default(false),
+  },
+  (t) => [index("izlemeler_zaman").on(t.zaman), index("izlemeler_bolum").on(t.bolumId)],
+);
+
 export type Yapim = typeof yapimlar.$inferSelect;
 export type Bolum = typeof bolumler.$inferSelect;
 export type Reklam = typeof reklamlar.$inferSelect;

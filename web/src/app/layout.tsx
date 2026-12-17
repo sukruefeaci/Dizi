@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/lib/site";
 import { Saglayici } from "@/components/ui/Saglayici";
+import { Izci } from "@/components/istatistik/Izci";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function KokDuzen({ children }: { children: React.ReactNode }) {
       </head>
       <body className="min-h-dvh">
         <Saglayici>{children}</Saglayici>
+        <Izci />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { turHref } from "@/lib/turler";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -87,7 +88,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
               </div>
               <dl className="grid grid-cols-2 gap-3">
                 {[
-                  ["Tür", y.turler.join(", ") || "—"],
+                  ["Tür", y.turler.length ? y.turler.map((t, i) => <span key={t}>{i > 0 && ", "}<Link href={turHref(t)} className="underline decoration-cizgi underline-offset-4 transition hover:text-vurgu hover:decoration-vurgu">{t}</Link></span>) : "—"],
                   ["Yıl", y.yil ?? "—"],
                   ["Yaş sınırı", y.yasSiniri],
                   ["Format", dikey ? "Dikey · 9:16" : "Yatay · 16:9"],

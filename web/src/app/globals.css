@@ -41,6 +41,7 @@
   --t-soluk: rgba(246, 243, 250, 0.64);
   --t-soluk-2: rgba(246, 243, 250, 0.42);
   --t-cizgi: rgba(255, 255, 255, 0.08);
+  --t-grafik: #f06d12; /* grafik çubukları: koyu yüzeyde doğrulandı */
   --t-ters: #f6f3fa;
   --t-ters-metin: #0b0910;
   --t-cam: rgba(24, 20, 31, 0.62);
@@ -58,6 +59,7 @@
   --t-soluk: rgba(23, 19, 29, 0.64);
   --t-soluk-2: rgba(23, 19, 29, 0.44);
   --t-cizgi: rgba(23, 19, 29, 0.09);
+  --t-grafik: #e0620a; /* grafik çubukları: açık yüzeyde 3:1 kontrast */
   --t-ters: #17131d;
   --t-ters-metin: #ffffff;
   --t-cam: rgba(255, 255, 255, 0.72);
@@ -369,3 +371,16 @@ input[type="range"].cubuk::-moz-range-thumb {
   mix-blend-mode: overlay;
 }
 .egik-kart[data-ustte] .egik-parilti { opacity: 1; }
+
+/* Gizlilik / çerez politikası gibi uzun metinler */
+.yasal-metin { @apply text-[16px] leading-[1.8] text-soluk; }
+.yasal-metin h2 { @apply font-baslik mt-12 mb-3 text-[24px] font-bold tracking-[-0.02em] text-metin; }
+.yasal-metin h3 { @apply mt-7 mb-2 text-[17px] font-semibold text-metin; }
+.yasal-metin p { @apply mb-4; }
+.yasal-metin ul { @apply mb-4 list-disc space-y-1.5 pl-6 marker:text-vurgu; }
+.yasal-metin strong { @apply font-semibold text-metin; }
+.yasal-metin a { @apply font-medium text-vurgu underline decoration-vurgu/40 underline-offset-4 hover:decoration-vurgu; }
+.yasal-metin table { @apply mb-6 w-full overflow-hidden rounded-2xl text-left text-[14.5px]; }
+.yasal-metin th { @apply bg-yuzey-2 px-4 py-3 font-semibold text-metin; }
+.yasal-metin td { @apply border-t border-cizgi px-4 py-3 align-top; }
+.yasal-metin code { @apply rounded bg-yuzey-2 px-1.5 py-0.5 text-[14px] text-metin; }

@@ -3,7 +3,7 @@ import { asc, desc, eq, sql } from "drizzle-orm";
 import { db, sema } from "@/db";
 import { adminGerekli } from "./oturum";
 
-const { yapimlar, bolumler, reklamlar } = sema;
+const { yapimlar, bolumler, reklamlar, mesajlar } = sema;
 
 export async function adminYapimlar() {
   await adminGerekli();
@@ -41,6 +41,7 @@ export async function adminOzet() {
       bolum: sql<number>`(select count(*) from ${bolumler})`.mapWith(Number),
       izlenme: sql<number>`(select coalesce(sum(${bolumler.izlenme}),0) from ${bolumler})`.mapWith(Number),
       reklamGosterim: sql<number>`(select coalesce(sum(${reklamlar.gosterim}),0) from ${reklamlar})`.mapWith(Number),
+      yeniMesaj: sql<number>`(select count(*) from ${mesajlar} where ${mesajlar.okundu} = false)`.mapWith(Number),
     })
     .from(sql`(select 1) as x`);
   const enCok = await db
@@ -61,4 +62,9 @@ export async function adminReklam(id: number) {
   await adminGerekli();
   const [r] = await db.select().from(reklamlar).where(eq(reklamlar.id, id)).limit(1);
   return r ?? null;
+}
+
+export async function adminMesajlar() {
+  await adminGerekli();
+  return db.select().from(mesajlar).orderBy(asc(mesajlar.okundu), desc(mesajlar.olusturma)).limit(300);
 }
