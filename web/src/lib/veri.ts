@@ -13,7 +13,7 @@ const { yapimlar, bolumler, reklamlar, ayarlar } = sema;
  */
 export const KATALOG_ETIKETI = "katalog";
 const ONBELLEK_SN = 300;
-const onbellek = <A extends unknown[], R>(f: (...a: A) => Promise<R>, ad: string) =>
+export const onbellek = <A extends unknown[], R>(f: (...a: A) => Promise<R>, ad: string) =>
   unstable_cache(f, [ad], { tags: [KATALOG_ETIKETI], revalidate: ONBELLEK_SN });
 
 /** Yayında sayılan bölüm: yayında ya da zamanı gelmiş zamanlı yayın. */

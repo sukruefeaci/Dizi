@@ -4,7 +4,7 @@ import { db, sema } from "@/db";
 
 export type IletisimDurumu = { tamam?: boolean; hata?: string; alanlar?: Record<string, string> } | null;
 
-const KONULAR = ["genel", "oneri", "hata", "isbirligi", "reklam", "telif", "kvkk"] as const;
+const KONULAR = ["parmak", "genel", "oneri", "hata", "isbirligi", "reklam", "telif", "kvkk"] as const;
 
 export async function mesajGonder(_: IletisimDurumu, f: FormData): Promise<IletisimDurumu> {
   const al = (k: string) => String(f.get(k) ?? "").trim();
@@ -12,6 +12,7 @@ export async function mesajGonder(_: IletisimDurumu, f: FormData): Promise<Ileti
   const eposta = al("eposta").slice(0, 160).toLowerCase();
   const konu = (KONULAR as readonly string[]).includes(al("konu")) ? al("konu") : "genel";
   const mesaj = al("mesaj").slice(0, 4000);
+  const paylasimIzni = konu === "parmak" && f.get("paylasimIzni") === "on";
   const alanlar = { ad, eposta, konu, mesaj };
 
   // Robot tuzakları: görünmez alan doldurulmuşsa ya da form çok hızlı gönderildiyse sessizce kabul et
@@ -29,6 +30,6 @@ export async function mesajGonder(_: IletisimDurumu, f: FormData): Promise<Ileti
     .where(and(eq(sema.mesajlar.eposta, eposta), gt(sema.mesajlar.olusturma, sql`now() - interval '1 hour'`)));
   if (sayi >= 3) return { hata: "Kısa sürede çok mesaj gönderdin. Biraz sonra tekrar dene.", alanlar };
 
-  await db.insert(sema.mesajlar).values({ ad, eposta, konu, mesaj });
+  await db.insert(sema.mesajlar).values({ ad, eposta, konu, mesaj, paylasimIzni });
   return { tamam: true };
 }

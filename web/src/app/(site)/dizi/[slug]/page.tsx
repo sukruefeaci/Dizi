@@ -4,6 +4,7 @@ import { vitrinYapimlari, yapimGetir } from "@/lib/veri";
 import { metaYazi } from "@/lib/meta";
 import { DevamDugmesi } from "@/components/DevamDugmesi";
 import { ListeDugmesi } from "@/components/ListeDugmesi";
+import { HaberVerDugmesi } from "@/components/topluluk/HaberVerDugmesi";
 import { PaylasDugmesi } from "@/components/PaylasDugmesi";
 import { YapimSekmeleri } from "@/components/YapimSekmeleri";
 import { EgikKart } from "@/components/EgikKart";
@@ -142,7 +143,7 @@ export default async function YapimSayfasi({ params }: Props) {
                 <DevamDugmesi slug={y.slug} bolumler={bolumler.map((b) => ({ id: b.id, no: b.no }))} />
               )}
               <ListeDugmesi slug={y.slug} yuvarlak />
-              <PaylasDugmesi baslik={y.ad} />
+              <HaberVerDugmesi /><PaylasDugmesi baslik={y.ad} />
             </div>
           </div>
         </div>

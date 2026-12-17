@@ -8,6 +8,8 @@ const ogeler = [
   { href: "/admin/istatistik", ad: "İstatistik" },
   { href: "/admin/reklamlar", ad: "Reklamlar" },
   { href: "/admin/mesajlar", ad: "Mesajlar" },
+  { href: "/admin/oylamalar", ad: "Oylamalar" },
+  { href: "/admin/bildirimler", ad: "Bildirimler" },
 ];
 
 export function AdminMenu() {

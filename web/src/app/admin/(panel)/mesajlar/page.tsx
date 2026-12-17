@@ -1,8 +1,10 @@
 import { adminMesajlar } from "@/lib/adminVeri";
 import { mesajOkundu, mesajSil } from "@/app/admin/islemler";
+import { mesajOneCikar } from "@/app/admin/toplulukIslemleri";
 import { SilDugmesi } from "@/components/admin/SilDugmesi";
 
 const KONU: Record<string, string> = {
+  parmak: "👆 Parmak'a",
   genel: "💬 Genel", oneri: "💡 Öneri", hata: "🐞 Hata", isbirligi: "🤝 İş birliği",
   reklam: "📣 Reklam", telif: "©️ Telif", kvkk: "🔒 KVKK",
 };
@@ -17,7 +19,7 @@ export default async function Mesajlar() {
     <>
       <h1 className="text-[32px] font-semibold tracking-[-0.025em]">Mesajlar</h1>
       <p className="mt-1 text-[15px] text-soluk">
-        İletişim formundan gelenler. {yeni > 0 ? `${yeni} okunmamış.` : "Hepsi okundu."} Cevap için “Yanıtla”ya basın; e-posta uygulamanız açılır.
+        İletişim formundan gelenler. Paylaşım izni verilen “Parmak’a yaz” mesajlarını “Sitede öne çıkar” ile ana sayfadaki “İzleyicilerden” köşesine koyabilirsiniz (yalnızca ilk ad görünür). {yeni > 0 ? `${yeni} okunmamış.` : "Hepsi okundu."} Cevap için “Yanıtla”ya basın; e-posta uygulamanız açılır.
       </p>
       <div className="mt-6 space-y-3">
         {liste.map((m) => (
@@ -28,11 +30,20 @@ export default async function Mesajlar() {
                   {!m.okundu && <span className="size-2 rounded-full bg-vurgu" />}
                   {m.ad}
                   <span className="rounded-full bg-yuzey-2 px-2.5 py-0.5 text-[12px] font-medium text-soluk">{KONU[m.konu] ?? m.konu}</span>
+                  {m.paylasimIzni && <span className="rounded-full bg-[#34c759]/15 px-2.5 py-0.5 text-[12px] font-medium text-[#248a3d]">Paylaşılabilir</span>}
+                  {m.oneCikan && <span className="rounded-full bg-vurgu/15 px-2.5 py-0.5 text-[12px] font-medium text-vurgu">★ Sitede</span>}
                 </p>
                 <p className="mt-0.5 text-[13px] text-soluk">{m.eposta} · {tarih(m.olusturma)}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <a href={`mailto:${m.eposta}?subject=${encodeURIComponent("Re: Parmak Dizi")}`} className="a-birincil">Yanıtla</a>
+                {m.paylasimIzni && (
+                  <form action={mesajOneCikar}>
+                    <input type="hidden" name="id" value={m.id} />
+                    <input type="hidden" name="one" value={m.oneCikan ? "0" : "1"} />
+                    <button className="a-ikincil">{m.oneCikan ? "Siteden kaldır" : "★ Sitede öne çıkar"}</button>
+                  </form>
+                )}
                 <form action={mesajOkundu}>
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="okundu" value={m.okundu ? "0" : "1"} />

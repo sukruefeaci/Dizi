@@ -53,7 +53,23 @@ export default function Gizlilik() {
       <h3>c) Bize yazdığınızda</h3>
       <p>
         İletişim formunu kullanırsanız adınız, e-posta adresiniz ve mesajınız yalnızca size cevap verebilmek için
-        saklanır. Bu bilgiler pazarlama amacıyla kullanılmaz ve üçüncü kişilerle paylaşılmaz.
+        saklanır. Bu bilgiler pazarlama amacıyla kullanılmaz ve üçüncü kişilerle paylaşılmaz. “Parmak’a yaz” konusunda
+        mesajınızın paylaşılmasına ayrıca izin verirseniz, mesajınız yalnızca <strong>adınızla</strong> (soyadınız ve
+        e-postanız olmadan) ana sayfadaki “İzleyicilerden” köşesinde yayınlanabilir; izni geri çekmek için bize yazmanız yeterli.
+      </p>
+
+      <h3>ç) Oylamalar</h3>
+      <p>
+        “Sıradaki diziyi sen seç” oylamasında aynı kişinin tekrar oy vermesini önlemek için IP adresiniz ve tarayıcı
+        bilginizden tek yönlü bir özet (karma değer) üretilir. IP adresinizin kendisi saklanmaz; bu özetten geri elde edilemez
+        ve sizi tanımlamak için kullanılmaz.
+      </p>
+
+      <h3>d) Yeni bölüm bildirimleri</h3>
+      <p>
+        “Haber ver” düğmesiyle bildirimleri açarsanız, tarayıcınızın bildirim hizmetinin (ör. Google, Apple, Mozilla)
+        verdiği abonelik adresi ve şifreleme anahtarları saklanır; ad, e-posta veya telefon numarası istenmez. Bildirimleri
+        istediğiniz an aynı düğmeden ya da tarayıcı ayarlarından kapatabilirsiniz; kapattığınızda abonelik silinir.
       </p>
 
       <h2>3. Reklamlar</h2>

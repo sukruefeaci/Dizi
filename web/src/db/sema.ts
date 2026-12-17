@@ -75,6 +75,53 @@ export const mesajlar = pgTable("mesajlar", {
   konu: text("konu").notNull().default("genel"),
   mesaj: text("mesaj").notNull(),
   okundu: boolean("okundu").notNull().default(false),
+  /** "Parmak'a yaz" mesajlarında: gönderen, mesajın ilk adıyla sitede paylaşılmasına izin verdi mi */
+  paylasimIzni: boolean("paylasim_izni").notNull().default(false),
+  /** Admin seçti: ana sayfadaki "İzleyicilerden" köşesinde görünür (yalnızca izin verilmişse) */
+  oneCikan: boolean("one_cikan").notNull().default(false),
+  olusturma: timestamp("olusturma", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** "Sıradaki diziyi sen seç" oylamaları. Aynı anda en çok bir tanesi aktiftir. */
+export const oylamalar = pgTable("oylamalar", {
+  id: serial("id").primaryKey(),
+  baslik: text("baslik").notNull(),
+  aciklama: text("aciklama").notNull().default(""),
+  aktif: boolean("aktif").notNull().default(false),
+  olusturma: timestamp("olusturma", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const oylamaSecenekleri = pgTable(
+  "oylama_secenekleri",
+  {
+    id: serial("id").primaryKey(),
+    oylamaId: integer("oylama_id").notNull().references(() => oylamalar.id, { onDelete: "cascade" }),
+    ad: text("ad").notNull(),
+    aciklama: text("aciklama").notNull().default(""),
+    gorselUrl: text("gorsel_url"),
+    sira: integer("sira").notNull().default(0),
+    oy: integer("oy").notNull().default(0),
+  },
+  (t) => [index("oylama_secenekleri_oylama").on(t.oylamaId)],
+);
+
+/** Kim neye oy verdi: kimlik, IP + tarayıcıdan tek yönlü özet (IP saklanmaz). Aynı cihaz bir oylamada bir kez oy verir. */
+export const oylamaOylari = pgTable(
+  "oylama_oylari",
+  {
+    oylamaId: integer("oylama_id").notNull().references(() => oylamalar.id, { onDelete: "cascade" }),
+    kimlik: text("kimlik").notNull(),
+    secenekId: integer("secenek_id").notNull(),
+    zaman: timestamp("zaman", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("oylama_oylari_tekil").on(t.oylamaId, t.kimlik)],
+);
+
+/** "Yeni bölüm gelince haber ver" (web push) abonelikleri. */
+export const bildirimAbonelikleri = pgTable("bildirim_abonelikleri", {
+  endpoint: text("endpoint").primaryKey(),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
   olusturma: timestamp("olusturma", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -119,3 +166,5 @@ export const izlemeler = pgTable(
 export type Yapim = typeof yapimlar.$inferSelect;
 export type Bolum = typeof bolumler.$inferSelect;
 export type Reklam = typeof reklamlar.$inferSelect;
+export type Oylama = typeof oylamalar.$inferSelect;
+export type OylamaSecenegi = typeof oylamaSecenekleri.$inferSelect;

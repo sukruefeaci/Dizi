@@ -16,13 +16,14 @@ const SSS: [string, string][] = [
   ["Bir içerik hakkım ihlal ediyor", "“Telif hakkı” konusunu seçip ilgili sayfanın adresini ve hak sahipliğini gösteren bilgiyi gönder; hızla inceleriz."],
 ];
 
-export default function Iletisim() {
+export default async function Iletisim({ searchParams }: { searchParams: Promise<{ konu?: string }> }) {
+  const { konu } = await searchParams;
   const eposta = process.env.ILETISIM_EPOSTA;
   return (
     <div className="mx-auto max-w-[1100px] px-[var(--kenar)] pt-28 pb-10 sm:pt-32">
       <SayfaBasligi ust="İletişim" baslik="Bize yaz 👋" alt="Öneri, hata, iş birliği ya da sadece merhaba; her mesajı okuyoruz." />
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_340px]">
-        <IletisimFormu />
+        <IletisimFormu ilkKonu={konu} />
         <aside className="space-y-4">
           {eposta && (
             <a href={`mailto:${eposta}`} className="block rounded-[24px] bg-yuzey-2 p-5 transition hover:bg-yuzey-3">

@@ -245,5 +245,6 @@ export async function mesajSil(f: FormData) {
   await adminGerekli();
   const id = sayi(f, "id");
   if (id) await db.delete(sema.mesajlar).where(eq(sema.mesajlar.id, id));
+  yenile(); // öne çıkarılmış olabilir: ana sayfadaki "İzleyicilerden" köşesi de yenilensin
   revalidatePath("/admin/mesajlar");
 }

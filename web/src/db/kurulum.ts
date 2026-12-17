@@ -14,7 +14,15 @@ export const KURULUM_SQL: string[] = [
   "CREATE INDEX IF NOT EXISTS ziyaretler_zaman ON ziyaretler (zaman)",
   "CREATE TABLE IF NOT EXISTS izlemeler (\n  id text PRIMARY KEY,\n  zaman timestamptz NOT NULL DEFAULT now(),\n  bolum_id integer NOT NULL,\n  ziyaretci text NOT NULL,\n  izlenen_sn integer NOT NULL DEFAULT 0,\n  en_ileri_yuzde integer NOT NULL DEFAULT 0,\n  tamamlandi boolean NOT NULL DEFAULT false\n)",
   "CREATE INDEX IF NOT EXISTS izlemeler_zaman ON izlemeler (zaman)",
-  "CREATE INDEX IF NOT EXISTS izlemeler_bolum ON izlemeler (bolum_id)"
+  "CREATE INDEX IF NOT EXISTS izlemeler_bolum ON izlemeler (bolum_id)",
+  "ALTER TABLE mesajlar ADD COLUMN IF NOT EXISTS paylasim_izni boolean NOT NULL DEFAULT false",
+  "ALTER TABLE mesajlar ADD COLUMN IF NOT EXISTS one_cikan boolean NOT NULL DEFAULT false",
+  "CREATE TABLE IF NOT EXISTS oylamalar (\n  id serial PRIMARY KEY,\n  baslik text NOT NULL,\n  aciklama text NOT NULL DEFAULT '',\n  aktif boolean NOT NULL DEFAULT false,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)",
+  "CREATE TABLE IF NOT EXISTS oylama_secenekleri (\n  id serial PRIMARY KEY,\n  oylama_id integer NOT NULL REFERENCES oylamalar(id) ON DELETE CASCADE,\n  ad text NOT NULL,\n  aciklama text NOT NULL DEFAULT '',\n  gorsel_url text,\n  sira integer NOT NULL DEFAULT 0,\n  oy integer NOT NULL DEFAULT 0\n)",
+  "CREATE INDEX IF NOT EXISTS oylama_secenekleri_oylama ON oylama_secenekleri (oylama_id)",
+  "CREATE TABLE IF NOT EXISTS oylama_oylari (\n  oylama_id integer NOT NULL REFERENCES oylamalar(id) ON DELETE CASCADE,\n  kimlik text NOT NULL,\n  secenek_id integer NOT NULL,\n  zaman timestamptz NOT NULL DEFAULT now()\n)",
+  "CREATE UNIQUE INDEX IF NOT EXISTS oylama_oylari_tekil ON oylama_oylari (oylama_id, kimlik)",
+  "CREATE TABLE IF NOT EXISTS bildirim_abonelikleri (\n  endpoint text PRIMARY KEY,\n  p256dh text NOT NULL,\n  auth text NOT NULL,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)"
 ];
 
 export async function tablolariKur(db: typeof Db) {

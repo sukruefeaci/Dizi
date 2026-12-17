@@ -5,16 +5,16 @@ import Link from "next/link";
 import { mesajGonder, type IletisimDurumu } from "./islem";
 
 const KONULAR: [string, string][] = [
-  ["genel", "💬 Genel"], ["oneri", "💡 Öneri"], ["hata", "🐞 Hata bildirimi"], ["isbirligi", "🤝 İş birliği"],
+  ["parmak", "👆 Parmak'a yaz"], ["genel", "💬 Genel"], ["oneri", "💡 Öneri"], ["hata", "🐞 Hata bildirimi"], ["isbirligi", "🤝 İş birliği"],
   ["reklam", "📣 Reklam / sponsorluk"], ["telif", "©️ Telif hakkı"], ["kvkk", "🔒 Kişisel veriler (KVKK)"],
 ];
 
 const girdi = "w-full rounded-2xl border border-cizgi bg-yuzey-2 px-4 text-[16px] text-metin outline-none transition placeholder:text-soluk-2 focus:border-vurgu focus:ring-4 focus:ring-vurgu/15";
 
-export function IletisimFormu() {
+export function IletisimFormu({ ilkKonu = "genel" }: { ilkKonu?: string }) {
   const [durum, gonder, bekliyor] = useActionState<IletisimDurumu, FormData>(mesajGonder, null);
   const [acilis] = useState(() => Date.now());
-  const [konu, setKonu] = useState(durum?.alanlar?.konu ?? "genel");
+  const [konu, setKonu] = useState(durum?.alanlar?.konu ?? (KONULAR.some(([k]) => k === ilkKonu) ? ilkKonu : "genel"));
   const a = durum?.alanlar;
 
   return (
@@ -60,8 +60,14 @@ export function IletisimFormu() {
           </div>
           <label className="block">
             <span className="mb-2 block text-[14px] font-semibold">Mesajın</span>
-            <textarea name="mesaj" required minLength={10} maxLength={4000} rows={6} defaultValue={a?.mesaj} placeholder="Aklından geçenleri yaz…" className={`${girdi} resize-y py-3.5 leading-relaxed`} />
+            <textarea name="mesaj" required minLength={10} maxLength={4000} rows={6} defaultValue={a?.mesaj} placeholder={konu === "parmak" ? "Hangi sahne seni yakaladı? Kime kızdın? Sıradaki bölümde ne olsun?" : "Aklından geçenleri yaz…"} className={`${girdi} resize-y py-3.5 leading-relaxed`} />
           </label>
+          {konu === "parmak" && (
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-yuzey-2 px-4 py-3.5 text-[14.5px] leading-relaxed">
+              <input type="checkbox" name="paylasimIzni" defaultChecked className="mt-1 size-[18px] shrink-0 accent-[var(--color-vurgu)]" />
+              <span>Mesajım sitede <b>“İzleyicilerden”</b> köşesinde paylaşılabilir. <span className="text-soluk">(Yalnızca adın görünür; soyadın ve e-postan asla.)</span></span>
+            </label>
+          )}
 
           <AnimatePresence>
             {durum?.hata && (
