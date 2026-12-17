@@ -19,7 +19,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await yapimGetir((await params).slug);
-  if (!s) return {};
+  if (!s) notFound();
   const y = s.yapim;
   const tur = y.tur === "film" ? "animasyon filmi" : "animasyon dizisi";
   const aciklama = kisalt(y.ozet || y.slogan || `${y.ad}: ${y.yon === "dikey" ? "dikey " : ""}${tur}. ${SITE.ad}'de ücretsiz izle.`);

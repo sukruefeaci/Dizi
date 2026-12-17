@@ -23,7 +23,7 @@ async function turBul(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
   const t = await turBul(slug);
-  if (!t) return {};
+  if (!t) notFound();
   const baslik = `${t.ad} animasyon dizileri izle`;
   return {
     title: baslik,

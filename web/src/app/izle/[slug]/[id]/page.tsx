@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, id } = await params;
   const v = await izlemeVerisi(slug);
   const b = v?.bolumler.find((x) => x.id === Number(id));
-  if (!v || !b) return {};
+  if (!v || !b) notFound();
   const film = v.yapim.tur === "film";
   const baslik = film ? `${v.yapim.ad} izle` : `${v.yapim.ad} ${b.no}. Bölüm: ${b.ad}`;
   const aciklama = kisalt(b.ozet || v.yapim.ozet || `${v.yapim.ad} ${b.no}. bölümü ${SITE.ad}'de ücretsiz izle.`);
