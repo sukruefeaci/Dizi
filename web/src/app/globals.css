@@ -384,3 +384,15 @@ input[type="range"].cubuk::-moz-range-thumb {
 .yasal-metin th { @apply bg-yuzey-2 px-4 py-3 font-semibold text-metin; }
 .yasal-metin td { @apply border-t border-cizgi px-4 py-3 align-top; }
 .yasal-metin code { @apply rounded bg-yuzey-2 px-1.5 py-0.5 text-[14px] text-metin; }
+
+/* ---------- Yılbaşı teması (html[data-yilbasi]) ---------- */
+.yilbasi-ogesi { display: none !important; }
+html[data-yilbasi] .yilbasi-ogesi { display: flex !important; }
+html[data-yilbasi] .yilbasi-gizle { display: none !important; }
+.isik-ampul { animation: isik-yan 1.8s ease-in-out infinite; filter: drop-shadow(0 0 6px currentColor); }
+@keyframes isik-yan { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; filter: none; } }
+.yilbasi-sapka { animation: sapka-salla 3.5s var(--ease-yay) infinite; transform-origin: 30% 90%; }
+@keyframes sapka-salla { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .isik-ampul, .yilbasi-sapka { animation: none; } }
+.yilbasi-blok { display: none !important; }
+html[data-yilbasi] .yilbasi-blok { display: block !important; }

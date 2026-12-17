@@ -7,6 +7,7 @@ import { Tanitim } from "@/components/Tanitim";
 import { TurCipleri } from "@/components/TurCipleri";
 import { BosDurum } from "@/components/BosDurum";
 import { SayfaReklami } from "@/components/reklam/SayfaReklami";
+import { YilbasiKarti, type Maraton } from "@/components/yilbasi/YilbasiKarti";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
 import { SITE } from "@/lib/site";
 import { tamUrl } from "@/lib/seo";
@@ -37,6 +38,16 @@ export default async function AnaSayfa() {
   const turler = [...new Set(yapimlar.flatMap((y) => y.turler))];
   const tanitimKapaklari = bolumler.filter((b) => b.yon === "dikey" && b.kapakUrl).map((b) => b.kapakUrl!) ;
   const yedekKapak = yapimlar.map((y) => y.afisUrl).filter(Boolean) as string[];
+
+  // Yılbaşı maratonu: en çok bölümü olan yayındaki dizi
+  const maratonYapim = [...yayinda].filter((y) => y.tur === "dizi").sort((a, b) => b.bolumSayisi - a.bolumSayisi)[0];
+  const maratonBolum = maratonYapim ? bolumler.filter((b) => b.yapimSlug === maratonYapim.slug) : [];
+  const maraton: Maraton | null = maratonYapim && maratonBolum.length > 1
+    ? {
+        ad: maratonYapim.ad, slug: maratonYapim.slug, ilkBolumId: maratonBolum[0].id, bolumSayisi: maratonBolum.length,
+        toplamDk: Math.max(1, Math.round(maratonBolum.reduce((t, b) => t + b.sureSn, 0) / 60)), afisUrl: maratonYapim.afisUrl,
+      }
+    : null;
 
   const yapisal = [
     {
@@ -74,6 +85,7 @@ export default async function AnaSayfa() {
       <h1 className="sr-only">{SITE.ad}: Türkçe dikey animasyon dizileri izle</h1>
       <Sahne ogeler={sahne} />
       <div className="relative z-10 pt-10 sm:pt-14">
+        <YilbasiKarti maraton={maraton} />
         <div className="mb-10 sm:mb-12"><TurCipleri turler={turler} /></div>
         <DevamSatiri bolumler={bolumler} />
         {yayinda.length > 0 && (

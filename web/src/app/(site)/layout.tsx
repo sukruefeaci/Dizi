@@ -1,6 +1,7 @@
 import { UstMenu, AltSekmeler } from "@/components/UstMenu";
 import { Altbilgi } from "@/components/Altbilgi";
 import { CerezBildirimi } from "@/components/yasal/CerezBildirimi";
+import { Kar } from "@/components/yilbasi/Kar";
 
 export default function SiteDuzeni({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function SiteDuzeni({ children }: { children: React.ReactNode }) 
       <Altbilgi />
       <AltSekmeler />
       <CerezBildirimi />
+      <Kar />
     </>
   );
 }

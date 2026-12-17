@@ -8,6 +8,7 @@ import { Ikon } from "./Ikon";
 import { bildir } from "./ui/Bildirim";
 import { metaYazi } from "@/lib/meta";
 import { gorsel } from "@/lib/gorsel";
+import { IsikZinciri } from "./yilbasi/IsikZinciri";
 
 export type SahneOgesi = { y: KartYapim; izleHref: string | null; kapaklar: string[] };
 
@@ -170,6 +171,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
           ))}
         </div>
       )}
+      <IsikZinciri className="absolute inset-x-0 -top-1 z-[6] justify-center" />
     </section>
   );
 }

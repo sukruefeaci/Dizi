@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/lib/site";
+import { YILBASI_BETIGI } from "@/lib/yilbasi";
 import { Saglayici } from "@/components/ui/Saglayici";
 import { Izci } from "@/components/istatistik/Izci";
 import "./globals.css";
@@ -35,7 +36,7 @@ export default function KokDuzen({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" data-tema="koyu" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: TEMA_BETIGI }} />
+        <script dangerouslySetInnerHTML={{ __html: TEMA_BETIGI + ";" + YILBASI_BETIGI }} />
       </head>
       <body className="min-h-dvh">
         <Saglayici>{children}</Saglayici>
