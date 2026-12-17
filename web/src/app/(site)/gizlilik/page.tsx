@@ -59,7 +59,7 @@ export default function Gizlilik() {
       <h2>3. Reklamlar</h2>
       <p>
         {SITE.ad} ücretsizdir ve giderlerini reklamlarla karşılar. Sitede <strong>Adsterra</strong> ve ileride{" "}
-        <strong>Google AdSense</strong> gibi üçüncü taraf reklam hizmetleri kullanılır. Reklamlar, sitemizden yalıtılmış
+        <strong>Google AdSense</strong> gibi üçüncü taraf reklam hizmetleri kullanılabilir. Reklamlar, sitemizden yalıtılmış
         ayrı bir çerçevede çalışır; reklam kodu sitemizdeki verilerinize (listeniz, izleme ilerlemeniz) erişemez. Bu hizmetler, size ilgi alanınıza uygun reklamlar gösterebilmek için
         çerez veya benzeri teknolojiler kullanabilir.
       </p>

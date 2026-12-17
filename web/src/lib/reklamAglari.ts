@@ -1,8 +1,8 @@
 /**
  * Sayfa reklamları (Adsterra). Kodlar zaten herkese açık olduğundan burada durabilir.
- * Kapatmak için Vercel'de NEXT_PUBLIC_SAYFA_REKLAMI=0 tanımlayın.
+ * Varsayılan olarak kapalı. Açmak için Vercel'de NEXT_PUBLIC_SAYFA_REKLAMI=1 tanımlayıp yeniden yayınlayın.
  */
-export const SAYFA_REKLAMI_ACIK = process.env.NEXT_PUBLIC_SAYFA_REKLAMI !== "0";
+export const SAYFA_REKLAMI_ACIK = process.env.NEXT_PUBLIC_SAYFA_REKLAMI === "1";
 
 const ALAN = "https://bancadeltempoidea.org";
 
