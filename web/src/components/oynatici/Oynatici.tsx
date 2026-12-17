@@ -7,6 +7,7 @@ import { Ikon } from "../Ikon";
 import { ListeDugmesi } from "../ListeDugmesi";
 import { videoBagla } from "./videoBagla";
 import { ReklamKatmani } from "./ReklamKatmani";
+import { bildir } from "../ui/Bildirim";
 
 type Props = {
   yapim: { slug: string; ad: string; yon: "dikey" | "yatay"; afisUrl: string | null };
@@ -52,6 +53,8 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   const [bitti, setBitti] = useState(false);
   const [geriSayim, setGeriSayim] = useState<number | null>(null);
   const [yukleniyor, setYukleniyor] = useState(true);
+  const [dalga, setDalga] = useState<{ yon: -1 | 1; n: number } | null>(null);
+  const [ipucu, setIpucu] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -231,6 +234,40 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     if (v) v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + sn));
   }, []);
 
+  // Tek dokunuş: oynat/duraklat. Çift dokunuş: sol yarı 10 sn geri, sağ yarı 10 sn ileri.
+  const sonDokunus = useRef<{ zaman: number; z?: ReturnType<typeof setTimeout> }>({ zaman: 0 });
+  const videoDokun = (e: React.MouseEvent<HTMLVideoElement>) => {
+    const simdi = Date.now();
+    const r = e.currentTarget.getBoundingClientRect();
+    const yon: -1 | 1 = e.clientX - r.left < r.width / 2 ? -1 : 1;
+    if (simdi - sonDokunus.current.zaman < 280) {
+      clearTimeout(sonDokunus.current.z);
+      sonDokunus.current.zaman = 0;
+      ileriGeri(yon * 10);
+      setDalga({ yon, n: simdi });
+      return;
+    }
+    sonDokunus.current.zaman = simdi;
+    sonDokunus.current.z = setTimeout(oynatDuraklat, 280);
+  };
+  useEffect(() => {
+    if (!dalga) return;
+    const z = setTimeout(() => setDalga(null), 650);
+    return () => clearTimeout(z);
+  }, [dalga]);
+
+  // İlk kez izleyene "yukarı kaydır" ipucu
+  useEffect(() => {
+    if (!dikey || bolumler.length < 2 || localStorage.getItem("pd_kaydir_ipucu")) return;
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const a = setTimeout(() => setIpucu(true), 1500);
+    const k = setTimeout(() => setIpucu(false), 6500);
+    return () => { clearTimeout(a); clearTimeout(k); };
+  }, [dikey, bolumler.length]);
+  useEffect(() => {
+    if (idx !== baslangic) { setIpucu(false); localStorage.setItem("pd_kaydir_ipucu", "1"); }
+  }, [idx, baslangic]);
+
   const tamEkran = () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else kokRef.current?.requestFullscreen?.().catch(() => {});
@@ -242,7 +279,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     if (navigator.share) navigator.share({ title: baslik, url }).catch(() => {});
     else {
       await navigator.clipboard.writeText(url);
-      alert("Bağlantı kopyalandı.");
+      bildir("Bağlantı kopyalandı", "paylas");
     }
   };
 
@@ -304,7 +341,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
         playsInline
         preload="auto"
         poster={b.kapakUrl ?? undefined}
-        onClick={oynatDuraklat}
+        onClick={videoDokun}
         onPlay={() => { setOynuyor(true); kontrolGoster(); }}
         onPause={(e) => { setOynuyor(false); setKontroller(true); kaydet(e.currentTarget.currentTime, e.currentTarget.duration, true); }}
         onTimeUpdate={(e) => ilerlemeGeldi(e.currentTarget.currentTime, e.currentTarget.duration)}
@@ -383,19 +420,30 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
         <div className="w-full max-w-[320px] text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-soluk">Sıradaki bölüm</p>
           {sonraki.kapakUrl && (
-            <img src={sonraki.kapakUrl} alt="" className={`mx-auto mt-4 rounded-2xl object-cover kart-golge ${dikey ? "h-56 aspect-[9/16]" : "w-full aspect-video"}`} />
+            <img src={sonraki.kapakUrl} alt="" className={`mx-auto mt-4 rounded-2xl object-cover golge ${dikey ? "h-56 aspect-[9/16]" : "w-full aspect-video"}`} />
           )}
           <p className="mt-4 text-[20px] font-bold">{sonraki.no}. Bölüm · {sonraki.ad}</p>
           <div className="mt-5 flex justify-center gap-3">
-            <button onClick={() => bolumeGit(idx + 1)} className="dugme-beyaz">
-              <Ikon ad="oynat" className="text-[15px]" /> {geriSayim !== null ? `${geriSayim} sn` : "İzle"}
+            <button onClick={() => bolumeGit(idx + 1)} className="dugme-ana pl-2">
+              <span className="relative grid size-9 place-items-center">
+                {geriSayim !== null && (
+                  <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
+                    <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="3" />
+                    <circle cx="18" cy="18" r="16" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round"
+                      strokeDasharray="100.5" style={{ strokeDashoffset: 100.5 * (geriSayim / 5), transition: "stroke-dashoffset 1s linear" }} />
+                  </svg>
+                )}
+                <Ikon ad="oynat" className="text-[14px] translate-x-[1px]" />
+              </span>
+              {geriSayim !== null ? `${geriSayim} sn içinde` : "İzle"}
             </button>
             {geriSayim !== null && <button onClick={() => setGeriSayim(null)} className="dugme-cam">İptal</button>}
           </div>
         </div>
       ) : (
         <div className="text-center">
-          <p className="text-[28px] font-bold tracking-[-0.02em]">Dizinin sonuna geldin</p>
+          <p className="text-[48px]">🎉</p>
+          <p className="baslik-orta mt-2 text-[30px]">Dizinin sonuna geldin</p>
           <p className="mt-2 text-soluk">Yeni bölümler için listene ekle.</p>
           <div className="mt-6 flex justify-center gap-3">
             <button onClick={() => bolumeGit(0)} className="dugme-beyaz">Baştan izle</button>
@@ -416,6 +464,33 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     <button onClick={sesDegistir} className="absolute left-1/2 top-20 z-30 -translate-x-1/2 dugme-beyaz h-10 text-[14px] anim-belir">
       <Ikon ad="sessiz" /> Sesi aç
     </button>
+  );
+
+  const dokunusKatmani = (
+    <>
+      {dalga && (
+        <div key={dalga.n} className={`pointer-events-none absolute inset-y-0 z-10 flex w-1/2 items-center justify-center overflow-hidden ${dalga.yon < 0 ? "left-0 rounded-r-[50%]" : "right-0 rounded-l-[50%]"}`}>
+          <span className="absolute size-40 rounded-full bg-white/25 [animation:dalga_0.65s_ease-out_forwards]" />
+          <span className="relative flex flex-col items-center gap-1 text-[13px] font-bold anim-belir">
+            <Ikon ad={dalga.yon < 0 ? "geri10" : "ileri10"} className="text-[30px]" />10 sn
+          </span>
+        </div>
+      )}
+      {ipucu && (
+        <button onClick={() => { setIpucu(false); localStorage.setItem("pd_kaydir_ipucu", "1"); }}
+          className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-6 bg-black/55 anim-belir">
+          <span className="relative h-36 w-16">
+            <span className="absolute left-1/2 top-1/2 -ml-7 grid size-14 place-items-center rounded-full bg-white/30 ring-2 ring-white backdrop-blur-sm [animation:parmak-kaydir_1.8s_ease-in-out_infinite]">
+              <span className="size-5 rounded-full bg-white" />
+            </span>
+          </span>
+          <span className="text-center">
+            <span className="block text-[20px] font-bold">Yukarı kaydır</span>
+            <span className="mt-1 block text-[14px] text-white/70">Sıradaki bölüm hemen başlar</span>
+          </span>
+        </button>
+      )}
+    </>
   );
 
   const bolumCekmecesi = (
@@ -468,7 +543,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
 
   if (dikey) {
     return (
-      <div ref={kokRef} className="fixed inset-0 overflow-hidden bg-black select-none" onMouseMove={kontrolGoster}
+      <div ref={kokRef} data-tema="koyu" className="fixed inset-0 overflow-hidden bg-black select-none" onMouseMove={kontrolGoster}
         onTouchStart={dokunmaBasla} onTouchEnd={dokunmaBit} onWheel={tekerlek}>
         {/* Masaüstünde arka plan: bulanık kapak */}
         {b.kapakUrl && (
@@ -478,11 +553,12 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
 
         <div className="relative mx-auto flex h-full items-center justify-center md:gap-6">
           <div key={b.id}
-            className={`relative h-full w-full overflow-hidden bg-black md:h-[calc(100dvh-2rem)] md:w-auto md:aspect-[9/16] md:rounded-[28px] md:kart-golge ${gecis === "asagi" ? "anim-asagidan" : gecis === "yukari" ? "anim-yukaridan" : ""}`}>
+            className={`relative h-full w-full overflow-hidden bg-black md:h-[calc(100dvh-2rem)] md:w-auto md:aspect-[9/16] md:rounded-[28px] md:golge ${gecis === "asagi" ? "anim-asagidan" : gecis === "yukari" ? "anim-yukaridan" : ""}`}>
             {medya}
             {yukleniyorGostergesi}
             {ustCubuk}
             {sesUyari}
+            {dokunusKatmani}
 
             {yerelVideo && !oynuyor && !bitti && !yukleniyor && (
               <button onClick={oynatDuraklat} aria-label="Oynat" className="absolute left-1/2 top-1/2 z-10 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full cam-acik text-[30px] anim-belir">
@@ -506,9 +582,6 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
               <p className="pr-16 text-[18px] font-bold leading-tight md:pr-0">{b.ad}</p>
               <p className="mt-1 line-clamp-2 pr-16 text-[13px] text-white/75 md:pr-0">{b.ozet}</p>
               <div className="mt-2">{ilerlemeCubugu}</div>
-              {onceki === undefined && sonraki && idx === 0 && t < 3 && (
-                <p className="mt-1 text-center text-[12px] text-white/60 md:hidden">Sonraki bölüm için yukarı kaydır</p>
-              )}
             </div>
             {bitisKatmani}
           </div>
@@ -537,11 +610,12 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
 
   // Yatay oynatıcı
   return (
-    <div ref={kokRef} className={`fixed inset-0 bg-black ${gorunur ? "" : "cursor-none"}`} onMouseMove={kontrolGoster}>
+    <div ref={kokRef} data-tema="koyu" className={`fixed inset-0 bg-black ${gorunur ? "" : "cursor-none"}`} onMouseMove={kontrolGoster}>
       <div key={b.id} className="absolute inset-0 anim-belir">{medya}</div>
       {yukleniyorGostergesi}
       {ustCubuk}
       {sesUyari}
+      {dokunusKatmani}
       {yerelVideo && (
         <div className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 to-transparent px-[var(--kenar)] pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-20 transition-opacity duration-300 ${gorunur ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
           {ilerlemeCubugu}

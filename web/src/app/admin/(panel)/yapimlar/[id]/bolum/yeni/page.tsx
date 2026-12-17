@@ -11,7 +11,7 @@ export default async function YeniBolum({ params }: { params: Promise<{ id: stri
   const siradaki = Math.max(0, ...v.bolumler.map((b) => b.no)) + 1;
   return (
     <>
-      <Link href={`/admin/yapimlar/${v.yapim.id}`} className="text-[14px] text-[#0066cc]">‹ {v.yapim.ad}</Link>
+      <Link href={`/admin/yapimlar/${v.yapim.id}`} className="text-[14px] text-[#0a84ff]">‹ {v.yapim.ad}</Link>
       <h1 className="mt-2 mb-6 text-[32px] font-semibold tracking-[-0.025em]">{film ? "Film videosu" : `Yeni bölüm (${siradaki}. bölüm)`}</h1>
       <BolumFormu yapimId={v.yapim.id} yon={v.yapim.yon} film={film} siradakiNo={siradaki} bunnyHazir={bunnyHazirMi()} />
     </>

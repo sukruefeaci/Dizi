@@ -18,7 +18,7 @@ export default async function GenelBakis() {
       {uyarilar.length > 0 && (
         <div className="mt-6 space-y-2">
           {uyarilar.map((u) => (
-            <p key={u} className="rounded-xl bg-[#fff8e6] px-4 py-3 text-[14px] text-[#8a5a00]">{u}</p>
+            <p key={u} className="rounded-xl bg-vurgu/12 px-4 py-3 text-[14px] text-vurgu">{u}</p>
           ))}
         </div>
       )}
@@ -26,7 +26,7 @@ export default async function GenelBakis() {
         <form action={hazirIcerikYukle} className="a-kart mt-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[17px] font-semibold">Site boş: hazır dizilerinizi ekleyin</p>
-            <p className="mt-0.5 text-[14px] text-[#6e6e73]">
+            <p className="mt-0.5 text-[14px] text-soluk">
               Yarının Haberi (7 bölüm: ad, özet, kapak, süre) ve Devir Teslim (yakında) eklenir. Bölümler taslak gelir; her birine videosunu ekleyip yayınlayın.
             </p>
           </div>
@@ -41,7 +41,7 @@ export default async function GenelBakis() {
           ["Reklam gösterimi", sayilar.reklamGosterim],
         ].map(([k, v]) => (
           <div key={k} className="a-kart">
-            <p className="text-[13px] text-[#6e6e73]">{k}</p>
+            <p className="text-[13px] text-soluk">{k}</p>
             <p className="mt-1 text-[32px] font-semibold tracking-[-0.02em] tabular-nums">{Number(v).toLocaleString("tr-TR")}</p>
           </div>
         ))}
@@ -51,18 +51,18 @@ export default async function GenelBakis() {
           <h2 className="text-[19px] font-semibold">En çok izlenen bölümler</h2>
           <Link href="/admin/yapimlar/yeni" className="a-birincil">Yeni dizi / film</Link>
         </div>
-        <ul className="mt-4 divide-y divide-black/5">
+        <ul className="mt-4 divide-y divide-cizgi">
           {enCok.map((b, i) => (
             <li key={b.id} className="flex items-center gap-4 py-3">
-              <span className="w-5 text-[14px] text-[#6e6e73] tabular-nums">{i + 1}</span>
+              <span className="w-5 text-[14px] text-soluk tabular-nums">{i + 1}</span>
               <Link href={`/admin/yapimlar/${b.yapimId}/bolum/${b.id}`} className="min-w-0 flex-1 hover:underline">
                 <p className="truncate text-[15px] font-medium">{b.no}. Bölüm · {b.ad}</p>
-                <p className="text-[13px] text-[#6e6e73]">{b.yapim}</p>
+                <p className="text-[13px] text-soluk">{b.yapim}</p>
               </Link>
               <span className="text-[15px] font-medium tabular-nums">{b.izlenme.toLocaleString("tr-TR")}</span>
             </li>
           ))}
-          {!enCok.length && <li className="py-6 text-center text-[14px] text-[#6e6e73]">Henüz bölüm yok.</li>}
+          {!enCok.length && <li className="py-6 text-center text-[14px] text-soluk">Henüz bölüm yok.</li>}
         </ul>
       </div>
     </>

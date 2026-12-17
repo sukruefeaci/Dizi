@@ -106,7 +106,7 @@ export function VideoKaynagi({ tur: ilkTur, kaynak: ilkKaynak, bunnyHazir, basli
     <div>
       <input type="hidden" name="kaynakTur" value={tur} />
       <input type="hidden" name="kaynak" value={kaynak} />
-      <div className="flex gap-1 rounded-xl bg-black/5 p-1">
+      <div className="flex gap-1 rounded-xl bg-yuzey-2 p-1">
         {sekmeler.map((s) => (
           <button key={s.tur} type="button" data-aktif={tur === s.tur} className="a-sekme" onClick={() => setTur(s.tur)} disabled={yuzde !== null}>
             {s.ad}
@@ -117,31 +117,31 @@ export function VideoKaynagi({ tur: ilkTur, kaynak: ilkKaynak, bunnyHazir, basli
       <div className="mt-4">
         {tur === "bunny" && (
           !bunnyHazir ? (
-            <p className="rounded-xl bg-[#fff8e6] px-4 py-3 text-[14px] text-[#8a5a00]">
+            <p className="rounded-xl bg-vurgu/12 px-4 py-3 text-[14px] text-vurgu">
               Video yüklemek için Bunny Stream bağlanmalı (BUNNY_KUTUPHANE_ID, BUNNY_API_ANAHTARI, BUNNY_CDN_HOST). Şimdilik YouTube, Vimeo ya da bağlantı kullanabilirsiniz.
             </p>
           ) : (
             <div>
-              <label className={`flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-black/10 bg-black/[0.02] px-6 py-8 text-center transition ${yuzde === null ? "cursor-pointer hover:border-[#0071e3]/50" : ""}`}
+              <label className={`flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-cizgi bg-yuzey-2/50 px-6 py-8 text-center transition ${yuzde === null ? "cursor-pointer hover:border-[#0071e3]/50" : ""}`}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => { e.preventDefault(); const d = e.dataTransfer.files[0]; if (d && yuzde === null) dosyaSecildi(d); }}>
                 {yuzde === null ? (
                   <>
                     <span className="text-[15px] font-medium">{kaynak ? "Videoyu değiştir" : "Videoyu sürükleyip bırakın ya da seçin"}</span>
-                    <span className="text-[13px] text-[#6e6e73]">MP4, MOV, WEBM · büyük dosyalar desteklenir</span>
+                    <span className="text-[13px] text-soluk">MP4, MOV, WEBM · büyük dosyalar desteklenir</span>
                     <input type="file" accept="video/*" className="sr-only" onChange={(e) => { const d = e.target.files?.[0]; if (d) dosyaSecildi(d); }} />
                   </>
                 ) : (
                   <div className="w-full max-w-sm">
                     <p className="text-[15px] font-medium">Yükleniyor… %{yuzde}</p>
-                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-yuzey-3">
                       <div className="h-full rounded-full bg-[#0071e3] transition-[width]" style={{ width: `${yuzde}%` }} />
                     </div>
-                    <p className="mt-2 text-[12px] text-[#6e6e73]">Sayfayı kapatmayın. Bağlantı koparsa yükleme kaldığı yerden devam eder.</p>
+                    <p className="mt-2 text-[12px] text-soluk">Sayfayı kapatmayın. Bağlantı koparsa yükleme kaldığı yerden devam eder.</p>
                   </div>
                 )}
               </label>
-              {kaynak && <p className="mt-2 text-[13px] text-[#6e6e73]">Video kimliği: <code className="text-[12px]">{kaynak}</code></p>}
+              {kaynak && <p className="mt-2 text-[13px] text-soluk">Video kimliği: <code className="text-[12px]">{kaynak}</code></p>}
               {durum && <p className="mt-1 text-[14px] font-medium">{durum}</p>}
             </div>
           )
@@ -156,11 +156,11 @@ export function VideoKaynagi({ tur: ilkTur, kaynak: ilkKaynak, bunnyHazir, basli
           <>
             <input className="a-girdi" placeholder="https://…/video.mp4 ya da …/playlist.m3u8" value={kaynak}
               onChange={(e) => ayarla(e.target.value)} onBlur={(e) => sureOku(e.target.value)} />
-            <p className="mt-1.5 text-[12px] text-[#6e6e73]">Doğrudan MP4 ya da HLS (.m3u8) adresi. Başka bir video sağlayıcısının yayın adresi de olabilir.</p>
+            <p className="mt-1.5 text-[12px] text-soluk">Doğrudan MP4 ya da HLS (.m3u8) adresi. Başka bir video sağlayıcısının yayın adresi de olabilir.</p>
           </>
         )}
-        {!gecerli && <p className="mt-2 text-[14px] text-[#d70015]">Bu bağlantı tanınmadı.</p>}
-        {hata && <p className="mt-2 text-[14px] text-[#d70015]">{hata}</p>}
+        {!gecerli && <p className="mt-2 text-[14px] text-kirmizi">Bu bağlantı tanınmadı.</p>}
+        {hata && <p className="mt-2 text-[14px] text-kirmizi">{hata}</p>}
       </div>
     </div>
   );

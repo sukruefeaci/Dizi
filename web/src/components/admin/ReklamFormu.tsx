@@ -43,7 +43,7 @@ export function ReklamFormu({ r, bunnyHazir }: { r?: Reklam; bunnyHazir: boolean
       </div>
       <div className="flex items-center gap-3">
         <button disabled={bekliyor} className="a-birincil h-11 px-6">{bekliyor ? "Kaydediliyor…" : "Kaydet"}</button>
-        {durum?.hata && <p className="text-[14px] text-[#d70015]">{durum.hata}</p>}
+        {durum?.hata && <p className="text-[14px] text-kirmizi">{durum.hata}</p>}
       </div>
     </form>
   );

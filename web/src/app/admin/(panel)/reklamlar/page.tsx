@@ -25,27 +25,27 @@ export default async function Reklamlar() {
       </form>
 
       <div className="a-kart mt-6 p-0 sm:p-0 overflow-hidden">
-        <ul className="divide-y divide-black/5">
+        <ul className="divide-y divide-cizgi">
           {liste.map((r) => (
             <li key={r.id}>
-              <Link href={`/admin/reklamlar/${r.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-black/[0.02]">
+              <Link href={`/admin/reklamlar/${r.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-yuzey-2/50">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-[15px] font-medium">{r.ad}</p>
-                    <span className={`a-rozet ${r.aktif ? "bg-[#34c759]/15 text-[#248a3d]" : "bg-black/5 text-[#6e6e73]"}`}>{r.aktif ? "Aktif" : "Kapalı"}</span>
+                    <span className={`a-rozet ${r.aktif ? "bg-[#34c759]/15 text-[#248a3d]" : "bg-yuzey-2 text-soluk"}`}>{r.aktif ? "Aktif" : "Kapalı"}</span>
                   </div>
-                  <p className="text-[13px] text-[#6e6e73]">
+                  <p className="text-[13px] text-soluk">
                     {r.atlaSn === null ? "Geçilemez" : `${r.atlaSn} sn sonra geçilebilir`} · ağırlık {r.agirlik}
                   </p>
                 </div>
-                <div className="text-right text-[13px] tabular-nums text-[#6e6e73]">
-                  <p><span className="font-medium text-[#1d1d1f]">{r.gosterim.toLocaleString("tr-TR")}</span> gösterim</p>
-                  <p><span className="font-medium text-[#1d1d1f]">{r.tiklama.toLocaleString("tr-TR")}</span> tıklama{r.gosterim ? ` (%${((r.tiklama / r.gosterim) * 100).toFixed(1)})` : ""}</p>
+                <div className="text-right text-[13px] tabular-nums text-soluk">
+                  <p><span className="font-medium text-metin">{r.gosterim.toLocaleString("tr-TR")}</span> gösterim</p>
+                  <p><span className="font-medium text-metin">{r.tiklama.toLocaleString("tr-TR")}</span> tıklama{r.gosterim ? ` (%${((r.tiklama / r.gosterim) * 100).toFixed(1)})` : ""}</p>
                 </div>
               </Link>
             </li>
           ))}
-          {!liste.length && <li className="px-5 py-10 text-center text-[14px] text-[#6e6e73]">Henüz reklam yok.</li>}
+          {!liste.length && <li className="px-5 py-10 text-center text-[14px] text-soluk">Henüz reklam yok.</li>}
         </ul>
       </div>
     </>

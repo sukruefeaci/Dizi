@@ -6,5 +6,6 @@ export const metadata = { title: "Filmler" };
 
 export default async function Filmler() {
   const y = (await vitrinYapimlari()).filter((x) => x.tur === "film");
-  return <Izgara baslik="Filmler" yapimlar={y} bos="Filmler çok yakında burada." />;
+  return <Izgara ust="Koleksiyon" baslik="Filmler" alt="Tek oturuşta biten animasyon filmleri." yapimlar={y}
+    bos={{ emoji: "🍿", baslik: "Filmler hazırlanıyor", yazi: "Patlamış mısırı hazırla, ilk film yolda.", dugme: { yazi: "Dizilere göz at", href: "/diziler" } }} />;
 }

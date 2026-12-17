@@ -16,12 +16,12 @@ export function AdminMenu() {
         const aktif = o.href === "/admin" ? yol === "/admin" : yol.startsWith(o.href);
         return (
           <Link key={o.href} href={o.href}
-            className={`block whitespace-nowrap rounded-lg px-3 py-2 text-[14px] transition ${aktif ? "bg-[#0071e3] text-white" : "text-[#1d1d1f]/80 hover:bg-black/5"}`}>
+            className={`block whitespace-nowrap rounded-lg px-3 py-2 text-[14px] transition ${aktif ? "bg-vurgu text-white" : "text-metin/80 hover:bg-yuzey-2"}`}>
             {o.ad}
           </Link>
         );
       })}
-      <Link href="/" target="_blank" className="md:hidden block whitespace-nowrap rounded-lg px-3 py-2 text-[14px] text-[#1d1d1f]/80">Site ↗</Link>
+      <Link href="/" target="_blank" className="md:hidden block whitespace-nowrap rounded-lg px-3 py-2 text-[14px] text-metin/80">Site ↗</Link>
     </nav>
   );
 }

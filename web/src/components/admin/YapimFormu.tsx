@@ -59,14 +59,14 @@ export function YapimFormu({ y }: { y?: Yapim }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-8 border-t border-black/5 pt-5">
+      <div className="flex flex-wrap gap-8 border-t border-cizgi pt-5">
         <GorselAlani ad="afis" etiket="Afiş (dikey)" mevcut={y?.afisUrl} oran="dikey" aciklama="Önerilen 1080×1920" />
         <div className="min-w-[240px] flex-1">
           <GorselAlani ad="kapak" etiket="Vitrin görseli (yatay)" mevcut={y?.kapakUrl} oran="yatay" aciklama="Geniş ekranlarda büyük vitrin. Önerilen 1920×1080" />
         </div>
       </div>
 
-      <div className="grid gap-5 border-t border-black/5 pt-5 sm:grid-cols-3">
+      <div className="grid gap-5 border-t border-cizgi pt-5 sm:grid-cols-3">
         <label>
           <span className="a-etiket">Durum</span>
           <select name="durum" defaultValue={y?.durum ?? "taslak"} className="a-girdi">
@@ -81,20 +81,20 @@ export function YapimFormu({ y }: { y?: Yapim }) {
         </label>
         <label>
           <span className="a-etiket">Adres</span>
-          <div className="flex items-center rounded-xl border border-black/10 bg-white pl-3 text-[14px] text-[#6e6e73] focus-within:border-[#0071e3]">
+          <div className="flex items-center rounded-xl border border-cizgi bg-yuzey-2 pl-3 text-[14px] text-soluk focus-within:border-[#0071e3]">
             /dizi/
-            <input name="slug" value={slug} onChange={(e) => { setSlug(e.target.value); setSlugElle(true); }} className="h-11 min-w-0 flex-1 bg-transparent pr-3 text-[#1d1d1f] outline-none" />
+            <input name="slug" value={slug} onChange={(e) => { setSlug(e.target.value); setSlugElle(true); }} className="h-11 min-w-0 flex-1 bg-transparent pr-3 text-metin outline-none" />
           </div>
         </label>
         <label className="flex items-center gap-3 sm:col-span-3">
           <input type="checkbox" name="oneCikan" defaultChecked={y?.oneCikan} className="size-5 accent-[#0071e3]" />
-          <span className="text-[15px]">Ana sayfada öne çıkar <span className="text-[#6e6e73]">(büyük vitrin)</span></span>
+          <span className="text-[15px]">Ana sayfada öne çıkar <span className="text-soluk">(büyük vitrin)</span></span>
         </label>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-black/5 pt-5">
+      <div className="flex items-center gap-3 border-t border-cizgi pt-5">
         <button disabled={bekliyor} className="a-birincil">{bekliyor ? "Kaydediliyor…" : y ? "Değişiklikleri kaydet" : "Oluştur"}</button>
-        {durum?.hata && <p className="text-[14px] text-[#d70015]">{durum.hata}</p>}
+        {durum?.hata && <p className="text-[14px] text-kirmizi">{durum.hata}</p>}
         {durum?.tamam && <p className="text-[14px] text-[#248a3d]">{durum.tamam}</p>}
       </div>
     </form>

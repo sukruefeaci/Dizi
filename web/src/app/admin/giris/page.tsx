@@ -10,9 +10,9 @@ export default function Giris() {
       <form action={gonder} className="a-kart w-full max-w-sm text-center">
         <img src="/ikon-512.png" alt="" className="mx-auto size-16 rounded-[18px]" />
         <h1 className="mt-4 text-[24px] font-semibold tracking-[-0.02em]">{SITE.ad} Yönetim</h1>
-        <p className="mt-1 text-[14px] text-[#6e6e73]">Devam etmek için şifrenizi girin.</p>
+        <p className="mt-1 text-[14px] text-soluk">Devam etmek için şifrenizi girin.</p>
         <input name="sifre" type="password" autoFocus required placeholder="Şifre" className="a-girdi mt-6 text-center" autoComplete="current-password" />
-        {durum?.hata && <p className="mt-3 text-[14px] text-[#d70015]">{durum.hata}</p>}
+        {durum?.hata && <p className="mt-3 text-[14px] text-kirmizi">{durum.hata}</p>}
         <button disabled={bekliyor} className="a-birincil mt-4 w-full h-11">{bekliyor ? "Giriş yapılıyor…" : "Giriş yap"}</button>
       </form>
     </div>

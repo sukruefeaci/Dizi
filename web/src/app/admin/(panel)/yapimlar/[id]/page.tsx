@@ -17,7 +17,7 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
   const film = y.tur === "film";
   return (
     <>
-      <Link href="/admin/yapimlar" className="text-[14px] text-[#0066cc]">‹ Diziler ve filmler</Link>
+      <Link href="/admin/yapimlar" className="text-[14px] text-[#0a84ff]">‹ Diziler ve filmler</Link>
       <div className="mt-2 mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[32px] font-semibold tracking-[-0.025em]">{y.ad}</h1>
         {y.durum !== "taslak" && <Link href={`/dizi/${y.slug}`} target="_blank" className="a-ikincil">Sitede gör ↗</Link>}
@@ -27,7 +27,7 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-[19px] font-semibold">{film ? "Film videosu" : "Bölümler"}</h2>
-            <p className="text-[13px] text-[#6e6e73]">
+            <p className="text-[13px] text-soluk">
               {film ? "Filmin videosunu tek bir bölüm olarak ekleyin." : `${bolumler.length} bölüm`}
             </p>
           </div>
@@ -35,12 +35,12 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
             <Link href={`/admin/yapimlar/${y.id}/bolum/yeni`} className="a-birincil">{film ? "Video ekle" : "Bölüm ekle"}</Link>
           )}
         </div>
-        <ul className="mt-4 divide-y divide-black/5">
+        <ul className="mt-4 divide-y divide-cizgi">
           {bolumler.map((b) => {
             const kapak = b.kapakUrl ?? otomatikKapak(b.kaynakTur, b.kaynak);
             return (
               <li key={b.id} className="flex items-center gap-4 py-3">
-                <div className={`shrink-0 overflow-hidden rounded-lg bg-black/5 ${y.yon === "dikey" ? "h-16 aspect-[9/16]" : "h-12 aspect-video"}`}>
+                <div className={`shrink-0 overflow-hidden rounded-lg bg-yuzey-2 ${y.yon === "dikey" ? "h-16 aspect-[9/16]" : "h-12 aspect-video"}`}>
                   {kapak && <img src={kapak} alt="" className="size-full object-cover" />}
                 </div>
                 <Link href={`/admin/yapimlar/${y.id}/bolum/${b.id}`} className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
                     <p className="truncate text-[15px] font-medium">{b.sezon > 1 ? `S${b.sezon} · ` : ""}{b.no}. {b.ad}</p>
                     <DurumRozeti durum={b.durum} />
                   </div>
-                  <p className="text-[13px] text-[#6e6e73]">
+                  <p className="text-[13px] text-soluk">
                     {kaynakAdi[b.kaynakTur]}{b.sureSn ? ` · ${sureYaz(b.sureSn)}` : ""} · {b.izlenme.toLocaleString("tr-TR")} izlenme
                     {b.durum === "zamanli" && b.yayinTarihi ? ` · ${new Date(b.yayinTarihi).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}` : ""}
                   </p>
@@ -63,7 +63,7 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
               </li>
             );
           })}
-          {!bolumler.length && <li className="py-8 text-center text-[14px] text-[#6e6e73]">Henüz {film ? "video" : "bölüm"} yok.</li>}
+          {!bolumler.length && <li className="py-8 text-center text-[14px] text-soluk">Henüz {film ? "video" : "bölüm"} yok.</li>}
         </ul>
       </div>
 
@@ -72,7 +72,7 @@ export default async function YapimDuzenle({ params }: { params: Promise<{ id: s
       <div className="a-kart mt-6 flex items-center justify-between gap-4">
         <div>
           <p className="text-[15px] font-medium">Bu yapımı sil</p>
-          <p className="text-[13px] text-[#6e6e73]">Tüm bölümleriyle birlikte kalıcı olarak silinir.</p>
+          <p className="text-[13px] text-soluk">Tüm bölümleriyle birlikte kalıcı olarak silinir.</p>
         </div>
         <SilDugmesi islem={yapimSil} alanlar={{ id: y.id }} soru={`“${y.ad}” ve tüm bölümleri silinsin mi?`} />
       </div>

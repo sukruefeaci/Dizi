@@ -11,7 +11,7 @@ export default async function ReklamDuzenle({ params }: { params: Promise<{ id: 
   if (!r) notFound();
   return (
     <>
-      <Link href="/admin/reklamlar" className="text-[14px] text-[#0066cc]">‹ Reklamlar</Link>
+      <Link href="/admin/reklamlar" className="text-[14px] text-[#0a84ff]">‹ Reklamlar</Link>
       <div className="mt-2 mb-6 flex items-center justify-between gap-3">
         <h1 className="text-[32px] font-semibold tracking-[-0.025em]">{r.ad}</h1>
         <SilDugmesi islem={reklamSil} alanlar={{ id: r.id }} soru="Bu reklam silinsin mi?" />

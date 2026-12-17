@@ -13,7 +13,7 @@ export default async function BolumDuzenle({ params }: { params: Promise<{ id: s
   const film = v.yapim.tur === "film";
   return (
     <>
-      <Link href={`/admin/yapimlar/${v.yapim.id}`} className="text-[14px] text-[#0066cc]">‹ {v.yapim.ad}</Link>
+      <Link href={`/admin/yapimlar/${v.yapim.id}`} className="text-[14px] text-[#0a84ff]">‹ {v.yapim.ad}</Link>
       <div className="mt-2 mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[32px] font-semibold tracking-[-0.025em]">{film ? b.ad : `${b.no}. Bölüm`}</h1>
         <div className="flex items-center gap-2">
@@ -23,7 +23,7 @@ export default async function BolumDuzenle({ params }: { params: Promise<{ id: s
           <SilDugmesi islem={bolumSil} alanlar={{ id: b.id, yapimId: v.yapim.id }} soru={`“${b.ad}” silinsin mi?`} />
         </div>
       </div>
-      <p className="-mt-4 mb-6 text-[14px] text-[#6e6e73]">{b.izlenme.toLocaleString("tr-TR")} izlenme</p>
+      <p className="-mt-4 mb-6 text-[14px] text-soluk">{b.izlenme.toLocaleString("tr-TR")} izlenme</p>
       <BolumFormu yapimId={v.yapim.id} yon={v.yapim.yon} film={film} b={b} siradakiNo={b.no} bunnyHazir={bunnyHazirMi()} />
     </>
   );

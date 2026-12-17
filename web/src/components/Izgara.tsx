@@ -1,18 +1,43 @@
+"use client";
+import { AnimatePresence, motion } from "motion/react";
 import type { KartYapim } from "@/lib/veri";
 import { AfisKarti } from "./Kartlar";
+import { BosDurum } from "./BosDurum";
 
-export function Izgara({ baslik, alt, yapimlar, bos }: { baslik: string; alt?: string; yapimlar: KartYapim[]; bos?: string }) {
+export function SayfaBasligi({ baslik, alt, ust }: { baslik: string; alt?: string; ust?: string }) {
   return (
-    <div className="px-[var(--kenar)] pt-24 pb-10 anim-belir">
-      <h1 className="baslik-buyuk text-[34px] sm:text-[48px]">{baslik}</h1>
-      {alt && <p className="mt-2 text-[16px] text-soluk">{alt}</p>}
+    <div className="relative">
+      <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-vurgu/15 blur-[100px]" />
+      <div className="pointer-events-none absolute left-40 -top-10 size-60 rounded-full bg-mor/15 blur-[100px]" />
+      {ust && <p className="anim-belir relative text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu">{ust}</p>}
+      <h1 className="baslik-dev anim-belir relative mt-2 text-[44px] [animation-delay:50ms] sm:text-[64px]">{baslik}</h1>
+      {alt && <p className="anim-belir relative mt-3 text-[16px] text-soluk [animation-delay:100ms] sm:text-[18px]">{alt}</p>}
+    </div>
+  );
+}
+
+export function Izgara({ baslik, alt, ust, yapimlar, bos }: {
+  baslik: string; alt?: string; ust?: string; yapimlar: KartYapim[];
+  bos?: { emoji: string; baslik: string; yazi?: string; dugme?: { yazi: string; href: string } } | null;
+}) {
+  return (
+    <div className="mx-auto max-w-[1500px] px-[var(--kenar)] pt-28 pb-10 sm:pt-32">
+      <SayfaBasligi baslik={baslik} alt={alt} ust={ust} />
       {yapimlar.length ? (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {yapimlar.map((y) => <AfisKarti key={y.id} y={y} genis />)}
-        </div>
-      ) : (
-        <p className="mt-16 text-center text-soluk">{bos ?? "Burada henüz bir şey yok."}</p>
-      )}
+        <motion.div layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <AnimatePresence mode="popLayout">
+            {yapimlar.map((y, i) => (
+              <motion.div key={y.id} layout
+                initial={{ opacity: 0, y: 30, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: Math.min(i, 12) * 0.05, type: "spring", stiffness: 160, damping: 20 } }}
+                exit={{ opacity: 0, scale: 0.8, filter: "blur(6px)", transition: { duration: 0.25 } }}>
+                <AfisKarti y={y} genis />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      ) : bos ? (
+        <BosDurum {...bos} />
+      ) : null}
     </div>
   );
 }

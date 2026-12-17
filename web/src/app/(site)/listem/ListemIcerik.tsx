@@ -13,7 +13,8 @@ export function ListemIcerik({ yapimlar }: { yapimlar: KartYapim[] }) {
   }, []);
   const secili = (liste ?? []).map((s) => yapimlar.find((y) => y.slug === s)).filter(Boolean) as KartYapim[];
   return (
-    <Izgara baslik="Listem" alt="Sonra izlemek için kaydettiklerin" yapimlar={liste ? secili : []}
-      bos={liste ? "Listen boş. Bir dizinin sayfasında “Listem” düğmesine dokun." : " "} />
+    <Izgara ust="Senin köşen" baslik="Listem" alt={secili.length ? `${secili.length} yapım seni bekliyor` : "Sonra izlemek için kaydettiklerin"}
+      yapimlar={secili}
+      bos={liste ? { emoji: "💛", baslik: "Listen şimdilik boş", yazi: "Beğendiğin dizilerde + düğmesine dokun, hepsi burada toplansın.", dugme: { yazi: "Keşfetmeye başla", href: "/" } } : null} />
   );
 }

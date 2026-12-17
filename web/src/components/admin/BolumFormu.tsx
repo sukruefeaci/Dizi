@@ -47,7 +47,7 @@ export function BolumFormu({ yapimId, yon, film, b, siradakiNo, bunnyHazir }: {
         <label className={film ? "sm:col-span-4" : "sm:col-span-2"}>
           <span className="a-etiket">Süre (saniye)</span>
           <input name="sureSn" type="number" min={0} value={sure} onChange={(e) => setSure(Number(e.target.value))} className="a-girdi" />
-          <span className="mt-1 block text-[12px] text-[#6e6e73]">Yüklenen videolarda otomatik dolar.</span>
+          <span className="mt-1 block text-[12px] text-soluk">Yüklenen videolarda otomatik dolar.</span>
         </label>
         <label className="sm:col-span-4">
           <span className="a-etiket">Özet</span>
@@ -77,7 +77,7 @@ export function BolumFormu({ yapimId, yon, film, b, siradakiNo, bunnyHazir }: {
 
       <div className="flex items-center gap-3">
         <button disabled={bekliyor} className="a-birincil h-11 px-6">{bekliyor ? "Kaydediliyor…" : "Kaydet"}</button>
-        {durum?.hata && <p className="text-[14px] text-[#d70015]">{durum.hata}</p>}
+        {durum?.hata && <p className="text-[14px] text-kirmizi">{durum.hata}</p>}
       </div>
     </form>
   );

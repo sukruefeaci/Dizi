@@ -2,11 +2,16 @@ import Link from "next/link";
 
 export default function Bulunamadi() {
   return (
-    <div className="grid min-h-dvh place-items-center px-6 text-center">
-      <div>
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-vurgu-acik">404</p>
-        <h1 className="baslik-buyuk mt-2 text-[40px]">Bu sayfa bulunamadı</h1>
-        <Link href="/" className="dugme-beyaz mt-6">Ana sayfaya dön</Link>
+    <div className="relative grid min-h-dvh place-items-center overflow-hidden px-6 text-center">
+      <div className="anim-damla pointer-events-none absolute left-[15%] top-[20%] size-80 rounded-full bg-vurgu/20 blur-[110px]" />
+      <div className="anim-damla pointer-events-none absolute bottom-[15%] right-[15%] size-80 rounded-full bg-mor/20 blur-[110px] [animation-delay:-8s]" />
+      <div className="relative anim-belir">
+        <p className="font-baslik text-[120px] font-extrabold leading-none tracking-[-0.06em] sm:text-[180px]">
+          4<span className="inline-block anim-yuzen text-vurgu">0</span>4
+        </p>
+        <h1 className="baslik-orta mt-2 text-[28px] sm:text-[36px]">Bu bölüm senaryoda yok</h1>
+        <p className="mt-3 text-soluk">Aradığın sayfa taşınmış ya da hiç çekilmemiş olabilir.</p>
+        <Link href="/" className="dugme-ana mt-8">Ana sayfaya dön</Link>
       </div>
     </div>
   );
