@@ -9,6 +9,7 @@ import { BosDurum } from "@/components/BosDurum";
 import { SayfaReklami } from "@/components/reklam/SayfaReklami";
 import { YilbasiKarti, type Maraton } from "@/components/yilbasi/YilbasiKarti";
 import { ParmakKosesi } from "@/components/topluluk/ParmakKosesi";
+import { SiteTanitimi } from "@/components/seo/SiteTanitimi";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
 import { SITE } from "@/lib/site";
 import { tamUrl } from "@/lib/seo";
@@ -111,6 +112,7 @@ export default async function AnaSayfa() {
           const l = yayinda.filter((y) => y.turler.includes(t));
           return l.length > 1 ? <Satir key={t} baslik={t}>{l.map((y) => <AfisKarti key={y.id} y={y} />)}</Satir> : null;
         })}
+        <SiteTanitimi turler={turler} diziler={yayinda.map((y) => ({ ad: y.ad, slug: y.slug }))} />
       </div>
     </>
   );

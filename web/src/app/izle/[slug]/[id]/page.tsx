@@ -54,9 +54,18 @@ export default async function IzleSayfasi({ params }: Props) {
     publisher: { "@type": "Organization", name: SITE.ad, logo: { "@type": "ImageObject", url: tamUrl("/ikon-512.png") } },
     ...(!film ? { partOfSeries: { "@type": "TVSeries", name: v.yapim.ad, url: tamUrl(`/dizi/${v.yapim.slug}`) } } : {}),
   };
+  const kirinti = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.ad, item: SITE.url },
+      { "@type": "ListItem", position: 2, name: v.yapim.ad, item: tamUrl(`/dizi/${v.yapim.slug}`) },
+      ...(!film ? [{ "@type": "ListItem", position: 3, name: `${b.no}. Bölüm: ${b.ad}`, item: tamUrl(`/izle/${v.yapim.slug}/${b.id}`) }] : []),
+    ],
+  };
   return (
     <>
-    <YapisalVeri veri={yapisal} />
+    <YapisalVeri veri={[yapisal, kirinti]} />
     <h1 className="sr-only">{film ? v.yapim.ad : `${v.yapim.ad} ${b.no}. Bölüm: ${b.ad}`}</h1>
     <Oynatici
       yapim={{ slug: v.yapim.slug, ad: v.yapim.ad, yon: v.yapim.yon, afisUrl: v.yapim.afisUrl }}

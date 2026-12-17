@@ -73,7 +73,7 @@ export function BolumKarti({ b, ilerleme, ustYazi, genis }: { b: KartBolum; iler
       <EgikKart className="rounded-[22px]" derece={8}>
         <div className={`relative overflow-hidden rounded-[22px] bg-yuzey-2 golge ${dikey ? "aspect-[9/16]" : "aspect-video"}`}>
           {b.kapakUrl && (
-            <img src={gorsel(b.kapakUrl, 640)} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />
+            <img src={gorsel(b.kapakUrl, 640)} alt={`${b.yapimAd ?? ""} ${b.no}. Bölüm: ${b.ad}`.trim()} loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/0" />
           <div className="absolute inset-0 grid place-items-center"><OynatRozeti /></div>

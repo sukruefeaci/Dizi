@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: baslik,
     description: turTanitim(t.ad),
     alternates: { canonical: `/tur/${slug}` },
-    openGraph: { url: `/tur/${slug}`, title: `${baslik} · ${SITE.ad}`, description: turTanitim(t.ad) },
+    openGraph: { url: `/tur/${slug}`, title: `${baslik} · ${SITE.ad}`, description: turTanitim(t.ad), images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }] },
   };
 }
 

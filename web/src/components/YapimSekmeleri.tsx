@@ -49,6 +49,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={sekme + sezon} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }} className="pt-8">
+          {sekme === "bolumler" && <h2 className="sr-only">{y.ad} bölümleri</h2>}
           {sekme === "bolumler" && (
             bolumler.length ? (
               <motion.div initial="g" animate="v" variants={{ v: { transition: { staggerChildren: 0.05 } } }}
@@ -60,7 +61,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
                     <Link href={`/izle/${y.slug}/${b.id}`} className="group block">
                       <EgikKart className="rounded-[22px]" derece={8}>
                         <div className={`relative overflow-hidden rounded-[22px] bg-yuzey-2 golge ${dikey ? "aspect-[9/16]" : "aspect-video"}`}>
-                          {b.kapakUrl && <img src={gorsel(b.kapakUrl, 384)} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />}
+                          {b.kapakUrl && <img src={gorsel(b.kapakUrl, 384)} alt={`${y.ad} ${b.no}. Bölüm: ${b.ad}`} loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                           <div className="absolute inset-0 grid place-items-center"><OynatRozeti buyuk /></div>
                           <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/10" />
@@ -69,7 +70,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
                           <BolumIlerlemesi bolumId={b.id} />
                         </div>
                       </EgikKart>
-                      <p className="mt-3 px-1 text-[16px] font-semibold leading-snug tracking-[-0.01em] transition-colors group-hover:text-vurgu">{b.ad}</p>
+                      <h3 className="mt-3 px-1 text-[16px] font-semibold leading-snug tracking-[-0.01em] transition-colors group-hover:text-vurgu"><span className="sr-only">{b.no}. Bölüm: </span>{b.ad}</h3>
                       <p className="mt-1 line-clamp-2 px-1 text-[13.5px] leading-relaxed text-soluk">{b.ozet}</p>
                     </Link>
                   </motion.div>

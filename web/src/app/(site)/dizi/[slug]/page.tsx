@@ -10,6 +10,7 @@ import { YapimSekmeleri } from "@/components/YapimSekmeleri";
 import { EgikKart } from "@/components/EgikKart";
 import { Ikon } from "@/components/Ikon";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
+import { SSS, type Soru } from "@/components/seo/SSS";
 import { SayfaReklami } from "@/components/reklam/SayfaReklami";
 import { SITE } from "@/lib/site";
 import { isoSure, kisalt, tamUrl } from "@/lib/seo";
@@ -55,6 +56,18 @@ export default async function YapimSayfasi({ params }: Props) {
     .sort((a, b) => b.puan - a.puan)
     .map((a) => a.x)
     .slice(0, 10);
+
+  const film = y.tur === "film";
+  const dkYazi = toplamSn ? `${Math.max(1, Math.round(toplamSn / 60))} dakika` : "";
+  const sorular: Soru[] = [
+    [`${y.ad} nereden izlenir?`, `${y.ad}, ${SITE.ad}'de (parmakdizi.com) ücretsiz izlenebilir. Üyelik gerekmez; telefonda, tablette ve bilgisayarda tarayıcıdan açılır.`],
+    ...(!film && bolumler.length ? [[`${y.ad} kaç bölüm?`, `${y.ad} şu an ${bolumler.length} bölümden oluşuyor${dkYazi ? ` ve toplam süresi yaklaşık ${dkYazi}` : ""}. Yeni bölümler yayınlandıkça bu sayfaya eklenir.`] as Soru] : []),
+    ...(film && dkYazi ? [[`${y.ad} kaç dakika?`, `${y.ad} yaklaşık ${dkYazi} süren bir animasyon filmidir.`] as Soru] : []),
+    [`${y.ad} konusu nedir?`, y.ozet || y.slogan || `${y.ad}, ${SITE.ad} yapımı bir animasyon ${film ? "filmidir" : "dizisidir"}.`],
+    ...(y.turler.length ? [[`${y.ad} hangi türde?`, `${y.ad} ${y.turler.join(", ").toLocaleLowerCase("tr-TR")} türünde bir ${y.yon === "dikey" ? "dikey (9:16, telefon için çekilmiş) " : ""}animasyon ${film ? "filmidir" : "dizisidir"}. Yaş sınırı: ${y.yasSiniri}.`] as Soru] : []),
+    [`${y.ad} ücretsiz mi?`, `Evet. ${y.ad} dahil ${SITE.ad}'deki tüm içerikler ücretsizdir; giderler reklamlarla karşılanır.`],
+    ...(!film ? [[`${y.ad} yeni bölüm ne zaman?`, `Yeni bölüm yayınlanınca haberdar olmak için dizi sayfasındaki zil düğmesine dokunup bildirimleri açabilirsin.`] as Soru] : []),
+  ];
 
   const url = tamUrl(`/dizi/${y.slug}`);
   const ilk = bolumler[0];
@@ -155,6 +168,7 @@ export default async function YapimSayfasi({ params }: Props) {
         bolumler={bolumler}
         benzer={benzer}
       />
+      <SSS baslik={`${y.ad} hakkında sık sorulanlar`} sorular={sorular} className="mt-14" />
       <SayfaReklami birim="kutu" className="mt-12 px-[var(--kenar)]" />
     </>
   );
