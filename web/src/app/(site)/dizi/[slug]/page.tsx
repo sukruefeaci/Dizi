@@ -11,6 +11,7 @@ import { Ikon } from "@/components/Ikon";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
 import { SITE } from "@/lib/site";
 import { isoSure, kisalt, tamUrl } from "@/lib/seo";
+import { gorsel } from "@/lib/gorsel";
 
 export const dynamic = "force-dynamic";
 
@@ -104,8 +105,8 @@ export default async function YapimSayfasi({ params }: Props) {
       <section data-tema="koyu"
         className="grenli relative mx-2 mt-2 overflow-hidden rounded-[30px] bg-[#0b0910] sm:mx-3 sm:mt-3 sm:rounded-[40px]">
         {/* Arka plan */}
-        <img src={y.afisUrl ?? y.kapakUrl ?? ""} alt="" className="absolute inset-x-0 top-0 h-[80svh] w-full object-cover object-top md:hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
-        <img src={y.kapakUrl ?? y.afisUrl ?? ""} alt="" className="absolute -inset-10 hidden size-[calc(100%+80px)] max-w-none object-cover opacity-40 blur-[60px] saturate-150 md:block" />
+        <img src={gorsel(y.afisUrl ?? y.kapakUrl, 828)} alt="" fetchPriority="high" className="absolute inset-x-0 top-0 h-[80svh] w-full object-cover object-top md:hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
+        <img src={gorsel(y.kapakUrl ?? y.afisUrl, 256)} alt="" className="absolute -inset-10 hidden size-[calc(100%+80px)] max-w-none object-cover opacity-40 blur-[60px] saturate-150 md:block" />
         <div className="pointer-events-none absolute inset-0 hidden md:block">
           <div className="anim-damla absolute -right-[5%] -top-[20%] size-[50%] rounded-full bg-vurgu/25 blur-[120px]" />
           <div className="anim-damla absolute -bottom-[30%] left-[20%] size-[50%] rounded-full bg-mor/30 blur-[120px] [animation-delay:-7s]" />
@@ -116,7 +117,7 @@ export default async function YapimSayfasi({ params }: Props) {
           <div className="hidden md:block anim-belir">
             <EgikKart className="rounded-[28px]" derece={14}>
               <div className="relative w-[260px] overflow-hidden rounded-[28px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 lg:w-[300px]">
-                <img src={y.afisUrl ?? y.kapakUrl ?? ""} alt={y.ad} className="aspect-[9/16] w-full object-cover" />
+                <img src={gorsel(y.afisUrl ?? y.kapakUrl, 640)} alt={y.ad} className="aspect-[9/16] w-full object-cover" />
               </div>
             </EgikKart>
           </div>

@@ -7,6 +7,7 @@ import { AfisKarti, OynatRozeti } from "./Kartlar";
 import { EgikKart } from "./EgikKart";
 import { BolumIlerlemesi } from "./BolumIlerlemesi";
 import { BosDurum } from "./BosDurum";
+import { gorsel } from "@/lib/gorsel";
 
 type Bolum = { id: number; sezon: number; no: number; ad: string; ozet: string; sureSn: number; kapakUrl: string | null };
 type Yapim = { slug: string; ad: string; yon: string; tur: string; durum: string; turler: string[]; yil: number | null; yasSiniri: string; ozet: string };
@@ -58,7 +59,7 @@ export function YapimSekmeleri({ yapim: y, bolumler, benzer }: { yapim: Yapim; b
                     <Link href={`/izle/${y.slug}/${b.id}`} className="group block">
                       <EgikKart className="rounded-[22px]" derece={8}>
                         <div className={`relative overflow-hidden rounded-[22px] bg-yuzey-2 golge ${dikey ? "aspect-[9/16]" : "aspect-video"}`}>
-                          {b.kapakUrl && <img src={b.kapakUrl} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />}
+                          {b.kapakUrl && <img src={gorsel(b.kapakUrl, 384)} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                           <div className="absolute inset-0 grid place-items-center"><OynatRozeti buyuk /></div>
                           <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/10" />

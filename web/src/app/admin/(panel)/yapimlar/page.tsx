@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminYapimlar } from "@/lib/adminVeri";
 import { DurumRozeti } from "@/components/admin/Rozet";
+import { gorsel } from "@/lib/gorsel";
 
 export default async function Yapimlar() {
   const liste = await adminYapimlar();
@@ -16,7 +17,7 @@ export default async function Yapimlar() {
             <li key={y.id}>
               <Link href={`/admin/yapimlar/${y.id}`} className="flex items-center gap-4 px-5 py-3.5 transition hover:bg-yuzey-2/50">
                 <div className="h-20 aspect-[9/16] shrink-0 overflow-hidden rounded-lg bg-yuzey-2">
-                  {y.afisUrl && <img src={y.afisUrl} alt="" className="size-full object-cover" />}
+                  {y.afisUrl && <img src={gorsel(y.afisUrl, 96)} alt="" className="size-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

@@ -7,6 +7,7 @@ import { ListeDugmesi } from "./ListeDugmesi";
 import { Ikon } from "./Ikon";
 import { bildir } from "./ui/Bildirim";
 import { metaYazi } from "@/lib/meta";
+import { gorsel } from "@/lib/gorsel";
 
 export type SahneOgesi = { y: KartYapim; izleHref: string | null; kapaklar: string[] };
 
@@ -79,8 +80,8 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
         <motion.div key={y.slug} className="absolute inset-0"
           initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
           transition={{ opacity: { duration: 0.9 }, scale: { duration: 1.6, ease: [0.22, 1, 0.36, 1] } }}>
-          <img src={y.afisUrl ?? y.kapakUrl ?? ""} alt="" className="absolute inset-0 size-full object-cover object-top md:hidden" />
-          <motion.img src={y.kapakUrl ?? y.afisUrl ?? ""} alt="" style={{ x: arkaX, y: arkaY }}
+          <img src={gorsel(y.afisUrl ?? y.kapakUrl, 828)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover object-top md:hidden" />
+          <motion.img src={gorsel(y.kapakUrl ?? y.afisUrl, 256)} alt="" style={{ x: arkaX, y: arkaY }}
             className="absolute -inset-10 hidden size-[calc(100%+80px)] max-w-none object-cover opacity-45 blur-[50px] saturate-150 md:block" />
         </motion.div>
       </AnimatePresence>
@@ -131,7 +132,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
               initial={{ opacity: 0, y: 80, rotate: 6 }} animate={{ opacity: 1, y: 0, rotate: 0 }} exit={{ opacity: 0, y: -40, rotate: -4, transition: { duration: 0.3 } }}
               transition={{ type: "spring", stiffness: 90, damping: 18 }}>
               {o.kapaklar.slice(0, 2).map((k, j) => (
-                <motion.img key={k} src={k} alt=""
+                <motion.img key={k} src={gorsel(k, 384)} alt=""
                   initial={{ opacity: 0, x: 0, rotate: 0 }}
                   animate={{ opacity: 0.95, x: j === 0 ? -150 : 150, rotate: j === 0 ? -12 : 12, y: 30 }}
                   transition={{ type: "spring", stiffness: 80, damping: 16, delay: 0.35 + j * 0.08 }}
@@ -139,7 +140,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
               ))}
               <div className="anim-yuzen relative h-[min(64vh,560px)] aspect-[9/19.5] rounded-[48px] bg-[#111] p-[10px] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.85)] ring-1 ring-white/20">
                 <div className="relative size-full overflow-hidden rounded-[38px] bg-black">
-                  <img src={y.afisUrl ?? y.kapakUrl ?? ""} alt="" className="size-full object-cover anim-yakinlas" />
+                  <img src={gorsel(y.afisUrl ?? y.kapakUrl, 640)} alt="" className="size-full object-cover anim-yakinlas" />
                   <div className="absolute left-1/2 top-2.5 h-[26px] w-[34%] -translate-x-1/2 rounded-full bg-black" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{yakinda ? "Yakında" : "1. Bölüm"}</p>

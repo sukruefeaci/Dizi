@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Ikon } from "../Ikon";
 import { temaUygula, useTema } from "./TemaDugmesi";
+import { gorsel } from "@/lib/gorsel";
 
 type Oge = { slug: string; ad: string; afisUrl: string | null; turler: string[]; tur: string; durum: string; bolumSayisi: number; yil: number | null };
 type Satir = { anahtar: string; baslik: string; alt: string; gorsel?: string | null; ikon?: string; git: () => void };
@@ -95,7 +96,7 @@ export function KomutPaleti({ kapat }: { kapat: () => void }) {
                 className="relative flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left">
                 {sec === i && <motion.span layoutId="palet-sec" className="absolute inset-0 rounded-2xl bg-yuzey-2" transition={{ type: "spring", stiffness: 600, damping: 40 }} />}
                 <span className="relative grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-yuzey-3 text-[18px] text-soluk">
-                  {s.gorsel ? <img src={s.gorsel} alt="" className="size-full object-cover" /> : <Ikon ad={s.ikon ?? "ileri"} dolu={s.ikon === "simsek" ? true : undefined} />}
+                  {s.gorsel ? <img src={gorsel(s.gorsel, 96)} alt="" className="size-full object-cover" /> : <Ikon ad={s.ikon ?? "ileri"} dolu={s.ikon === "simsek" ? true : undefined} />}
                 </span>
                 <span className="relative min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-semibold">{s.baslik}</span>

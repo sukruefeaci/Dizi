@@ -8,6 +8,7 @@ import { ListeDugmesi } from "../ListeDugmesi";
 import { videoBagla } from "./videoBagla";
 import { ReklamKatmani } from "./ReklamKatmani";
 import { bildir } from "../ui/Bildirim";
+import { gorsel } from "@/lib/gorsel";
 
 type Props = {
   yapim: { slug: string; ad: string; yon: "dikey" | "yatay"; afisUrl: string | null };
@@ -420,7 +421,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
         <div className="w-full max-w-[320px] text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-soluk">Sıradaki bölüm</p>
           {sonraki.kapakUrl && (
-            <img src={sonraki.kapakUrl} alt="" className={`mx-auto mt-4 rounded-2xl object-cover golge ${dikey ? "h-56 aspect-[9/16]" : "w-full aspect-video"}`} />
+            <img src={gorsel(sonraki.kapakUrl, 384)} alt="" className={`mx-auto mt-4 rounded-2xl object-cover golge ${dikey ? "h-56 aspect-[9/16]" : "w-full aspect-video"}`} />
           )}
           <p className="mt-4 text-[20px] font-bold">{sonraki.no}. Bölüm · {sonraki.ad}</p>
           <div className="mt-5 flex justify-center gap-3">
@@ -517,7 +518,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
               <button onClick={() => bolumeGit(i)}
                 className={`flex w-full items-center gap-3 rounded-2xl p-2 text-left transition ${i === idx ? "bg-white/15" : "hover:bg-white/10"}`}>
                 <div className={`relative shrink-0 overflow-hidden rounded-xl bg-yuzey-2 ${dikey ? "h-20 aspect-[9/16]" : "h-16 aspect-video"}`}>
-                  {x.kapakUrl && <img src={x.kapakUrl} alt="" className="size-full object-cover" loading="lazy" />}
+                  {x.kapakUrl && <img src={gorsel(x.kapakUrl, 256)} alt="" className="size-full object-cover" loading="lazy" />}
                   {i === idx && <div className="absolute inset-0 grid place-items-center bg-black/40"><Ikon ad="oynat" className="text-[16px]" /></div>}
                 </div>
                 <div className="min-w-0">
@@ -547,7 +548,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
         onTouchStart={dokunmaBasla} onTouchEnd={dokunmaBit} onWheel={tekerlek}>
         {/* Masaüstünde arka plan: bulanık kapak */}
         {b.kapakUrl && (
-          <img src={b.kapakUrl} alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-3xl" />
+          <img src={gorsel(b.kapakUrl, 828)} alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-3xl" />
         )}
         <div className="absolute inset-0 bg-black/40" />
 

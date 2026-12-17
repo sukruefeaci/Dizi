@@ -4,6 +4,7 @@ import { cikisYap } from "../islemler";
 import { SITE } from "@/lib/site";
 import { AdminMenu } from "@/components/admin/AdminMenu";
 import { TemaDugmesi } from "@/components/ui/TemaDugmesi";
+import { gorsel } from "@/lib/gorsel";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export default async function PanelDuzeni({ children }: { children: React.ReactN
     <div className="md:flex">
       <aside className="md:sticky md:top-0 md:h-dvh md:w-60 shrink-0 border-b md:border-b-0 md:border-r border-cizgi cam">
         <div className="flex items-center gap-2.5 px-5 py-4 md:py-6">
-          <img src="/ikon-512.png" alt="" className="size-8 rounded-[9px]" />
+          <img src={gorsel("/ikon-512.png", 96)} alt="" className="size-8 rounded-[9px]" />
           <div className="leading-tight">
             <p className="text-[15px] font-semibold">{SITE.ad}</p>
             <p className="text-[12px] text-soluk">Yönetim</p>

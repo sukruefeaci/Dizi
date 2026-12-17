@@ -1,9 +1,20 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { and, asc, desc, eq, inArray, lte, or, sql } from "drizzle-orm";
 import { db, sema } from "@/db";
 import { kaynakCoz, otomatikKapak, type OynatmaKaynagi } from "./kaynak";
 
 const { yapimlar, bolumler, reklamlar, ayarlar } = sema;
+
+/**
+ * Ziyaretçi sayfaları veritabanına her istekte gitmesin diye veriler önbelleğe alınır.
+ * Admin panelinde bir şey kaydedilince "katalog" etiketi silinir (bkz. admin/islemler.ts),
+ * zamanlı bölümler en geç ÖNBELLEK_SN saniye içinde görünür.
+ */
+export const KATALOG_ETIKETI = "katalog";
+const ONBELLEK_SN = 300;
+const onbellek = <A extends unknown[], R>(f: (...a: A) => Promise<R>, ad: string) =>
+  unstable_cache(f, [ad], { tags: [KATALOG_ETIKETI], revalidate: ONBELLEK_SN });
 
 /** Yayında sayılan bölüm: yayında ya da zamanı gelmiş zamanlı yayın. */
 export const yayindaBolum = or(
@@ -30,7 +41,9 @@ export type KartYapim = {
   sonBolum: string | null;
 };
 
-export async function vitrinYapimlari(): Promise<KartYapim[]> {
+export const vitrinYapimlari = onbellek(vitrinYapimlariDb, "vitrin");
+
+async function vitrinYapimlariDb(): Promise<KartYapim[]> {
   const satirlar = await db
     .select({
       y: yapimlar,
@@ -74,7 +87,9 @@ export type SunulanBolum = {
   tarih: string;
 };
 
-export async function yapimGetir(slug: string) {
+export const yapimGetir = onbellek(yapimGetirDb, "yapim");
+
+async function yapimGetirDb(slug: string) {
   const [y] = await db.select().from(yapimlar).where(eq(yapimlar.slug, slug)).limit(1);
   if (!y || y.durum === "taslak") return null;
   const b = await db
@@ -92,7 +107,9 @@ export async function yapimGetir(slug: string) {
     kapakUrl: x.kapakUrl ?? otomatikKapak(x.kaynakTur, x.kaynak),
     tarih: new Date(x.yayinTarihi ?? x.olusturma).toISOString(),
   }));
-  return { yapim: y, bolumler: liste, ham: b };
+  // Önbellek JSON sakladığı için tarih alanları dışarıda bırakılır
+  const { olusturma: _o, ...yapim } = y;
+  return { yapim, bolumler: liste, ham: b.map((x) => ({ kaynakTur: x.kaynakTur, kaynak: x.kaynak })) };
 }
 
 export type OynatmaBolumu = SunulanBolum & { kaynak: OynatmaKaynagi };
@@ -120,7 +137,9 @@ export async function ayarKaydet(anahtar: string, deger: unknown) {
 
 export type OynatmaReklami = { id: number; kaynak: OynatmaKaynagi; hedefUrl: string | null; atlaSn: number | null; agirlik: number };
 
-export async function aktifReklamlar(): Promise<{ ayar: ReklamAyari; liste: OynatmaReklami[] }> {
+export const aktifReklamlar = onbellek(aktifReklamlarDb, "reklam");
+
+async function aktifReklamlarDb(): Promise<{ ayar: ReklamAyari; liste: OynatmaReklami[] }> {
   const ayar = await ayarGetir<ReklamAyari>("reklam", { aktif: false, siklik: 3 });
   if (!ayar.aktif) return { ayar, liste: [] };
   const r = await db.select().from(reklamlar).where(eq(reklamlar.aktif, true));
@@ -140,7 +159,9 @@ export function sureYaz(sn: number) {
 }
 
 /** Yayındaki tüm bölümler, kart biçiminde (ana sayfa satırları ve "devam et" için). */
-export async function tumBolumKartlari() {
+export const tumBolumKartlari = onbellek(tumBolumKartlariDb, "bolumler");
+
+async function tumBolumKartlariDb() {
   const r = await db
     .select({ b: bolumler, slug: yapimlar.slug, yAd: yapimlar.ad, yon: yapimlar.yon })
     .from(bolumler)

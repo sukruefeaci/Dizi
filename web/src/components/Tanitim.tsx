@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Ikon } from "./Ikon";
 import { bildir } from "./ui/Bildirim";
+import { gorsel } from "@/lib/gorsel";
 
 const OZELLIKLER = [
   { ikon: "telefon", baslik: "Telefon için çekildi", yazi: "Dikey kadraj, tam ekran. Telefonu çevirmene gerek yok." },
@@ -72,7 +73,7 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
                 <div className="relative size-full overflow-hidden rounded-[36px] bg-black">
                   <div className="absolute inset-x-0 top-0 h-[300%] [animation:ekran-kaydir_6s_var(--ease-apple)_infinite]">
                     {[...ekran, ...ekran].slice(0, 3).map((k, i) => (
-                      <img key={i} src={k} alt="" className="h-1/3 w-full object-cover" />
+                      <img key={i} src={gorsel(k, 384)} alt="" className="h-1/3 w-full object-cover" />
                     ))}
                   </div>
                   <div className="absolute left-1/2 top-2 h-[22px] w-[34%] -translate-x-1/2 rounded-full bg-black" />

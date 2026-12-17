@@ -1,12 +1,12 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, eq, ne } from "drizzle-orm";
 import { db, sema } from "@/db";
 import { adminGerekli, oturumAc, oturumKapat, sifreDogruMu } from "@/lib/oturum";
 import { gorselKaydet } from "@/lib/depo";
 import { bunnyHazirMi, bunnyVideoDurumu, bunnyVideoOlustur, bunnyYuklemeImzasi } from "@/lib/bunny";
-import { ayarKaydet } from "@/lib/veri";
+import { ayarKaydet, KATALOG_ETIKETI } from "@/lib/veri";
 import type { KaynakTur } from "@/db/sema";
 import { slugYap } from "@/lib/slug";
 
@@ -26,6 +26,7 @@ async function gorselAl(f: FormData, alan: string, klasor: string): Promise<stri
 }
 
 function yenile() {
+  updateTag(KATALOG_ETIKETI);
   revalidatePath("/", "layout");
 }
 

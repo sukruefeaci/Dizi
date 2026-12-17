@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { KartYapim } from "@/lib/veri";
 import { EgikKart } from "./EgikKart";
 import { BolumIlerlemesi } from "./BolumIlerlemesi";
+import { gorsel } from "@/lib/gorsel";
 
 const OYNAT = "M7 4.5v15a1 1 0 0 0 1.52.85l12.2-7.5a1 1 0 0 0 0-1.7L8.52 3.65A1 1 0 0 0 7 4.5Z";
 
@@ -21,7 +22,7 @@ export function AfisKarti({ y, genis, sira }: { y: KartYapim; genis?: boolean; s
       <EgikKart className="rounded-[22px]">
         <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-yuzey-2 golge">
           {y.afisUrl ? (
-            <img src={y.afisUrl} alt={y.ad} loading="lazy"
+            <img src={gorsel(y.afisUrl, 384)} alt={y.ad} loading="lazy"
               className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />
           ) : (
             <div className="grid size-full place-items-center bg-gradient-to-br from-vurgu/30 to-mor/30 p-4 text-center font-baslik text-xl font-bold">{y.ad}</div>
@@ -72,7 +73,7 @@ export function BolumKarti({ b, ilerleme, ustYazi, genis }: { b: KartBolum; iler
       <EgikKart className="rounded-[22px]" derece={8}>
         <div className={`relative overflow-hidden rounded-[22px] bg-yuzey-2 golge ${dikey ? "aspect-[9/16]" : "aspect-video"}`}>
           {b.kapakUrl && (
-            <img src={b.kapakUrl} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />
+            <img src={gorsel(b.kapakUrl, 640)} alt="" loading="lazy" className="size-full object-cover transition duration-700 ease-[var(--ease-apple)] group-hover:scale-[1.06]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/0" />
           <div className="absolute inset-0 grid place-items-center"><OynatRozeti /></div>

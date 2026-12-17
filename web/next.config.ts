@@ -5,6 +5,19 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   serverExternalPackages: ["@electric-sql/pglite"],
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  // Görseller /_next/image üzerinden küçültülür ve AVIF/WebP'ye çevrilir (bkz. lib/gorsel.ts)
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 828, 1080, 1200, 1920],
+    imageSizes: [96, 256, 384],
+    qualities: [60, 75],
+    minimumCacheTTL: 2678400,
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+      { protocol: "https", hostname: "*.b-cdn.net" },
+      { protocol: "https", hostname: "i.ytimg.com" },
+    ],
+  },
 };
 
 export default nextConfig;
