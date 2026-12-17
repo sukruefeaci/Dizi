@@ -70,6 +70,8 @@ export type SunulanBolum = {
   ozet: string;
   sureSn: number;
   kapakUrl: string | null;
+  /** Yayın tarihi (ISO) */
+  tarih: string;
 };
 
 export async function yapimGetir(slug: string) {
@@ -88,6 +90,7 @@ export async function yapimGetir(slug: string) {
     ozet: x.ozet,
     sureSn: x.sureSn,
     kapakUrl: x.kapakUrl ?? otomatikKapak(x.kaynakTur, x.kaynak),
+    tarih: new Date(x.yayinTarihi ?? x.olusturma).toISOString(),
   }));
   return { yapim: y, bolumler: liste, ham: b };
 }

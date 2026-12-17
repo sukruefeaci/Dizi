@@ -8,6 +8,9 @@ import { PaylasDugmesi } from "@/components/PaylasDugmesi";
 import { YapimSekmeleri } from "@/components/YapimSekmeleri";
 import { EgikKart } from "@/components/EgikKart";
 import { Ikon } from "@/components/Ikon";
+import { YapisalVeri } from "@/components/seo/YapisalVeri";
+import { SITE } from "@/lib/site";
+import { isoSure, kisalt, tamUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +19,22 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await yapimGetir((await params).slug);
   if (!s) return {};
+  const y = s.yapim;
+  const tur = y.tur === "film" ? "animasyon filmi" : "animasyon dizisi";
+  const aciklama = kisalt(y.ozet || y.slogan || `${y.ad}: ${y.yon === "dikey" ? "dikey " : ""}${tur}. ${SITE.ad}'de ücretsiz izle.`);
+  const gorsel = y.kapakUrl ?? y.afisUrl;
   return {
-    title: s.yapim.ad,
-    description: s.yapim.ozet,
-    openGraph: { title: s.yapim.ad, description: s.yapim.slogan || s.yapim.ozet, images: [s.yapim.kapakUrl ?? s.yapim.afisUrl ?? ""] },
+    title: `${y.ad} izle · ${y.yon === "dikey" ? `Dikey ${tur}` : `${tur[0].toUpperCase()}${tur.slice(1)}`}`,
+    description: aciklama,
+    alternates: { canonical: `/dizi/${y.slug}` },
+    openGraph: {
+      type: y.tur === "film" ? "video.movie" : "video.tv_show",
+      url: `/dizi/${y.slug}`,
+      title: y.ad,
+      description: y.slogan || aciklama,
+      images: gorsel ? [{ url: gorsel, alt: y.ad }] : undefined,
+    },
+    twitter: { card: "summary_large_image", title: y.ad, description: y.slogan || aciklama, images: gorsel ? [gorsel] : undefined },
   };
 }
 
@@ -38,8 +53,54 @@ export default async function YapimSayfasi({ params }: Props) {
     .map((a) => a.x)
     .slice(0, 10);
 
+  const url = tamUrl(`/dizi/${y.slug}`);
+  const ilk = bolumler[0];
+  const yapisal = [
+    {
+      "@context": "https://schema.org",
+      "@type": y.tur === "film" ? "Movie" : "TVSeries",
+      name: y.ad,
+      url,
+      description: y.ozet || y.slogan,
+      image: [tamUrl(y.afisUrl), tamUrl(y.kapakUrl)].filter(Boolean),
+      genre: ["Animasyon", ...y.turler],
+      inLanguage: "tr-TR",
+      contentRating: y.yasSiniri,
+      isFamilyFriendly: ["genel", "7+"].includes(y.yasSiniri.toLowerCase()),
+      ...(y.yil ? { datePublished: String(y.yil), startDate: String(y.yil) } : {}),
+      ...(y.tur === "film"
+        ? { duration: isoSure(toplamSn) }
+        : {
+            numberOfEpisodes: bolumler.length,
+            numberOfSeasons: new Set(bolumler.map((b) => b.sezon)).size || undefined,
+            episode: bolumler.map((b) => ({
+              "@type": "TVEpisode",
+              name: b.ad,
+              episodeNumber: b.no,
+              url: tamUrl(`/izle/${y.slug}/${b.id}`),
+              ...(b.kapakUrl ? { image: tamUrl(b.kapakUrl) } : {}),
+              ...(b.sureSn ? { timeRequired: isoSure(b.sureSn) } : {}),
+            })),
+          }),
+      publisher: { "@type": "Organization", name: SITE.ad, url: SITE.url },
+      ...(ilk && !yakinda
+        ? { potentialAction: { "@type": "WatchAction", target: tamUrl(`/izle/${y.slug}/${ilk.id}`) } }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE.ad, item: SITE.url },
+        { "@type": "ListItem", position: 2, name: y.tur === "film" ? "Filmler" : "Diziler", item: tamUrl(y.tur === "film" ? "/filmler" : "/diziler") },
+        { "@type": "ListItem", position: 3, name: y.ad, item: url },
+      ],
+    },
+  ];
+
   return (
     <>
+      <YapisalVeri veri={yapisal} />
       <section data-tema="koyu"
         className="grenli relative mx-2 mt-2 overflow-hidden rounded-[30px] bg-[#0b0910] sm:mx-3 sm:mt-3 sm:rounded-[40px]">
         {/* Arka plan */}

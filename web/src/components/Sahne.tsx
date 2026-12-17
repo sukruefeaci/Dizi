@@ -99,9 +99,9 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
               <span className={`size-2 rounded-full ${yakinda ? "bg-mor-acik" : "bg-vurgu anim-nabiz"}`} />
               {yakinda ? "Çok yakında" : y.oneCikan ? "Öne çıkan" : "Şimdi izle"}
             </motion.p>
-            <motion.h1 variants={parca} className={`baslik-dev mt-3 text-[52px] sm:text-[76px] lg:text-[100px] text-balance ${y.afisUrl ? "sr-only md:not-sr-only md:block" : ""}`}>
+            <motion.h2 variants={parca} className={`baslik-dev mt-3 text-[52px] sm:text-[76px] lg:text-[100px] text-balance ${y.afisUrl ? "sr-only md:not-sr-only md:block" : ""}`}>
               {y.ad}
-            </motion.h1>
+            </motion.h2>
             <motion.div variants={parca} className="mt-5 flex flex-wrap items-center gap-2">
               <span className="cip !bg-white/15 font-bold">{y.yasSiniri}</span>
               {metaYazi(y).map((m, k) => <span key={k} className="cip">{m}</span>)}

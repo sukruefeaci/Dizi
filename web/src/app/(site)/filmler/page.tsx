@@ -2,7 +2,7 @@ import { vitrinYapimlari } from "@/lib/veri";
 import { Izgara } from "@/components/Izgara";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Filmler" };
+export const metadata = { title: "Filmler", description: "Tek oturuşta biten animasyon filmleri. Ücretsiz izle, telefonda rahatça keyfini çıkar.", alternates: { canonical: "/filmler" } };
 
 export default async function Filmler() {
   const y = (await vitrinYapimlari()).filter((x) => x.tur === "film");

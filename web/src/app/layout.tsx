@@ -5,11 +5,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.ad} · Animasyon dizileri`, template: `%s · ${SITE.ad}` },
+  title: { default: `${SITE.ad} · Dikey animasyon dizileri izle`, template: `%s · ${SITE.ad}` },
   description: SITE.aciklama,
+  keywords: SITE.anahtarKelimeler,
   applicationName: SITE.ad,
+  category: "entertainment",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 } },
   appleWebApp: { capable: true, title: SITE.ad, statusBarStyle: "black-translucent" },
-  openGraph: { siteName: SITE.ad, locale: "tr_TR", type: "website" },
+  formatDetection: { telephone: false },
+  openGraph: { siteName: SITE.ad, locale: "tr_TR", type: "website", title: `${SITE.ad} · ${SITE.slogan}`, description: SITE.aciklama },
+  twitter: { card: "summary_large_image", title: `${SITE.ad} · ${SITE.slogan}`, description: SITE.aciklama },
+  // Google Search Console doğrulaması: Vercel'de GOOGLE_DOGRULAMA değişkenine kodu yazın
+  verification: process.env.GOOGLE_DOGRULAMA ? { google: process.env.GOOGLE_DOGRULAMA } : undefined,
 };
 
 export const viewport: Viewport = {

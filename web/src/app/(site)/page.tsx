@@ -6,8 +6,13 @@ import { DevamSatiri } from "@/components/DevamSatiri";
 import { Tanitim } from "@/components/Tanitim";
 import { TurCipleri } from "@/components/TurCipleri";
 import { BosDurum } from "@/components/BosDurum";
+import { YapisalVeri } from "@/components/seo/YapisalVeri";
+import { SITE } from "@/lib/site";
+import { tamUrl } from "@/lib/seo";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function AnaSayfa() {
   const [yapimlar, bolumler] = await Promise.all([vitrinYapimlari(), tumBolumKartlari()]);
@@ -32,8 +37,40 @@ export default async function AnaSayfa() {
   const tanitimKapaklari = bolumler.filter((b) => b.yon === "dikey" && b.kapakUrl).map((b) => b.kapakUrl!) ;
   const yedekKapak = yapimlar.map((y) => y.afisUrl).filter(Boolean) as string[];
 
+  const yapisal = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE.ad,
+      alternateName: "parmakdizi.com",
+      url: SITE.url,
+      inLanguage: "tr-TR",
+      description: SITE.aciklama,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/ara?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: SITE.ad,
+      url: SITE.url,
+      logo: tamUrl("/ikon-512.png"),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Parmak Dizi'deki diziler",
+      itemListElement: yayinda.map((y, i) => ({ "@type": "ListItem", position: i + 1, url: tamUrl(`/dizi/${y.slug}`), name: y.ad })),
+    },
+  ];
+
   return (
     <>
+      <YapisalVeri veri={yapisal} />
+      <h1 className="sr-only">{SITE.ad}: Türkçe dikey animasyon dizileri izle</h1>
       <Sahne ogeler={sahne} />
       <div className="relative z-10 pt-10 sm:pt-14">
         <div className="mb-10 sm:mb-12"><TurCipleri turler={turler} /></div>
