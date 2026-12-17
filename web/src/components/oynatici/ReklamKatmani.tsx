@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { OynatmaReklami } from "@/lib/veri";
 import { videoBagla } from "./videoBagla";
 import { bildir as uyar } from "@/components/ui/Bildirim";
+import { Ikon } from "@/components/Ikon";
 
 function bildir(id: number, olay: "gosterim" | "tiklama") {
   fetch("/api/reklam", { method: "POST", body: JSON.stringify({ id, olay }), keepalive: true }).catch(() => {});
@@ -31,6 +32,8 @@ export function ReklamKatmani({ reklam, onBitti, dikey }: { reklam: OynatmaRekla
   const ref = useRef<HTMLVideoElement>(null);
   const [t, setT] = useState(0);
   const [d, setD] = useState(0);
+  const [sessiz, setSessiz] = useState(false);
+  const [dokun, setDokun] = useState(false);
   const bitir = useRef(onBitti);
   bitir.current = onBitti;
 
@@ -41,19 +44,43 @@ export function ReklamKatmani({ reklam, onBitti, dikey }: { reklam: OynatmaRekla
       return;
     }
     let temizle: (() => void) | undefined;
+    let iptal = false;
+    // Telefonlar (özellikle iPhone, düşük güç modu, uygulama içi tarayıcılar) kendiliğinden sesli oynatmayı engelleyebilir:
+    // önce sesli dene, olmazsa sessiz başlat ve "Sesi aç" göster; o da olmazsa "Dokun, oynat" göster. Video sessizce atlanmaz.
     videoBagla(v, reklam.kaynak.url, reklam.kaynak.hls).then((f) => {
       temizle = f;
+      if (iptal) return;
       v.play().catch(() => {
+        if (iptal) return;
         v.muted = true;
-        v.play().catch(() => bitir.current());
+        setSessiz(true);
+        v.play().catch(() => { if (!iptal) setDokun(true); });
       });
     });
     bildir(reklam.id, "gosterim");
-    return () => temizle?.();
+    return () => { iptal = true; temizle?.(); };
   }, [reklam]);
 
   const paylasim = paylasimMi(reklam.hedefUrl);
-  const kalan = reklam.atlaSn === null ? null : Math.max(0, Math.ceil(reklam.atlaSn - t));
+  // Kullanıcı dokunuşuyla oynat (tarayıcılar buna izin verir); sesi de açmayı dener.
+  const elleOynat = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.play().then(() => { setSessiz(false); setDokun(false); }).catch(() => {
+      v.muted = true;
+      v.play().then(() => { setSessiz(true); setDokun(false); }).catch(() => {});
+    });
+  };
+  const sesiAc = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    setSessiz(false);
+    if (v.paused) v.play().catch(() => {});
+  };
+  // Video hiç başlayamadıysa geçmek için beklenmez.
+  const kalan = reklam.atlaSn === null ? null : dokun ? 0 : Math.max(0, Math.ceil(reklam.atlaSn - t));
   return (
     <div className="absolute inset-0 z-30 bg-black">
       <video ref={ref} className="size-full object-contain" playsInline
@@ -61,6 +88,16 @@ export function ReklamKatmani({ reklam, onBitti, dikey }: { reklam: OynatmaRekla
         onLoadedMetadata={(e) => setD(e.currentTarget.duration)}
         onEnded={() => bitir.current()}
         onError={() => bitir.current()} />
+      {dokun && (
+        <button onClick={elleOynat} className="absolute inset-0 grid place-items-center bg-black/40" aria-label="Videoyu oynat">
+          <span className="dugme-ana h-14 px-7 text-[17px]">▶ Dokun, oynat</span>
+        </button>
+      )}
+      {sessiz && !dokun && (
+        <button onClick={sesiAc} className={`dugme-beyaz absolute right-4 ${dikey ? "top-20" : "top-6"} h-10 gap-2 text-[14px]`}>
+          <Ikon ad="sessiz" /> Sesi aç
+        </button>
+      )}
       <div className={`absolute left-4 ${dikey ? "top-20" : "top-6"} rounded-full bg-black/60 px-3 py-1.5 text-[12px] font-semibold`}>
         {paylasim ? "Parmak Dizi" : "Reklam"} · {Math.max(0, Math.ceil(d - t))} sn
       </div>
