@@ -21,7 +21,7 @@ export function ReklamFormu({ r, bunnyHazir }: { r?: Reklam; bunnyHazir: boolean
           <input name="ad" required className="a-girdi" value={ad} onChange={(e) => setAd(e.target.value)} placeholder="Ör. Kafe sponsorluğu: Aralık" />
         </label>
         <label className="sm:col-span-2">
-          <span className="a-etiket">Tıklanınca gidilecek adres (isteğe bağlı)</span>
+          <span className="a-etiket">Tıklanınca gidilecek adres (isteğe bağlı) · Sitenin paylaşım videosu için: https://www.parmakdizi.com/#paylas</span>
           <input name="hedefUrl" type="url" defaultValue={r?.hedefUrl ?? ""} className="a-girdi" placeholder="https://…" />
         </label>
         <label>
