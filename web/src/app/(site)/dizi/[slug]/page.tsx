@@ -9,6 +9,7 @@ import { YapimSekmeleri } from "@/components/YapimSekmeleri";
 import { EgikKart } from "@/components/EgikKart";
 import { Ikon } from "@/components/Ikon";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
+import { SayfaReklami } from "@/components/reklam/SayfaReklami";
 import { SITE } from "@/lib/site";
 import { isoSure, kisalt, tamUrl } from "@/lib/seo";
 import { gorsel } from "@/lib/gorsel";
@@ -147,11 +148,13 @@ export default async function YapimSayfasi({ params }: Props) {
         </div>
       </section>
 
+      <SayfaReklami birim="serit" className="mt-6 px-[var(--kenar)]" />
       <YapimSekmeleri
         yapim={{ slug: y.slug, ad: y.ad, yon: y.yon, tur: y.tur, durum: y.durum, turler: y.turler, yil: y.yil, yasSiniri: y.yasSiniri, ozet: y.ozet }}
         bolumler={bolumler}
         benzer={benzer}
       />
+      <SayfaReklami birim="kutu" className="mt-12 px-[var(--kenar)]" />
     </>
   );
 }

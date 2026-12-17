@@ -6,6 +6,7 @@ import { DevamSatiri } from "@/components/DevamSatiri";
 import { Tanitim } from "@/components/Tanitim";
 import { TurCipleri } from "@/components/TurCipleri";
 import { BosDurum } from "@/components/BosDurum";
+import { SayfaReklami } from "@/components/reklam/SayfaReklami";
 import { YapisalVeri } from "@/components/seo/YapisalVeri";
 import { SITE } from "@/lib/site";
 import { tamUrl } from "@/lib/seo";
@@ -85,6 +86,7 @@ export default async function AnaSayfa() {
             {yeniler.map((b) => <BolumKarti key={b.id} b={b} ustYazi={`${b.yapimAd} · ${b.no}. Bölüm`} />)}
           </Satir>
         )}
+        <SayfaReklami birim="yerel" className="mx-auto mb-12 max-w-[1500px] px-[var(--kenar)]" />
         <Tanitim kapaklar={tanitimKapaklari.length >= 3 ? tanitimKapaklari.slice(0, 3) : [...tanitimKapaklari, ...yedekKapak].slice(0, 3)} />
         {yakinda.length > 0 && (
           <Satir baslik="Çok yakında" alt="Listene ekle, çıkınca ilk sen haberdar ol">

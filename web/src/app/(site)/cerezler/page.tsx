@@ -44,9 +44,9 @@ export default function Cerezler() {
 
       <h2>3. Reklam çerezleri (izninize bağlı)</h2>
       <p>
-        Reklamlar etkinleştiğinde Google AdSense ve iş ortakları, reklamları kişiselleştirmek ve ölçmek için çerez
-        yerleştirebilir (ör. <code>__gads</code>, <code>__gpi</code>, <code>IDE</code>). Bu çerezler yalnızca bildirimde
-        “Kabul et” derseniz kullanılır. “Yalnızca gerekli” seçerseniz reklamlar kişiselleştirilmeden gösterilebilir.
+        Reklam ortaklarımız (Adsterra; ileride Google AdSense) reklamları göstermek, ölçmek ve kişiselleştirmek için
+        kendi çerezlerini kullanabilir. Reklamlar yalnızca bildirimde “Kabul et” derseniz yüklenir; “Yalnızca gerekli”
+        seçerseniz hiç reklam gösterilmez ve bu çerezler oluşmaz.
       </p>
 
       <h2>Tarayıcıdan silme</h2>

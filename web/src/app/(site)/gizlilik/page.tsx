@@ -58,17 +58,19 @@ export default function Gizlilik() {
 
       <h2>3. Reklamlar</h2>
       <p>
-        {SITE.ad} ücretsizdir ve giderlerini reklamlarla karşılar. Sitede <strong>Google AdSense</strong> gibi üçüncü
-        taraf reklam hizmetleri kullanılabilir. Bu hizmetler, size ilgi alanınıza uygun reklamlar gösterebilmek için
+        {SITE.ad} ücretsizdir ve giderlerini reklamlarla karşılar. Sitede <strong>Adsterra</strong> ve ileride{" "}
+        <strong>Google AdSense</strong> gibi üçüncü taraf reklam hizmetleri kullanılır. Reklamlar, sitemizden yalıtılmış
+        ayrı bir çerçevede çalışır; reklam kodu sitemizdeki verilerinize (listeniz, izleme ilerlemeniz) erişemez. Bu hizmetler, size ilgi alanınıza uygun reklamlar gösterebilmek için
         çerez veya benzeri teknolojiler kullanabilir.
       </p>
       <ul>
         <li>Google dahil üçüncü taraf sağlayıcılar, kullanıcıların bu siteye ve diğer sitelere yaptığı önceki ziyaretlere dayalı reklamlar göstermek için çerezleri kullanır.</li>
         <li>Google’ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığınız ziyaretlere göre size reklam sunmasını sağlar.</li>
         <li>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasından kapatabilirsiniz. Diğer sağlayıcıların çerezlerini <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info</a> üzerinden yönetebilirsiniz.</li>
+        <li>Adsterra’nın gizlilik politikası: <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">adsterra.com/privacy-policy</a>.</li>
         <li>Google’ın verileri nasıl kullandığı hakkında: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google iş ortağı siteleri politikası</a>.</li>
       </ul>
-      <p>Reklam çerezleri yalnızca çerez bildiriminde izin verdiğinizde etkinleşir.</p>
+      <p>Reklamlar ve reklam çerezleri yalnızca çerez bildiriminde “Kabul et” dediğinizde yüklenir. “Yalnızca gerekli” seçerseniz reklam gösterilmez.</p>
 
       <h2>4. Verileri neden işliyoruz? (Hukuki sebep)</h2>
       <ul>
@@ -86,7 +88,8 @@ export default function Gizlilik() {
           <tr><td>Vercel</td><td>Sitenin barındırılması ve görsellerin sunulması</td></tr>
           <tr><td>Neon</td><td>Veritabanı (istatistik ve iletişim mesajları)</td></tr>
           <tr><td>Bunny.net</td><td>Video yayını</td></tr>
-          <tr><td>Google (AdSense)</td><td>Reklam gösterimi (izin verirseniz)</td></tr>
+          <tr><td>Adsterra</td><td>Reklam gösterimi (izin verirseniz)</td></tr>
+          <tr><td>Google (AdSense)</td><td>Reklam gösterimi (ileride, izin verirseniz)</td></tr>
         </tbody>
       </table>
       <p>

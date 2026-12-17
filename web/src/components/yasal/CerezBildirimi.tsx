@@ -18,6 +18,18 @@ export function cerezIzni(): Izin | null {
   }
 }
 
+/** Çerez tercihini izler; ilk çizimde (sunucuda) undefined döner. */
+export function useCerezIzni() {
+  const [izin, setIzin] = useState<Izin | null | undefined>(undefined);
+  useEffect(() => {
+    setIzin(cerezIzni());
+    const f = () => setIzin(cerezIzni());
+    window.addEventListener(OLAY, f);
+    return () => window.removeEventListener(OLAY, f);
+  }, []);
+  return izin;
+}
+
 function kaydet(v: Izin | null) {
   try {
     if (v) localStorage.setItem(ANAHTAR, v);
