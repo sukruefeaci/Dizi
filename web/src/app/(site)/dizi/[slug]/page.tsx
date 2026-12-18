@@ -156,7 +156,7 @@ export default async function YapimSayfasi({ params }: Props) {
                 <DevamDugmesi slug={y.slug} bolumler={bolumler.map((b) => ({ id: b.id, no: b.no }))} />
               )}
               <ListeDugmesi slug={y.slug} yuvarlak />
-              <HaberVerDugmesi /><PaylasDugmesi baslik={y.ad} />
+              <HaberVerDugmesi /><PaylasDugmesi baslik={y.ad} slug={y.slug} film={y.tur === "film"} />
             </div>
           </div>
         </div>

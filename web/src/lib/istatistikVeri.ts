@@ -152,13 +152,36 @@ async function bolumler(gun: number) {
 }
 export type BolumIstatistigi = Awaited<ReturnType<typeof bolumler>>[number];
 
+/** Paylaşım: kaç kez paylaşıldı, nereden, hangi uygulamayla; paylaşılan linkten kaç kişi geldi ve izledi. */
+async function paylasimlar(gun: number) {
+  const { z } = aralik(gun);
+  const grup = async (alan: string) =>
+    (await sorgu(sql`select ${sql.raw(alan)} as ad, count(*) as adet, count(distinct ziyaretci) as kisi
+      from paylasimlar where ${z} group by 1 order by 2 desc limit 10`))
+      .map((x) => ({ ad: String(x.ad ?? "—"), adet: n(x.adet), kisi: n(x.kisi) }));
+  const [top] = await sorgu(sql`select count(*) as adet, count(distinct ziyaretci) as kisi from paylasimlar where ${z}`);
+  const [gelen] = await sorgu(sql`
+    select count(distinct g.ziyaretci) as gelen,
+      count(distinct g.ziyaretci) filter (where exists (
+        select 1 from izlemeler i where i.ziyaretci = g.ziyaretci and i.zaman >= g.zaman and i.izlenen_sn >= 10)) as izleyen
+    from ziyaretler g where g.zaman >= now() - make_interval(days => ${gun}) and g.utm_kampanya like 'paylasim-%'`);
+  const yapimSorgu = sorgu(sql`select coalesce(y.ad, p.yapim) as ad, count(*) as adet, count(distinct p.ziyaretci) as kisi
+    from paylasimlar p left join yapimlar y on y.slug = p.yapim
+    where p.zaman >= now() - make_interval(days => ${gun}) group by 1 order by 2 desc limit 10`)
+    .then((r) => r.map((x) => ({ ad: String(x.ad ?? "—"), adet: n(x.adet), kisi: n(x.kisi) })));
+  const [kanal, yer, yapim] = await Promise.all([grup("kanal"), grup("yer"), yapimSorgu]);
+  return { adet: n(top?.adet), kisi: n(top?.kisi), gelen: n(gelen?.gelen), izleyen: n(gelen?.izleyen), kanal, yer, yapim };
+}
+export type PaylasimIstatistigi = Awaited<ReturnType<typeof paylasimlar>>;
+
 export async function istatistikler(gun: number) {
   await adminGerekli();
-  const [simdi, once, cz, saat, canliV, bol, ...listeler] = await Promise.all([
-    ozet(gun, false), ozet(gun, true), cizelge(gun), saatler(gun), canli(), bolumler(gun),
+  const [simdi, once, cz, saat, canliV, bol, pay, ...listeler] = await Promise.all([
+    ozet(gun, false), ozet(gun, true), cizelge(gun), saatler(gun), canli(), bolumler(gun), paylasimlar(gun),
     enCok(gun, "kaynak"), enCok(gun, "yol"), enCok(gun, "kampanya"), enCok(gun, "ulke"), enCok(gun, "sehir"),
     enCok(gun, "cihaz"), enCok(gun, "tarayici"), enCok(gun, "isletim"),
-  ]);
+  ]) as [Ozet, Ozet, Awaited<ReturnType<typeof cizelge>>, Awaited<ReturnType<typeof saatler>>, Awaited<ReturnType<typeof canli>>,
+    BolumIstatistigi[], PaylasimIstatistigi, ...Awaited<ReturnType<typeof enCok>>[]];
   const [kaynak, yol, kampanya, ulke, sehir, cihaz, tarayici, isletim] = listeler;
-  return { simdi, once, cizelge: cz, saatler: saat, canli: canliV, bolumler: bol, kaynak, yol, kampanya, ulke, sehir, cihaz, tarayici, isletim };
+  return { paylasim: pay, simdi, once, cizelge: cz, saatler: saat, canli: canliV, bolumler: bol, kaynak, yol, kampanya, ulke, sehir, cihaz, tarayici, isletim };
 }

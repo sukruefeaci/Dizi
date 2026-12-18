@@ -8,11 +8,16 @@ import { botMu, cihazCoz, kaynakCoz, ziyaretciKimligi } from "@/lib/istatistikTo
  *  - sayfa:  { t:"sayfa", yol, ref?, utmKaynak?, utmKampanya?, oturum }  → { id }
  *  - sure:   { t:"sure", id, sn }                                         sayfada kalma süresi
  *  - izleme: { t:"izleme", id, bolumId, sn, yuzde }                       bölüm izleme oturumu
+ *  - paylas: { t:"paylas", kanal, yer, yapim?, bolumId? }                 paylaşım düğmesi tıklaması
  */
 type Olay =
   | { t: "sayfa"; yol: string; ref?: string; utmKaynak?: string; utmKampanya?: string; oturum: string }
   | { t: "sure"; id: number; sn: number }
-  | { t: "izleme"; id: string; bolumId: number; sn: number; yuzde: number };
+  | { t: "izleme"; id: string; bolumId: number; sn: number; yuzde: number }
+  | { t: "paylas"; kanal: string; yer: string; yapim?: string; bolumId?: number };
+
+const KANALLAR = ["wa", "ps", "kp"];
+const YERLER = ["son", "oyn", "dz"];
 
 const kirp = (s: unknown, n: number) => (typeof s === "string" && s ? s.slice(0, n) : null);
 
@@ -63,6 +68,14 @@ export async function POST(istek: Request) {
           .update(sema.ziyaretler)
           .set({ sureSn: sql`greatest(${sema.ziyaretler.sureSn}, ${sn})` })
           .where(and(eq(sema.ziyaretler.id, o.id), eq(sema.ziyaretler.ziyaretci, ziyaretci)));
+      return new Response(null, { status: 204 });
+    }
+    if (o.t === "paylas") {
+      if (!KANALLAR.includes(o.kanal) || !YERLER.includes(o.yer)) return new Response(null, { status: 400 });
+      const bolumId = Number(o.bolumId);
+      await db.insert(sema.paylasimlar).values({
+        ziyaretci, kanal: o.kanal, yer: o.yer, yapim: kirp(o.yapim, 120), bolumId: Number.isInteger(bolumId) ? bolumId : null,
+      });
       return new Response(null, { status: 204 });
     }
     if (o.t === "izleme") {

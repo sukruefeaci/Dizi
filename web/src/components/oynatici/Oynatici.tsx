@@ -8,8 +8,9 @@ import { Ikon } from "../Ikon";
 import { ListeDugmesi } from "../ListeDugmesi";
 import { videoBagla } from "./videoBagla";
 import { ReklamKatmani } from "./ReklamKatmani";
-import { bildir } from "../ui/Bildirim";
 import { gorsel } from "@/lib/gorsel";
+import { mesajlar, paylas as paylasimYap } from "@/lib/paylasim";
+import { PaylasimKarti } from "../paylasim/PaylasimKarti";
 
 type Props = {
   yapim: { slug: string; ad: string; yon: "dikey" | "yatay"; afisUrl: string | null };
@@ -65,6 +66,8 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   const sonKayit = useRef(0);
   const sayildi = useRef(false);
   const izleme = useRef<ReturnType<typeof izlemeOturumu> | null>(null);
+  // Paylaşılan linkteki ?t= (bu saniyeden aç); yalnızca ilk açılan bölüm için
+  const baslangicT = useRef<{ id: number; t: number } | null | undefined>(undefined);
 
   const b = bolumler[idx];
   const sonraki = bolumler[idx + 1];
@@ -72,7 +75,13 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
 
   // Bölüm değişince: adres çubuğu, reklam kararı, durum sıfırlama
   useEffect(() => {
-    window.history.replaceState(null, "", `/izle/${yapim.slug}/${b.id}`);
+    if (baslangicT.current === undefined) {
+      const t = Number(new URLSearchParams(location.search).get("t"));
+      baslangicT.current = t > 0 && isFinite(t) ? { id: b.id, t } : null;
+    }
+    // İlk açılışta adres aynıysa dokunma: ?p= paylaşım etiketi istatistiğe ulaşsın
+    const adres = `/izle/${yapim.slug}/${b.id}`;
+    if (location.pathname !== adres) window.history.replaceState(null, "", adres);
     document.title = `${b.no}. Bölüm · ${yapim.ad}`;
     setBitti(false);
     setGeriSayim(null);
@@ -140,6 +149,11 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
       temizle = f;
       const kayit = ilerlemeleriOku()[b.id];
       const devam = () => {
+        const bt = baslangicT.current;
+        if (bt && bt.id === b.id) {
+          baslangicT.current = null;
+          if (!v.duration || bt.t < v.duration - 1) { v.currentTime = bt.t; return; }
+        }
         if (kayit && kayit.d && kayit.t / kayit.d < 0.95 && kayit.t > 3) v.currentTime = kayit.t;
       };
       v.addEventListener("loadedmetadata", devam, { once: true });
@@ -202,7 +216,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   useEffect(() => {
     if (!bitti) return;
     kaydet(d, d, true);
-    if (sonraki) setGeriSayim(5);
+    if (sonraki) setGeriSayim(8);
   }, [bitti, sonraki, d, kaydet]);
   useEffect(() => {
     if (geriSayim === null) return;
@@ -287,15 +301,22 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     else kokRef.current?.requestFullscreen?.().catch(() => {});
   };
 
-  const paylas = async () => {
-    const url = window.location.href;
-    const baslik = `${yapim.ad} · ${b.no}. Bölüm`;
-    if (navigator.share) navigator.share({ title: baslik, url }).catch(() => {});
-    else {
-      await navigator.clipboard.writeText(url);
-      bildir("Bağlantı kopyalandı", "paylas");
-    }
+  const film = bolumler.length === 1;
+  // Oynatıcıdaki paylaş düğmesi: bölümün ortasındaysan o sahneden açılan link
+  const paylas = () => {
+    const sahne = t > 8 && d > 0 && t < d - 8;
+    paylasimYap({
+      yol: `/izle/${yapim.slug}/${b.id}`,
+      mesaj: sahne ? mesajlar.sahne(yapim.ad, b.no, zaman(t)) : film ? mesajlar.film(yapim.ad) : mesajlar.bolum(yapim.ad, b.no),
+      yer: "oyn", yapim: yapim.slug, bolumId: b.id, t: sahne ? t - 2 : undefined,
+    }, "ps");
   };
+  // Bölüm sonu kartı: arkadaş baştan başlasın diye ilk bölümün linki
+  const sonPaylasim = () => ({
+    yol: `/izle/${yapim.slug}/${bolumler[0].id}`,
+    mesaj: film ? mesajlar.film(yapim.ad) : sonraki ? mesajlar.bolumSonu(yapim.ad, b.no) : mesajlar.diziBitti(yapim.ad),
+    yer: "son" as const, yapim: yapim.slug, bolumId: b.id,
+  });
 
   // Klavye
   useEffect(() => {
@@ -342,7 +363,8 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   };
 
   const dolu = d ? (t / d) * 100 : 0;
-  const gorunur = kontroller || !oynuyor || cekmece;
+  // Bölüm sonu ekranında alttaki/yandaki kontroller gizlenir, kart tek başına kalsın
+  const gorunur = !bitti && (kontroller || !oynuyor || cekmece);
 
   const medya =
     aktifReklam ? (
@@ -429,12 +451,12 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
   );
 
   const bitisKatmani = bitti && (
-    <div className="absolute inset-0 z-30 grid place-items-center bg-black/70 p-6 anim-belir">
+    <div className="absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-black/85 p-6 anim-belir">
       {sonraki ? (
         <div className="w-full max-w-[320px] text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-soluk">Sıradaki bölüm</p>
           {sonraki.kapakUrl && (
-            <img src={gorsel(sonraki.kapakUrl, 384)} alt="" className={`mx-auto mt-4 rounded-2xl object-cover golge ${dikey ? "h-56 aspect-[9/16]" : "w-full aspect-video"}`} />
+            <img src={gorsel(sonraki.kapakUrl, 384)} alt="" className={`mx-auto mt-4 rounded-2xl object-cover golge ${dikey ? "h-44 aspect-[9/16]" : "w-full aspect-video"}`} />
           )}
           <p className="mt-4 text-[20px] font-bold">{sonraki.no}. Bölüm · {sonraki.ad}</p>
           <div className="mt-5 flex justify-center gap-3">
@@ -444,7 +466,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
                   <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
                     <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="3" />
                     <circle cx="18" cy="18" r="16" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round"
-                      strokeDasharray="100.5" style={{ strokeDashoffset: 100.5 * (geriSayim / 5), transition: "stroke-dashoffset 1s linear" }} />
+                      strokeDasharray="100.5" style={{ strokeDashoffset: 100.5 * (geriSayim / 8), transition: "stroke-dashoffset 1s linear" }} />
                   </svg>
                 )}
                 <Ikon ad="oynat" className="text-[14px] translate-x-[1px]" />
@@ -453,16 +475,18 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
             </button>
             {geriSayim !== null && <button onClick={() => setGeriSayim(null)} className="dugme-cam">İptal</button>}
           </div>
+          <PaylasimKarti baslik="Bu bölümü kime izletmek istersin? 👀" paylasim={sonPaylasim} tiklandi={() => setGeriSayim(null)} />
         </div>
       ) : (
         <div className="text-center">
           <p className="text-[48px]">🎉</p>
-          <p className="baslik-orta mt-2 text-[30px]">Dizinin sonuna geldin</p>
-          <p className="mt-2 text-soluk">Yeni bölümler için listene ekle.</p>
+          <p className="baslik-orta mt-2 text-[30px]">{film ? "Film bitti" : "Dizinin sonuna geldin"}</p>
+          <p className="mt-2 text-soluk">{film ? "Beğendiysen arkadaşlarına da izlet." : "Yeni bölümler için listene ekle."}</p>
           <div className="mt-6 flex justify-center gap-3">
             <button onClick={() => bolumeGit(0)} className="dugme-beyaz">Baştan izle</button>
             <Link href="/" className="dugme-cam">Ana sayfa</Link>
           </div>
+          <PaylasimKarti baslik={film ? "Bu filmi kime izletmek istersin? 🍿" : "Bu diziyi kime izletmek istersin? 🍿"} paylasim={sonPaylasim} />
         </div>
       )}
     </div>
@@ -474,7 +498,7 @@ export function Oynatici({ yapim, bolumler, baslangic, reklam }: Props) {
     </div>
   );
 
-  const sesUyari = sesUyarisi && (
+  const sesUyari = sesUyarisi && !bitti && (
     <button onClick={sesDegistir} className="absolute left-1/2 top-20 z-30 -translate-x-1/2 dugme-beyaz h-10 text-[14px] anim-belir">
       <Ikon ad="sessiz" /> Sesi aç
     </button>

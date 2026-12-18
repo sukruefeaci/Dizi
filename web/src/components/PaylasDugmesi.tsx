@@ -1,19 +1,13 @@
 "use client";
 import { Ikon } from "./Ikon";
-import { bildir } from "./ui/Bildirim";
+import { mesajlar, paylas } from "@/lib/paylasim";
 
-export function PaylasDugmesi({ baslik }: { baslik: string }) {
-  const paylas = async () => {
-    const url = location.href;
-    if (navigator.share) {
-      try { await navigator.share({ title: baslik, url }); } catch {}
-      return;
-    }
-    await navigator.clipboard?.writeText(url);
-    bildir("Bağlantı kopyalandı", "paylas");
-  };
+/** Dizi / film sayfasındaki paylaş düğmesi: hazır mesajla telefonun paylaş menüsü (yoksa kopyala). */
+export function PaylasDugmesi({ baslik, slug, film }: { baslik: string; slug: string; film?: boolean }) {
+  const tikla = () =>
+    paylas({ yol: `/dizi/${slug}`, mesaj: film ? mesajlar.film(baslik) : mesajlar.dizi(baslik), yer: "dz", yapim: slug }, "ps");
   return (
-    <button onClick={paylas} aria-label="Paylaş" title="Paylaş" className="dugme-yuvarlak">
+    <button onClick={tikla} aria-label="Paylaş" title="Paylaş" className="dugme-yuvarlak">
       <Ikon ad="paylas" />
     </button>
   );

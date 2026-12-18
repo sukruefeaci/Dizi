@@ -22,6 +22,21 @@ export function oturumKimligi() {
 
 let ilkSayfa = true;
 
+/** utm etiketleri; izleyicilerin paylaştığı linklerdeki ?p=wa-son gibi etiket de kaynak sayılır. */
+function utmOku(p: URLSearchParams) {
+  const pay = p.get("p");
+  const payGecerli = pay && /^(wa|ps|kp)-(son|oyn|dz)$/.test(pay) ? pay : null;
+  return {
+    utmKaynak: p.get("utm_source") ?? (payGecerli ? (payGecerli.startsWith("wa") ? "whatsapp" : "Arkadaş paylaşımı") : undefined),
+    utmKampanya: p.get("utm_campaign") ?? (payGecerli ? `paylasim-${payGecerli}` : undefined),
+  };
+}
+
+/** Paylaşım düğmesi tıklamasını kaydeder. */
+export function paylasimKaydet(v: { kanal: string; yer: string; yapim?: string; bolumId?: number }) {
+  gonder({ t: "paylas", ...v });
+}
+
 /** Sayfa görüntülemesini kaydeder; dönen işlev sayfadan çıkarken kalma süresini gönderir. */
 export function sayfaGoruntule(yol: string) {
   const baslangic = Date.now();
@@ -31,7 +46,7 @@ export function sayfaGoruntule(yol: string) {
   let id: number | null = null;
   let gonderildi = false;
   const r = gonder(
-    { t: "sayfa", yol, ref, utmKaynak: p.get("utm_source") ?? undefined, utmKampanya: p.get("utm_campaign") ?? undefined, oturum: oturumKimligi() },
+    { t: "sayfa", yol, ref, ...utmOku(p), oturum: oturumKimligi() },
     true,
   );
   r?.then((c) => c?.ok && c.status === 200 && c.json()).then((j) => { if (j && typeof j.id === "number") id = j.id; }).catch(() => {});

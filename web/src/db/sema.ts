@@ -125,6 +125,21 @@ export const bildirimAbonelikleri = pgTable("bildirim_abonelikleri", {
   olusturma: timestamp("olusturma", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Paylaşım düğmesi tıklamaları: hangi kanal (wa, ps, kp), nereden (son, oyn, dz), hangi yapım/bölüm. */
+export const paylasimlar = pgTable(
+  "paylasimlar",
+  {
+    id: serial("id").primaryKey(),
+    zaman: timestamp("zaman", { withTimezone: true }).notNull().defaultNow(),
+    ziyaretci: text("ziyaretci").notNull(),
+    kanal: text("kanal").notNull(),
+    yer: text("yer").notNull(),
+    yapim: text("yapim"),
+    bolumId: integer("bolum_id"),
+  },
+  (t) => [index("paylasimlar_zaman").on(t.zaman)],
+);
+
 /** Sayfa görüntülemeleri (çerezsiz: ziyaretçi kimliği IP+tarayıcıdan günlük değişen bir özettir). */
 export const ziyaretler = pgTable(
   "ziyaretler",

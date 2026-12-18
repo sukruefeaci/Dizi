@@ -22,7 +22,9 @@ export const KURULUM_SQL: string[] = [
   "CREATE INDEX IF NOT EXISTS oylama_secenekleri_oylama ON oylama_secenekleri (oylama_id)",
   "CREATE TABLE IF NOT EXISTS oylama_oylari (\n  oylama_id integer NOT NULL REFERENCES oylamalar(id) ON DELETE CASCADE,\n  kimlik text NOT NULL,\n  secenek_id integer NOT NULL,\n  zaman timestamptz NOT NULL DEFAULT now()\n)",
   "CREATE UNIQUE INDEX IF NOT EXISTS oylama_oylari_tekil ON oylama_oylari (oylama_id, kimlik)",
-  "CREATE TABLE IF NOT EXISTS bildirim_abonelikleri (\n  endpoint text PRIMARY KEY,\n  p256dh text NOT NULL,\n  auth text NOT NULL,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)"
+  "CREATE TABLE IF NOT EXISTS bildirim_abonelikleri (\n  endpoint text PRIMARY KEY,\n  p256dh text NOT NULL,\n  auth text NOT NULL,\n  olusturma timestamptz NOT NULL DEFAULT now()\n)",
+  "CREATE TABLE IF NOT EXISTS paylasimlar (\n  id serial PRIMARY KEY,\n  zaman timestamptz NOT NULL DEFAULT now(),\n  ziyaretci text NOT NULL,\n  kanal text NOT NULL,\n  yer text NOT NULL,\n  yapim text,\n  bolum_id integer\n)",
+  "CREATE INDEX IF NOT EXISTS paylasimlar_zaman ON paylasimlar (zaman)",
 ];
 
 export async function tablolariKur(db: typeof Db) {

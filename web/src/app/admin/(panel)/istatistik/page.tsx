@@ -139,6 +139,49 @@ export default async function Istatistik({ searchParams }: { searchParams: Promi
         <Liste baslik="En çok gezilen sayfalar" satirlar={v.yol} ad={(y) => <a href={y} target="_blank" className="hover:underline">{y}</a>} />
       </div>
 
+      {/* Paylaşım */}
+      <section className="a-kart mt-4">
+        <h2 className="text-[17px] font-semibold">Paylaşım: izleyiciler arkadaşlarına ne kadar izletiyor?</h2>
+        <p className="mt-0.5 text-[13.5px] text-soluk">Bölüm sonu kartı, oynatıcı ve dizi sayfasındaki paylaş düğmeleri. “Gelen”, paylaşılan linke tıklayıp siteye gelen kişidir.</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            ["Paylaşma", sayi(v.paylasim.adet), `${sayi(v.paylasim.kisi)} kişi paylaştı`],
+            ["Paylaşımdan gelen", sayi(v.paylasim.gelen), "linke tıklayıp gelen kişi"],
+            ["Gelip izleyen", sayi(v.paylasim.izleyen), v.paylasim.gelen ? `gelenlerin ${yuzde(v.paylasim.izleyen / v.paylasim.gelen)}’i` : "—"],
+            ["Paylaşım başına gelen", v.paylasim.adet ? sayi(v.paylasim.gelen / v.paylasim.adet, 1) : "—", "1’in üstü: her paylaşım birden fazla kişi getiriyor"],
+          ].map(([ad, deger, alt]) => (
+            <div key={ad} className="rounded-2xl bg-yuzey-2 p-3">
+              <p className="text-[12.5px] text-soluk">{ad}</p>
+              <p className="mt-0.5 text-[24px] font-semibold tabular-nums">{deger}</p>
+              <p className="text-[12px] text-soluk">{alt}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {([
+            ["Hangi uygulamayla?", v.paylasim.kanal, (k: string) => ({ wa: "WhatsApp", ps: "Paylaş menüsü", kp: "Link kopyalama" })[k] ?? k],
+            ["Nereden paylaşıldı?", v.paylasim.yer, (k: string) => ({ son: "Bölüm sonu kartı", oyn: "Oynatıcıdaki düğme", dz: "Dizi sayfası" })[k] ?? k],
+            ["En çok paylaşılan", v.paylasim.yapim, (k: string) => k],
+          ] as const).map(([baslik, satirlar, ad]) => {
+            const maks = Math.max(1, ...satirlar.map((x) => x.adet));
+            return (
+              <div key={baslik}>
+                <h3 className="text-[14px] font-semibold">{baslik}</h3>
+                <ul className="mt-2 space-y-2">
+                  {satirlar.map((x) => (
+                    <li key={x.ad}>
+                      <div className="flex justify-between text-[13.5px]"><span className="truncate">{ad(x.ad)}</span><span className="tabular-nums">{sayi(x.adet)}</span></div>
+                      <div className="mt-1 h-1 overflow-hidden rounded-full bg-yuzey-2"><div className="h-full rounded-full" style={{ width: `${(x.adet / maks) * 100}%`, background: "var(--t-grafik)" }} /></div>
+                    </li>
+                  ))}
+                  {!satirlar.length && <li className="py-2 text-[13px] text-soluk">Henüz paylaşım yok.</li>}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* İzleme */}
       <section className="a-kart mt-4">
         <h2 className="text-[17px] font-semibold">İzleyiciler bölümün neresinde ayrılıyor?</h2>
