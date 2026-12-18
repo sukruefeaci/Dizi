@@ -116,6 +116,7 @@ export function AltSekmeler() {
   const sekmeler = [
     { href: "/", ad: "Keşfet", ikon: "ev" },
     { href: "/diziler", ad: "Diziler", ikon: "izgara" },
+    { href: "/filmler", ad: "Filmler", ikon: "film" },
     { href: "/ara", ad: "Ara", ikon: "ara" },
     { href: "/listem", ad: "Listem", ikon: "kalp" },
   ];
@@ -124,7 +125,7 @@ export function AltSekmeler() {
     <motion.nav
       initial={false} animate={{ y: 0 }}
       className="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+10px)]">
-      <div className="mx-auto grid max-w-md grid-cols-4 rounded-[28px] cam golge ring-1 ring-cizgi p-1.5">
+      <div className="mx-auto grid max-w-md grid-cols-5 rounded-[28px] cam golge ring-1 ring-cizgi p-1.5">
         {sekmeler.map((s) => {
           const aktif = secili === s.href;
           return (

@@ -413,3 +413,6 @@ html[data-tema="acik"] .kar > span { background: rgb(140 160 195); }
 @media (prefers-reduced-motion: reduce) { .isik-ampul, .yilbasi-sapka { animation: none; } }
 .yilbasi-blok { display: none !important; }
 html[data-yilbasi] .yilbasi-blok { display: block !important; }
+
+/* Dekoratif ışıklar sayfayı yana taşırıp telefonda uzaklaştırmasın */
+html, body { overflow-x: clip; }
