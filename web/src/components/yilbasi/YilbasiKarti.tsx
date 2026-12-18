@@ -12,14 +12,14 @@ function Hane({ deger, ad }: { deger: number | null; ad: string }) {
   const y = deger === null ? "--" : String(deger).padStart(2, "0");
   return (
     <div className="flex flex-col items-center">
-      <div className="relative grid h-[64px] w-[62px] place-items-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur sm:h-[84px] sm:w-[80px]">
+      <div className="relative grid h-[64px] w-[62px] place-items-center overflow-hidden rounded-2xl bg-metin/[.06] ring-1 ring-cizgi backdrop-blur sm:h-[84px] sm:w-[80px]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={y} initial={{ y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
             exit={{ y: 28, opacity: 0 }} transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="font-baslik text-[32px] font-bold tabular-nums tracking-[-0.03em] sm:text-[44px]">{y}</motion.span>
         </AnimatePresence>
       </div>
-      <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">{ad}</span>
+      <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-soluk">{ad}</span>
     </div>
   );
 }
@@ -53,7 +53,7 @@ export function YilbasiKarti({ maraton }: { maraton: Maraton | null }) {
 
   return (
     <section className="yilbasi-blok mx-auto mb-12 max-w-[1500px] px-[var(--kenar)]">
-      <div data-tema="koyu" className="grenli relative overflow-hidden rounded-[30px] bg-[#120b16] p-6 text-white sm:rounded-[36px] sm:p-10">
+      <div className="grenli relative overflow-hidden rounded-[30px] bg-vitrin p-6 text-metin ring-1 ring-cizgi sm:rounded-[36px] sm:p-10">
         {/* Arka plan ışıltıları */}
         <div className="pointer-events-none absolute -left-20 -top-28 size-80 rounded-full isik [--i:#e4252b] opacity-[.35]" />
         <div className="pointer-events-none absolute -bottom-32 right-10 size-96 rounded-full isik [--i:#1f9d55] opacity-[.30]" />
@@ -61,14 +61,14 @@ export function YilbasiKarti({ maraton }: { maraton: Maraton | null }) {
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffd23f]">
+            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffd23f] acik:text-[#b07800]">
               <motion.span animate={{ rotate: [0, -15, 15, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 2 }}>🎄</motion.span>
               {ocak ? "Yeni yıl" : "Yılbaşı geri sayımı"}
             </p>
             {ocak ? (
               <>
                 <h2 className="baslik-dev mt-3 text-[40px] sm:text-[58px]">Mutlu yıllar! <span className="inline-block">🎆</span></h2>
-                <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">{yil} senin yılın olsun. Yeni yıla yeni bir diziyle başla.</p>
+                <p className="mt-3 max-w-md text-[16px] leading-relaxed text-soluk">{yil} senin yılın olsun. Yeni yıla yeni bir diziyle başla.</p>
                 <div aria-hidden className="pointer-events-none absolute inset-0">
                   {Array.from({ length: 14 }, (_, i) => (
                     <motion.span key={i} className="absolute text-[22px]" style={{ left: `${(i * 37) % 100}%`, top: "100%" }}
@@ -89,24 +89,24 @@ export function YilbasiKarti({ maraton }: { maraton: Maraton | null }) {
               </>
             )}
             <button onClick={() => karAyarla(!kar)}
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[13.5px] font-semibold ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95">
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-metin/[.06] px-4 py-2 text-[13.5px] font-semibold ring-1 ring-cizgi transition hover:bg-metin/10 active:scale-95">
               <span>❄️</span>{kar ? "Karı durdur" : "Kar yağsın"}
             </button>
           </div>
 
           {maraton && (
             <Link href={`/izle/${maraton.slug}/${maraton.ilkBolumId}`}
-              className="group relative flex items-center gap-5 rounded-[26px] bg-white/[0.07] p-4 ring-1 ring-white/12 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.11] sm:p-5">
+              className="group relative flex items-center gap-5 rounded-[26px] bg-metin/[.04] p-4 ring-1 ring-cizgi transition duration-300 hover:-translate-y-1 hover:bg-metin/[.07] sm:p-5">
               {maraton.afisUrl && (
                 <img src={gorsel(maraton.afisUrl, 256)} alt="" loading="lazy"
-                  className="aspect-[9/16] w-[86px] shrink-0 rounded-2xl object-cover shadow-xl ring-1 ring-white/15 transition duration-500 group-hover:rotate-[-3deg] sm:w-[104px]" />
+                  className="aspect-[9/16] w-[86px] shrink-0 rounded-2xl object-cover shadow-xl ring-1 ring-cizgi transition duration-500 group-hover:rotate-[-3deg] sm:w-[104px]" />
               )}
               <div className="min-w-0">
-                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#3ddc84]">🍿 Yılbaşı maratonu</p>
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#3ddc84] acik:text-[#13824a]">🍿 Yılbaşı maratonu</p>
                 <p className="mt-1.5 font-baslik text-[21px] font-bold leading-tight tracking-[-0.02em] sm:text-[24px]">
                   {maraton.ad}: tamamı {maraton.toplamDk} dakika
                 </p>
-                <p className="mt-1 text-[14px] text-white/65">{maraton.bolumSayisi} bölüm · tek oturuşta biter</p>
+                <p className="mt-1 text-[14px] text-soluk">{maraton.bolumSayisi} bölüm · tek oturuşta biter</p>
                 <span className="dugme-ana mt-4 h-10 px-5 text-[14px]">Maratona başla <span className="transition group-hover:translate-x-1">→</span></span>
               </div>
             </Link>

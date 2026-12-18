@@ -20,7 +20,7 @@ const parca = {
   exit: { opacity: 0, y: -12, transition: { duration: 0.2 } },
 };
 
-/** Ana sayfanın büyük, kendiliğinden dönen vitrini. Her iki temada da koyu kalır. */
+/** Ana sayfanın büyük, kendiliğinden dönen vitrini. Seçili temaya uyar. */
 export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
   const [i, setI] = useState(0);
   const [durdu, setDurdu] = useState(false);
@@ -63,7 +63,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
   const yakinda = y.durum === "yakinda";
 
   return (
-    <section ref={kutu} data-tema="koyu"
+    <section ref={kutu}
       onPointerMove={hareket} onPointerLeave={() => { mx.set(0); my.set(0); }}
       onMouseEnter={() => setDurdu(true)} onMouseLeave={() => setDurdu(false)}
       onTouchStart={(e) => (bas.current = e.touches[0].clientX)}
@@ -73,7 +73,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
         if (Math.abs(d) > 50) git(i + (d < 0 ? 1 : -1));
         bas.current = null;
       }}
-      className="grenli relative mx-2 mt-2 overflow-hidden rounded-[30px] bg-[#0b0910] sm:mx-3 sm:mt-3 sm:rounded-[40px] md:h-[min(88svh,860px)] md:min-h-[640px]"
+      className="grenli relative mx-2 mt-2 overflow-hidden rounded-[30px] bg-vitrin ring-1 ring-cizgi sm:mx-3 sm:mt-3 sm:rounded-[40px] md:h-[min(88svh,860px)] md:min-h-[640px]"
       aria-roledescription="carousel"
     >
       {/* Arka plan (geniş ekran): bulanık kapak + renk lekeleri. Telefonda yatay görsel metnin üstünde. */}
@@ -89,15 +89,15 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
         <div className="anim-damla absolute -left-[10%] top-[10%] size-[55%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.25]" />
         <div className="anim-damla absolute right-[0%] -bottom-[20%] size-[60%] rounded-full isik [--i:var(--color-mor)] opacity-[.30] [animation-delay:-6s]" />
       </div>
-      <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-[#0b0910] via-[#0b0910]/20 to-transparent" />
-      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#0b0910]/90 via-[#0b0910]/40 to-transparent" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-vitrin via-vitrin/20 to-transparent" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-vitrin/90 via-vitrin/40 to-transparent" />
 
       <div className="relative z-[2] mx-auto grid h-full max-w-[1500px] grid-cols-1 items-end px-3 pb-12 pt-[calc(env(safe-area-inset-top)+66px)] sm:px-10 md:grid-cols-[1.1fr_1fr] md:items-center md:pb-0 md:pt-0 lg:px-16">
         {/* Metin */}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={y.slug} variants={kap} initial="hidden" animate="show" exit="exit" className="max-w-xl md:pb-0 text-white">
+          <motion.div key={y.slug} variants={kap} initial="hidden" animate="show" exit="exit" className="max-w-xl md:pb-0 text-metin">
             {/* Telefon: yatay vitrin görseli (yoksa afişten yatay kompozisyon) */}
-            <motion.div variants={parca} className="relative mb-4 aspect-[16/9] overflow-hidden rounded-[22px] bg-[#1a1620] ring-1 ring-white/10 md:hidden">
+            <motion.div variants={parca} data-tema="koyu" className="relative mb-4 aspect-[16/9] overflow-hidden rounded-[22px] bg-[#1a1620] ring-1 ring-white/10 md:hidden">
               {y.kapakUrl ? (
                 <img src={gorsel(y.kapakUrl, 828)} alt={y.ad} fetchPriority="high" className="size-full object-cover" />
               ) : y.afisUrl ? (
@@ -112,7 +112,7 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
                 <p aria-hidden className="baslik-dev absolute bottom-4 left-4 text-[28px]">{y.ad}</p>
               )}
             </motion.div>
-            <motion.p variants={parca} className={`hidden md:flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik`}>
+            <motion.p variants={parca} className={`hidden md:flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik acik:text-vurgu-koyu`}>
               <span className={`size-2 rounded-full ${yakinda ? "bg-mor-acik" : "bg-vurgu anim-nabiz"}`} />
               {yakinda ? "Çok yakında" : y.oneCikan ? "Öne çıkan" : "Şimdi izle"}
             </motion.p>
@@ -120,11 +120,11 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
               {y.ad}
             </motion.h2>
             <motion.div variants={parca} className="flex items-center gap-1.5 overflow-x-auto px-1 [scrollbar-width:none] md:mt-5 md:flex-wrap md:overflow-visible md:gap-2 md:px-0 [&_.cip]:h-7 [&_.cip]:shrink-0 [&_.cip]:text-[12px] md:[&_.cip]:h-8 md:[&_.cip]:text-[13px]">
-              <span className="cip !bg-white/15 font-bold">{y.yasSiniri}</span>
+              <span className="cip !bg-metin/10 font-bold">{y.yasSiniri}</span>
               {metaYazi(y).map((m, k) => <span key={k} className="cip">{m}</span>)}
             </motion.div>
             {y.slogan && <motion.p variants={parca} className="mt-3 line-clamp-2 px-1 font-baslik text-[16.5px] font-semibold leading-snug tracking-[-0.01em] md:mt-5 md:line-clamp-none md:px-0 md:text-[22px]">{y.slogan}</motion.p>}
-            <motion.p variants={parca} className="mt-1.5 line-clamp-2 px-1 text-[13.5px] leading-relaxed text-white/65 md:mt-2 md:line-clamp-3 md:px-0 md:text-[15.5px]">{y.ozet}</motion.p>
+            <motion.p variants={parca} className="mt-1.5 line-clamp-2 px-1 text-[13.5px] leading-relaxed text-soluk md:mt-2 md:line-clamp-3 md:px-0 md:text-[15.5px]">{y.ozet}</motion.p>
             <motion.div variants={parca} className="mt-4 flex items-center gap-2.5 px-1 md:mt-7 md:gap-3 md:px-0">
               {o.izleHref ? (
                 <Link href={o.izleHref} className="dugme-ana h-12 flex-1 px-6 text-[15px] md:h-14 md:flex-none md:px-8 md:text-[16px]">
@@ -176,9 +176,9 @@ export function Sahne({ ogeler }: { ogeler: SahneOgesi[] }) {
         <div className="absolute bottom-4 left-1/2 z-[3] flex -translate-x-1/2 items-center gap-2 md:bottom-8 md:left-auto md:right-10 md:translate-x-0 lg:right-16">
           {ogeler.map((og, k) => (
             <button key={og.y.slug} onClick={() => git(k)} aria-label={`${og.y.ad} göster`}
-              className={`relative h-2 overflow-hidden rounded-full bg-white/25 transition-all duration-500 ease-[var(--ease-apple)] ${k === i ? "w-10" : "w-2 hover:bg-white/50"}`}>
+              className={`relative h-2 overflow-hidden rounded-full bg-metin/20 transition-all duration-500 ease-[var(--ease-apple)] ${k === i ? "w-10" : "w-2 hover:bg-metin/40"}`}>
               {k === i && (
-                <motion.span key={tur} className="absolute inset-y-0 left-0 rounded-full bg-white"
+                <motion.span key={tur} className="absolute inset-y-0 left-0 rounded-full bg-metin"
                   initial={{ width: "0%" }} animate={{ width: durdu ? undefined : "100%" }}
                   transition={{ duration: SURE / 1000, ease: "linear" }} />
               )}

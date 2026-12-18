@@ -54,7 +54,7 @@ export function UstMenu() {
 
   const secili = BAGLANTILAR.find((b) => aktifMi(yol, b.href))?.href;
   // Koyu vitrinli sayfalarda en üstteyken menü de koyu temada dursun ki yazılar okunsun
-  const koyuVitrin = !kaydi && (yol === "/" || yol.startsWith("/dizi/"));
+  const koyuVitrin = !kaydi && yol.startsWith("/dizi/");
 
   return (
     <>

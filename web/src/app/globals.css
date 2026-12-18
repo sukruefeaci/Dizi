@@ -10,6 +10,7 @@
   --font-baslik: "Bricolage Grotesque Variable", "Inter Variable", -apple-system, sans-serif;
 
   --color-zemin: var(--t-zemin);
+  --color-vitrin: var(--t-vitrin);
   --color-yuzey: var(--t-yuzey);
   --color-yuzey-2: var(--t-yuzey-2);
   --color-yuzey-3: var(--t-yuzey-3);
@@ -34,6 +35,7 @@
 :root,
 [data-tema="koyu"] {
   --t-zemin: #0b0910;
+  --t-vitrin: #0b0910; /* ana sayfa vitrini ve özel kartların zemini */
   --t-yuzey: #15121b;
   --t-yuzey-2: #1e1a26;
   --t-yuzey-3: #2a2533;
@@ -52,6 +54,7 @@
 
 [data-tema="acik"] {
   --t-zemin: #f6f3ee;
+  --t-vitrin: #ffffff;
   --t-yuzey: #ffffff;
   --t-yuzey-2: #efebe4;
   --t-yuzey-3: #e4ded4;
