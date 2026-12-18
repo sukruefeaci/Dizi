@@ -41,9 +41,9 @@ export function OylamaKarti({ o }: { o: SunulanOylama }) {
 
   return (
     <div>
-      <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik">Oylama · karar senin</p>
+      <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik acik:text-vurgu-koyu">Oylama · karar senin</p>
       <h3 className="mt-2 text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px] text-balance">{o.baslik}</h3>
-      {o.aciklama && <p className="mt-2 text-[15px] leading-relaxed text-white/60">{o.aciklama}</p>}
+      {o.aciklama && <p className="mt-2 text-[15px] leading-relaxed text-soluk">{o.aciklama}</p>}
       <div className={`mt-6 grid gap-3 ${tek === 3 ? "sm:grid-cols-3" : tek === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"}`}>
         {o.secenekler.map((s) => {
           const oy = sonuc?.oylar[s.id] ?? 0;
@@ -53,25 +53,25 @@ export function OylamaKarti({ o }: { o: SunulanOylama }) {
             <motion.button key={s.id} type="button" onClick={() => oyVer(s.id)} disabled={oyVerildi || gonderiliyor !== null}
               whileHover={oyVerildi ? undefined : { y: -4 }} whileTap={oyVerildi ? undefined : { scale: 0.97 }}
               aria-label={`${s.ad} için oy ver`}
-              className={`group relative flex flex-col overflow-hidden rounded-[22px] text-left ring-1 transition disabled:cursor-default ${benim ? "ring-2 ring-vurgu" : "ring-white/12 hover:ring-white/30"} bg-white/[0.06]`}>
+              className={`group relative flex flex-col overflow-hidden rounded-[22px] text-left ring-1 transition disabled:cursor-default ${benim ? "ring-2 ring-vurgu" : "ring-cizgi hover:ring-metin/25"} bg-metin/[.04]`}>
               {s.gorselUrl && (
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={gorsel(s.gorselUrl, 384)} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#120e18] to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-vitrin to-transparent" />
                 </div>
               )}
               <div className="relative flex flex-1 flex-col p-4">
-                <p className="flex items-center gap-2 text-[17px] font-semibold">{s.ad}{benim && <span className="rounded-full bg-vurgu px-2 py-0.5 text-[11px] font-bold">Oyun</span>}</p>
-                <p className="mt-1 flex-1 text-[13.5px] leading-snug text-white/60">{s.aciklama}</p>
+                <p className="flex items-center gap-2 text-[17px] font-semibold">{s.ad}{benim && <span className="rounded-full bg-vurgu px-2 py-0.5 text-[11px] font-bold text-white">Oyun</span>}</p>
+                <p className="mt-1 flex-1 text-[13.5px] leading-snug text-soluk">{s.aciklama}</p>
                 {oyVerildi ? (
                   <div className="mt-3 w-full">
-                    <div className="flex justify-between text-[13px] font-semibold tabular-nums"><span className="text-white/70">{oy} oy</span><span>%{yuzde}</span></div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
-                      <motion.div className={`h-full rounded-full ${benim ? "bg-vurgu" : "bg-white/50"}`} initial={{ width: 0 }} animate={{ width: `${yuzde}%` }} transition={{ type: "spring", stiffness: 60, damping: 16 }} />
+                    <div className="flex justify-between text-[13px] font-semibold tabular-nums"><span className="text-soluk">{oy} oy</span><span>%{yuzde}</span></div>
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-metin/[.07]">
+                      <motion.div className={`h-full rounded-full ${benim ? "bg-vurgu" : "bg-metin/40"}`} initial={{ width: 0 }} animate={{ width: `${yuzde}%` }} transition={{ type: "spring", stiffness: 60, damping: 16 }} />
                     </div>
                   </div>
                 ) : (
-                  <span className="mt-3 inline-flex self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-black">
+                  <span className="mt-3 inline-flex self-start rounded-full bg-ters px-3.5 py-1.5 text-[13px] font-semibold text-ters-metin">
                     {gonderiliyor === s.id ? "Gönderiliyor…" : "Buna oy ver"}
                   </span>
                 )}
@@ -80,7 +80,7 @@ export function OylamaKarti({ o }: { o: SunulanOylama }) {
           );
         })}
       </div>
-      {oyVerildi && <p className="mt-3 text-[13px] text-white/50">Toplam {toplam.toLocaleString("tr-TR")} oy. Kazanan hikâye Parmak Dizi’de çekilecek!</p>}
+      {oyVerildi && <p className="mt-3 text-[13px] text-soluk-2">Toplam {toplam.toLocaleString("tr-TR")} oy. Kazanan hikâye Parmak Dizi’de çekilecek!</p>}
     </div>
   );
 }

@@ -13,15 +13,15 @@ export function HaberVerKarti() {
     abone ? "Yeni bölüm yayınlanınca telefonuna minik bir not düşeceğim. Spam yok, söz." :
     "Yeni bölüm çıkınca sana haber vereyim. E-posta yok, üyelik yok; tek dokunuş.";
   return (
-    <div className="flex h-full flex-col rounded-[26px] bg-white/[0.06] p-6 ring-1 ring-white/10">
-      <span className={`grid size-12 place-items-center rounded-2xl text-[22px] ${abone ? "bg-vurgu text-white" : "bg-white/10 text-vurgu-acik"}`}>
+    <div className="flex h-full flex-col rounded-[26px] bg-metin/[.04] p-6 ring-1 ring-cizgi">
+      <span className={`grid size-12 place-items-center rounded-2xl text-[22px] ${abone ? "bg-vurgu text-white" : "bg-metin/[.07] text-vurgu-acik acik:text-vurgu-koyu"}`}>
         <Ikon ad="zil" dolu={abone} />
       </span>
       <p className="mt-4 text-[19px] font-semibold">{abone ? "Haber vereceğim! 🔔" : "Yeni bölümü kaçırma"}</p>
-      <p className="mt-1.5 flex-1 text-[14.5px] leading-relaxed text-white/60">{not}</p>
+      <p className="mt-1.5 flex-1 text-[14.5px] leading-relaxed text-soluk">{not}</p>
       <div className="mt-5">
         {abone ? (
-          <button onClick={kapat} className="text-[13.5px] font-semibold text-white/60 underline underline-offset-4 hover:text-white">Bildirimleri kapat</button>
+          <button onClick={kapat} className="text-[13.5px] font-semibold text-soluk underline underline-offset-4 hover:text-metin">Bildirimleri kapat</button>
         ) : (
           <button onClick={ac} disabled={durum === "isleniyor" || durum === "yukleniyor"} className="dugme-beyaz disabled:opacity-60">
             <Ikon ad="zil" className="text-[18px]" />{durum === "isleniyor" ? "Açılıyor…" : "Haber ver"}

@@ -30,34 +30,33 @@ export function Tanitim({ kapaklar }: { kapaklar: string[] }) {
   return (
     <section className="px-[var(--kenar)] mt-20 sm:mt-28">
       <div
-        data-tema="koyu"
-        className="grenli relative mx-auto max-w-[1500px] overflow-hidden rounded-[32px] bg-[#120e18] px-6 py-12 sm:rounded-[40px] sm:px-12 sm:py-16 lg:px-20">
+        className="grenli relative mx-auto max-w-[1500px] overflow-hidden rounded-[32px] bg-vitrin ring-1 ring-cizgi px-6 py-12 sm:rounded-[40px] sm:px-12 sm:py-16 lg:px-20">
         <div className="pointer-events-none absolute inset-0">
           <div className="anim-damla absolute -right-[10%] -top-[30%] size-[60%] rounded-full isik [--i:var(--color-vurgu)] opacity-[.30]" />
           <div className="anim-damla absolute -left-[10%] -bottom-[30%] size-[55%] rounded-full isik [--i:var(--color-mor)] opacity-[.35] [animation-delay:-9s]" />
         </div>
         <div className="relative z-[2] grid items-center gap-12 lg:grid-cols-[1fr_auto]">
-          <div className="text-white">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik">Neden dikey?</p>
+          <div className="text-metin">
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-vurgu-acik acik:text-vurgu-koyu">Neden dikey?</p>
             <h2 className="baslik-dev mt-3 text-[42px] sm:text-[64px] text-balance">
               Parmağının ucunda <span className="bg-gradient-to-r from-vurgu to-[#ffb36b] bg-clip-text text-transparent">dizi keyfi.</span>
             </h2>
             <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {OZELLIKLER.map((o) => (
                 <div key={o.baslik} className="flex gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[22px] text-vurgu-acik ring-1 ring-white/10">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-metin/[.07] text-[22px] text-vurgu-acik acik:text-vurgu-koyu ring-1 ring-cizgi">
                     <Ikon ad={o.ikon} />
                   </span>
                   <div>
                     <p className="text-[17px] font-semibold">{o.baslik}</p>
-                    <p className="mt-1 text-[14.5px] leading-relaxed text-white/60">{o.yazi}</p>
+                    <p className="mt-1 text-[14.5px] leading-relaxed text-soluk">{o.yazi}</p>
                   </div>
                 </div>
               ))}
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <button onClick={ekle} className="dugme-beyaz"><Ikon ad="yukle" className="text-[18px]" />Ana ekrana ekle</button>
-              <p className="text-[13px] text-white/50">Uygulama indirmeden, uygulama gibi.</p>
+              <p className="text-[13px] text-soluk-2">Uygulama indirmeden, uygulama gibi.</p>
             </div>
           </div>
 
